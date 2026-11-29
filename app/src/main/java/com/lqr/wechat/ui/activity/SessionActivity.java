@@ -74,6 +74,7 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
 
     private String mSessionId = "";
     private boolean mIsFirst = false;
+    private volatile boolean mSessionDestroyed;
     private Conversation.ConversationType mConversationType = Conversation.ConversationType.PRIVATE;
 
     @Bind(R.id.ibToolbarMore)
@@ -248,18 +249,18 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
         mBtnAudio.setOnTouchListener((v, event) -> {
             switch (event.getAction()) {
                 case MotionEvent.ACTION_DOWN:
-                    AudioRecordManager.getInstance(SessionActivity.this).startRecord();
+                    AudioRecordManager.getInstance(getApplicationContext()).startRecord();
                     break;
                 case MotionEvent.ACTION_MOVE:
                     if (isCancelled(v, event)) {
-                        AudioRecordManager.getInstance(SessionActivity.this).willCancelRecord();
+                        AudioRecordManager.getInstance(getApplicationContext()).willCancelRecord();
                     } else {
-                        AudioRecordManager.getInstance(SessionActivity.this).continueRecord();
+                        AudioRecordManager.getInstance(getApplicationContext()).continueRecord();
                     }
                     break;
                 case MotionEvent.ACTION_UP:
-                    AudioRecordManager.getInstance(SessionActivity.this).stopRecord();
-                    AudioRecordManager.getInstance(SessionActivity.this).destroyRecord();
+                    AudioRecordManager.getInstance(getApplicationContext()).stopRecord();
+                    AudioRecordManager.getInstance(getApplicationContext()).destroyRecord();
                     break;
             }
             return false;
@@ -281,13 +282,13 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
     }
 
     private void initAudioRecordManager() {
-        AudioRecordManager.getInstance(this).setMaxVoiceDuration(AppConst.DEFAULT_MAX_AUDIO_RECORD_TIME_SECOND);
+        AudioRecordManager.getInstance(getApplicationContext()).setMaxVoiceDuration(AppConst.DEFAULT_MAX_AUDIO_RECORD_TIME_SECOND);
         File audioDir = new File(AppConst.AUDIO_SAVE_DIR);
         if (!audioDir.exists()) {
             audioDir.mkdirs();
         }
-        AudioRecordManager.getInstance(this).setAudioSavePath(audioDir.getAbsolutePath());
-        AudioRecordManager.getInstance(this).setAudioRecordListener(new IAudioRecordListener() {
+        AudioRecordManager.getInstance(getApplicationContext()).setAudioSavePath(audioDir.getAbsolutePath());
+        AudioRecordManager.getInstance(getApplicationContext()).setAudioRecordListener(new IAudioRecordListener() {
 
             private TextView mTimerTV;
             private TextView mStateTV;
@@ -499,8 +500,20 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
 
     @Override
     protected void onDestroy() {
-        super.onDestroy();
+        mSessionDestroyed = true;
+        RongIMClient.setTypingStatusListener(null);
+        RongIMClient.setRecallMessageListener(null);
+        AudioRecordManager audioRecordManager = AudioRecordManager.getInstance(getApplicationContext());
+        // Cancel before stopping so leaving the page never sends the unfinished recording.
+        audioRecordManager.willCancelRecord();
+        audioRecordManager.stopRecord();
+        IAudioRecordListener listener = audioRecordManager.getAudioRecordListener();
+        if (listener != null) {
+            listener.destroyTipView();
+        }
+        audioRecordManager.setAudioRecordListener(null);
         unRegisterBR();
+        super.onDestroy();
     }
 
     private void registerBR() {
@@ -533,7 +546,10 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
                 finish();
             }
         });
-        RongIMClient.setTypingStatusListener((type, targetId, typingStatusSet) -> {
+        RongIMClient.setTypingStatusListener((type, targetId, typingStatusSet) -> runOnUiThread(() -> {
+            if (mSessionDestroyed || isFinishing()) {
+                return;
+            }
             //当输入状态的会话类型和targetID与当前会话一致时，才需要显示
             if (type.equals(mConversationType) && targetId.equals(mSessionId)) {
                 //count表示当前会话中正在输入的用户数量，目前只支持单聊，所以判断大于0就可以给予显示
@@ -561,9 +577,13 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
                     setTitle();
                 }
             }
-        });
-        //监听撤回
-        RongIMClient.getInstance().setRecallMessageListener((messageId, recallNotificationMessage) -> mPresenter.recallMessageFromListener(messageId, recallNotificationMessage));
+        }));
+        // Dispatch recall updates to the UI thread, just like typing status updates.
+        RongIMClient.setRecallMessageListener((messageId, recallNotificationMessage) -> runOnUiThread(() -> {
+            if (!mSessionDestroyed && !isFinishing()) {
+                mPresenter.recallMessageFromListener(messageId, recallNotificationMessage);
+            }
+        }));
     }
 
     private void unRegisterBR() {
