@@ -72,6 +72,8 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
     public final static int SESSION_TYPE_PRIVATE = 1;
     public final static int SESSION_TYPE_GROUP = 2;
 
+    private static final int AUDIO_CANCEL_DISTANCE_DP = 40;
+
     private String mSessionId = "";
     private boolean mIsFirst = false;
     private volatile boolean mSessionDestroyed;
@@ -260,7 +262,10 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
                     break;
                 case MotionEvent.ACTION_UP:
                     AudioRecordManager.getInstance(getApplicationContext()).stopRecord();
-                    AudioRecordManager.getInstance(getApplicationContext()).destroyRecord();
+                    break;
+                case MotionEvent.ACTION_CANCEL:
+                    AudioRecordManager.getInstance(getApplicationContext()).willCancelRecord();
+                    AudioRecordManager.getInstance(getApplicationContext()).stopRecord();
                     break;
             }
             return false;
@@ -379,6 +384,9 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
 
             @Override
             public void onAudioDBChanged(int db) {
+                if (mRecordWindow == null || mStateIV == null) {
+                    return;
+                }
                 switch (db / 5) {
                     case 0:
                         this.mStateIV.setImageResource(R.mipmap.ic_volume_1);
@@ -413,7 +421,7 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
         view.getLocationOnScreen(location);
 
         if (event.getRawX() < location[0] || event.getRawX() > location[0] + view.getWidth()
-                || event.getRawY() < location[1] - 40) {
+                || event.getRawY() < location[1] - UIUtils.dip2Px(AUDIO_CANCEL_DISTANCE_DP)) {
             return true;
         }
 
