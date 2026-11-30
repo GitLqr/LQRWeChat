@@ -21,6 +21,7 @@ import com.lqr.wechat.ui.activity.NewFriendActivity;
 import com.lqr.wechat.ui.base.BaseFragment;
 import com.lqr.wechat.ui.presenter.ContactsFgPresenter;
 import com.lqr.wechat.ui.view.IContactsFgView;
+import com.lqr.wechat.util.SortUtils;
 import com.lqr.wechat.util.UIUtils;
 import com.lqr.wechat.widget.QuickIndexBar;
 
@@ -84,7 +85,7 @@ public class ContactsFragment extends BaseFragment<IContactsFgView, ContactsFgPr
                     List<Friend> data = ((LQRAdapterForRecyclerView) ((LQRHeaderAndFooterAdapter) mRvContacts.getAdapter()).getInnerAdapter()).getData();
                     for (int i = 0; i < data.size(); i++) {
                         Friend friend = data.get(i);
-                        String c = friend.getDisplayNameSpelling().charAt(0) + "";
+                        String c = SortUtils.getContactLetter(friend.getDisplayNameSpelling());
                         if (c.equalsIgnoreCase(letter)) {
                             mRvContacts.moveToPosition(i);
                             break;

@@ -12,6 +12,10 @@ import java.util.List;
  */
 public class SortUtils {
 
+    public static String getContactLetter(String spelling) {
+        return spelling == null || spelling.isEmpty() ? "#" : spelling.substring(0, 1);
+    }
+
     public static void sortContacts(List<Friend> list) {
         Collections.sort(list);//排序后由于#号排在上面，故得把#号的部分集合移动到集合的最下面
         List<Friend> specialList = new ArrayList<>();
