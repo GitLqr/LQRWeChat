@@ -1,9 +1,6 @@
 package com.lqr.wechat.ui.activity;
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
+import android.os.Bundle;
 import android.support.v7.widget.GridLayoutManager;
 import android.support.v7.widget.RecyclerView;
 import android.view.View;
@@ -46,13 +43,13 @@ import butterknife.Bind;
  * @创建者 GitLqr
  * @描述
  */
-public class MyLocationActivity extends BaseActivity<IMyLocationAtView, MyLocationAtPresenter> implements IMyLocationAtView, TencentLocationListener, SensorEventListener {
+public class MyLocationActivity extends BaseActivity<IMyLocationAtView, MyLocationAtPresenter> implements IMyLocationAtView, TencentLocationListener {
 
     int maxHeight = UIUtils.dip2Px(300);
     int minHeight = UIUtils.dip2Px(150);
 
-    private SensorManager mSensorManager;
-    private Sensor mOritationSensor;
+    private boolean mMapDestroyed;
+    private boolean mLocationUpdatesRequested;
     private TencentLocationManager mLocationManager;
     private TencentLocationRequest mLocationRequest;
     private TencentMap mTencentMap;
@@ -77,9 +74,7 @@ public class MyLocationActivity extends BaseActivity<IMyLocationAtView, MyLocati
     public void initView() {
         mBtnToolbarSend.setVisibility(View.VISIBLE);
         setRlMapHeight(maxHeight);
-        mSensorManager = (SensorManager) getSystemService(SENSOR_SERVICE);
-        mOritationSensor = mSensorManager.getDefaultSensor(Sensor.TYPE_ORIENTATION);
-        mLocationManager = TencentLocationManager.getInstance(this);
+        mLocationManager = TencentLocationManager.getInstance(getApplicationContext());
         mLocationRequest = TencentLocationRequest.create();
         mTencentMap = mMap.getMap();
         mTencentSearch = new TencentSearch(this);
@@ -109,16 +104,21 @@ public class MyLocationActivity extends BaseActivity<IMyLocationAtView, MyLocati
             }
         });
         mIbShowLocation.setOnClickListener(v -> requestLocationUpdate());
-//        mSensorManager.registerListener(MyLocationActivity.this, mOritationSensor, SensorManager.SENSOR_DELAY_NORMAL);
         mTencentMap.setOnMapCameraChangeListener(new TencentMap.OnMapCameraChangeListener() {
             @Override
             public void onCameraChange(CameraPosition cameraPosition) {
+                if (mMapDestroyed || isFinishing()) {
+                    return;
+                }
                 if (myLocation != null)
                     myLocation.setPosition(mTencentMap.getMapCenter());
             }
 
             @Override
             public void onCameraChangeFinish(CameraPosition cameraPosition) {
+                if (mMapDestroyed || isFinishing()) {
+                    return;
+                }
                 if (accuracy != null) {
                     accuracy.setCenter(mTencentMap.getMapCenter());
                 }
@@ -128,8 +128,15 @@ public class MyLocationActivity extends BaseActivity<IMyLocationAtView, MyLocati
     }
 
     private void requestLocationUpdate() {
-        //开启定位
+        if (mMapDestroyed || isFinishing()) {
+            return;
+        }
+        stopLocationUpdates();
+        mLocationUpdatesRequested = true;
         int error = mLocationManager.requestLocationUpdates(mLocationRequest, MyLocationActivity.this);
+        if (error != 0) {
+            stopLocationUpdates();
+        }
         switch (error) {
             case 0:
                 LogUtils.sf("成功注册监听器");
@@ -144,6 +151,58 @@ public class MyLocationActivity extends BaseActivity<IMyLocationAtView, MyLocati
                 LogUtils.sf("自动加载libtencentloc.so失败");
                 break;
         }
+    }
+
+    private void stopLocationUpdates() {
+        mLocationUpdatesRequested = false;
+        if (mLocationManager != null) {
+            mLocationManager.removeUpdates(this);
+        }
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (mMap != null) {
+            mMap.onCreate(savedInstanceState);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (mMap != null) {
+            mMap.onResume();
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        if (mMap != null) {
+            mMap.onPause();
+        }
+        super.onPause();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (mMap != null) {
+            mMap.onSaveInstanceState(outState);
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        mMapDestroyed = true;
+        stopLocationUpdates();
+        if (mTencentMap != null) {
+            mTencentMap.setOnMapCameraChangeListener(null);
+        }
+        if (mMap != null) {
+            mMap.onDestroy();
+        }
+        super.onDestroy();
     }
 
     private void setRlMapHeight(int height) {
@@ -164,7 +223,11 @@ public class MyLocationActivity extends BaseActivity<IMyLocationAtView, MyLocati
 
     @Override
     public void onLocationChanged(TencentLocation tencentLocation, int i, String s) {
-        if (i == tencentLocation.ERROR_OK) {
+        if (!mLocationUpdatesRequested || mMapDestroyed || isFinishing()) {
+            return;
+        }
+        stopLocationUpdates();
+        if (i == TencentLocation.ERROR_OK && tencentLocation != null) {
             LatLng latLng = new LatLng(tencentLocation.getLatitude(), tencentLocation.getLongitude());
             if (myLocation == null) {
                 myLocation = mTencentMap.addMarker(new MarkerOptions().position(latLng).icon(BitmapDescriptorFactory.fromResource(R.mipmap.arm)).anchor(0.5f, 0.8f));
@@ -178,8 +241,6 @@ public class MyLocationActivity extends BaseActivity<IMyLocationAtView, MyLocati
             mTencentMap.animateTo(latLng);
             mTencentMap.setZoom(16);
             search(latLng);
-            //取消定位
-            mLocationManager.removeUpdates(MyLocationActivity.this);
         } else {
             LogUtils.sf("location failed:" + i);
         }
@@ -213,19 +274,10 @@ public class MyLocationActivity extends BaseActivity<IMyLocationAtView, MyLocati
         LogUtils.sf("location status:" + s + ", " + s1 + " " + desc);
     }
 
-    @Override
-    public void onSensorChanged(SensorEvent event) {
-//        if (myLocation != null) {
-//            myLocation.setRotation(event.values[0]);
-//        }
-    }
-
-    @Override
-    public void onAccuracyChanged(Sensor sensor, int accuracy) {
-
-    }
-
     private void search(LatLng latLng) {
+        if (mMapDestroyed || isFinishing()) {
+            return;
+        }
         mPb.setVisibility(View.VISIBLE);
         mRvPOI.setVisibility(View.GONE);
         Location location = new Location().lat((float) latLng.getLatitude()).lng((float) latLng.getLongitude());
@@ -237,6 +289,9 @@ public class MyLocationActivity extends BaseActivity<IMyLocationAtView, MyLocati
 
             @Override
             public void onSuccess(int arg0, BaseObject arg1) {
+                if (mMapDestroyed || isFinishing()) {
+                    return;
+                }
                 mPb.setVisibility(View.GONE);
                 mRvPOI.setVisibility(View.VISIBLE);
                 if (arg1 == null) {
@@ -247,6 +302,9 @@ public class MyLocationActivity extends BaseActivity<IMyLocationAtView, MyLocati
 
             @Override
             public void onFailure(int arg0, String arg1, Throwable arg2) {
+                if (mMapDestroyed || isFinishing()) {
+                    return;
+                }
                 mPb.setVisibility(View.GONE);
                 mRvPOI.setVisibility(View.VISIBLE);
             }
