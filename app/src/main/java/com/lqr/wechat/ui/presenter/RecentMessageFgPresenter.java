@@ -157,8 +157,7 @@ public class RecentMessageFgPresenter extends BasePresenter<IRecentMessageFgView
                                 .setViewVisibility(R.id.ivHeader, View.GONE);
                     }
 
-//                    helper.setBackgroundColor(R.id.flRoot, item.isTop() ? UIUtils.getColor(R.color.gray7) : UIUtils.getColor(android.R.color.white))
-                    helper.setBackgroundColor(R.id.flRoot, item.isTop() ? R.color.gray8 : android.R.color.white)
+                    helper.setBackgroundColor(R.id.flRoot, item.isTop() ? UIUtils.getColor(R.color.gray8) : UIUtils.getColor(android.R.color.white))
                             .setText(R.id.tvCount, item.getUnreadMessageCount() + "")
                             .setViewVisibility(R.id.tvCount, item.getUnreadMessageCount() > 0 ? View.VISIBLE : View.GONE);
                     TextView tvContent = helper.getView(R.id.tvContent);
