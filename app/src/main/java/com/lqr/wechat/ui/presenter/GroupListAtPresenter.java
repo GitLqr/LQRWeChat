@@ -45,10 +45,9 @@ public class GroupListAtPresenter extends BasePresenter<IGroupListAtView> {
 
     private void loadData() {
         List<Groups> groups = DBManager.getInstance().getGroups();
+        mData.clear();
         if (groups != null && groups.size() > 0) {
-            mData.clear();
             mData.addAll(groups);
-            setAdapter();
             getView().getLlGroups().setVisibility(View.VISIBLE);
         } else {
             getView().getLlGroups().setVisibility(View.GONE);

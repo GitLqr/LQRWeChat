@@ -73,11 +73,11 @@ public class RecentMessageFgPresenter extends BasePresenter<IRecentMessageFgView
         RongIMClient.getInstance().getConversationList(new RongIMClient.ResultCallback<List<Conversation>>() {
             @Override
             public void onSuccess(List<Conversation> conversations) {
-                if (conversations != null && conversations.size() > 0) {
-                    mData.clear();
+                mData.clear();
+                if (conversations != null) {
                     mData.addAll(conversations);
-                    filterData(mData);
                 }
+                filterData(mData);
             }
 
             @Override

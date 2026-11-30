@@ -42,20 +42,23 @@ public class ContactsFgPresenter extends BasePresenter<IContactsFgView> {
     }
 
     private void loadData() {
-        Observable.just(DBManager.getInstance().getFriends())
+        addSubscription(Observable.just(DBManager.getInstance().getFriends())
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(friends -> {
-                    if (friends != null && friends.size() > 0) {
-                        mData.clear();
-                        mData.addAll(friends);
-                        getView().getFooterView().setText(UIUtils.getString(R.string.count_of_contacts, mData.size()));
-                        //整理排序
-                        SortUtils.sortContacts(mData);
-                        if (mAdapter != null)
-                            mAdapter.notifyDataSetChanged();
+                    if (!isViewAttached()) {
+                        return;
                     }
-                }, this::loadError);
+                    mData.clear();
+                    if (friends != null) {
+                        mData.addAll(friends);
+                    }
+                    SortUtils.sortContacts(mData);
+                    getView().getFooterView().setText(UIUtils.getString(R.string.count_of_contacts, mData.size()));
+                    if (mAdapter != null) {
+                        mAdapter.notifyDataSetChanged();
+                    }
+                }, this::loadError));
     }
 
     private void setAdapter() {
