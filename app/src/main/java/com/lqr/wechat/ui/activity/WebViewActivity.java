@@ -1,11 +1,12 @@
 package com.lqr.wechat.ui.activity;
 
 import android.content.Intent;
-import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -30,8 +31,6 @@ public class WebViewActivity extends BaseActivity {
     private Bundle mExtras;
     private String mUrl;
     private String mTitle;
-
-    private boolean isLoading = false;
 
     @Bind(R.id.ibToolbarMore)
     ImageButton mIbToolbarMore;
@@ -66,18 +65,26 @@ public class WebViewActivity extends BaseActivity {
         mIbToolbarMore.setVisibility(View.VISIBLE);
         //设置webView
         WebSettings settings = mWebView.getSettings();
-        settings.setRenderPriority(WebSettings.RenderPriority.HIGH);
         settings.setSupportMultipleWindows(true);
         settings.setJavaScriptEnabled(true);
-        settings.setSavePassword(false);
         settings.setJavaScriptCanOpenWindowsAutomatically(true);
         settings.setMinimumFontSize(settings.getMinimumLogicalFontSize() + 8);
         settings.setAllowFileAccess(false);
-        settings.setTextSize(WebSettings.TextSize.NORMAL);
-        mWebView.setVerticalScrollbarOverlay(true);
+        settings.setTextZoom(100);
+        mWebView.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY);
         mWebView.setWebViewClient(new MyWebViewClient());
+        // Keep ProgressWebView's progress handling when adding the title callback.
+        mWebView.setWebChromeClient(mWebView.new WebChromeClient() {
+            @Override
+            public void onReceivedTitle(WebView view, String title) {
+                super.onReceivedTitle(view, title);
+                if (mWebView != null && !isFinishing() && TextUtils.isEmpty(mTitle) && !TextUtils.isEmpty(title)) {
+                    setToolbarTitle(title);
+                }
+            }
+        });
+        setToolbarTitle(TextUtils.isEmpty(mTitle) ? mUrl : mTitle);
         mWebView.loadUrl(mUrl);
-        setToolbarTitle(TextUtils.isEmpty(mTitle) ? mWebView.getTitle() : mTitle);
     }
 
     @Override
@@ -107,8 +114,6 @@ public class WebViewActivity extends BaseActivity {
 
     @Override
     public void onBackPressed() {
-        isLoading = false;
-
         //如果当前浏览器可以后退，则后退上一个页面
         if (mWebView.canGoBack()) {
             mWebView.goBack();
@@ -118,41 +123,51 @@ public class WebViewActivity extends BaseActivity {
     }
 
     @Override
-    protected void onDestroy() {
-        super.onDestroy();
+    protected void onResume() {
+        super.onResume();
         if (mWebView != null) {
-            mWebView.removeAllViews();
-            try {
-                mWebView.destroy();
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-            mWebView = null;
+            mWebView.onResume();
         }
     }
 
-    private void initToolbar() {
+    @Override
+    protected void onPause() {
+        if (mWebView != null) {
+            mWebView.onPause();
+        }
+        super.onPause();
+    }
 
+    @Override
+    protected void onDestroy() {
+        ProgressWebView webView = mWebView;
+        mWebView = null;
+        if (webView != null) {
+            webView.stopLoading();
+            webView.setWebChromeClient(null);
+            webView.setWebViewClient(null);
+            ViewParent parent = webView.getParent();
+            if (parent instanceof ViewGroup) {
+                ((ViewGroup) parent).removeView(webView);
+            }
+            webView.removeAllViews();
+            try {
+                webView.destroy();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        super.onDestroy();
     }
 
     private class MyWebViewClient extends WebViewClient {
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, String url) {
-            //在自己浏览器中跳转
-            mWebView.loadUrl(url);
+            if (mWebView == null || isFinishing()) {
+                return true;
+            }
+            view.loadUrl(url);
             return true;
-        }
-
-        @Override
-        public void onPageStarted(WebView view, String url, Bitmap favicon) {
-            super.onPageStarted(view, url, favicon);
-            isLoading = true;
-        }
-
-        @Override
-        public void onPageFinished(WebView view, String url) {
-            super.onPageFinished(view, url);
-            isLoading = false;
         }
     }
 
