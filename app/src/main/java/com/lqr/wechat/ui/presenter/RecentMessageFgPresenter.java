@@ -138,13 +138,12 @@ public class RecentMessageFgPresenter extends BasePresenter<IRecentMessageFgView
                     if (item.getConversationType() == Conversation.ConversationType.PRIVATE) {
                         ImageView ivHeader = helper.getView(R.id.ivHeader);
                         UserInfo userInfo = DBManager.getInstance().getUserInfo(item.getTargetId());
-                        if (userInfo != null) {
-                            Glide.with(mContext).load(userInfo.getPortraitUri()).centerCrop().into(ivHeader);
-                            helper.setText(R.id.tvDisplayName, userInfo.getName())
-                                    .setText(R.id.tvTime, TimeUtils.getMsgFormatTime(item.getReceivedTime()))
-                                    .setViewVisibility(R.id.ngiv, View.GONE)
-                                    .setViewVisibility(R.id.ivHeader, View.VISIBLE);
-                        }
+                        Glide.with(mContext).load(userInfo == null ? null : userInfo.getPortraitUri())
+                                .placeholder(R.mipmap.default_header).error(R.mipmap.default_header).centerCrop().into(ivHeader);
+                        helper.setText(R.id.tvDisplayName, userInfo == null ? "" : userInfo.getName())
+                                .setText(R.id.tvTime, TimeUtils.getMsgFormatTime(item.getReceivedTime()))
+                                .setViewVisibility(R.id.ngiv, View.GONE)
+                                .setViewVisibility(R.id.ivHeader, View.VISIBLE);
                     } else {
                         Groups groups = DBManager.getInstance().getGroupsById(item.getTargetId());
                         //九宫格头像
@@ -163,6 +162,7 @@ public class RecentMessageFgPresenter extends BasePresenter<IRecentMessageFgView
                             .setText(R.id.tvCount, item.getUnreadMessageCount() + "")
                             .setViewVisibility(R.id.tvCount, item.getUnreadMessageCount() > 0 ? View.VISIBLE : View.GONE);
                     TextView tvContent = helper.getView(R.id.tvContent);
+                    tvContent.setText("");
                     if (!TextUtils.isEmpty(item.getDraft())) {
                         MoonUtils.identifyFaceExpression(mContext, tvContent, item.getDraft(), ImageSpan.ALIGN_BOTTOM);
                         helper.setViewVisibility(R.id.tvDraft, View.VISIBLE);
@@ -183,6 +183,8 @@ public class RecentMessageFgPresenter extends BasePresenter<IRecentMessageFgView
                             tvContent.setText("[" + UIUtils.getString(R.string.sticker) + "]");
                         } else if (MediaFileUtils.isVideoFileType(fileMessage.getName())) {
                             tvContent.setText("[" + UIUtils.getString(R.string.video) + "]");
+                        } else {
+                            tvContent.setText("[" + UIUtils.getString(R.string.no_support_msg_type) + "]");
                         }
                     } else if (item.getLatestMessage() instanceof LocationMessage) {
                         tvContent.setText("[" + UIUtils.getString(R.string.location) + "]");

@@ -268,21 +268,12 @@ public class SessionAdapter extends LQRAdapterForRecyclerView<Message> {
             boolean isSend = item.getMessageDirection() == Message.MessageDirection.SEND ? true : false;
 
             if (MediaFileUtils.isImageFileType(fileMessage.getName())) {
-                if (isSend) {
-                    Message.SentStatus sentStatus = item.getSentStatus();
-                    if (sentStatus == Message.SentStatus.SENDING) {
-                    } else if (sentStatus == Message.SentStatus.FAILED) {
-                        helper.setViewVisibility(R.id.llError, View.VISIBLE);
-                    } else if (sentStatus == Message.SentStatus.SENT) {
-                        helper.setViewVisibility(R.id.llError, View.GONE);
-                    }
-                } else {
-                    if (bivPic != null) {
-                        bivPic.setProgressVisible(false);
-                        bivPic.showShadow(false);
-                    }
-                    helper.setViewVisibility(R.id.llError, View.GONE);
+                if (bivPic != null) {
+                    bivPic.setProgressVisible(false);
+                    bivPic.showShadow(false);
                 }
+                helper.setViewVisibility(R.id.llError,
+                        isSend && item.getSentStatus() == Message.SentStatus.FAILED ? View.VISIBLE : View.GONE);
             } else if (MediaFileUtils.isVideoFileType(fileMessage.getName())) {
                 CircularProgressBar cpbLoading = helper.getView(R.id.cpbLoading);
                 if (isSend) {
@@ -328,9 +319,8 @@ public class SessionAdapter extends LQRAdapterForRecyclerView<Message> {
     private void setAvatar(LQRViewHolderForRecyclerView helper, Message item, int position) {
         ImageView ivAvatar = helper.getView(R.id.ivAvatar);
         UserInfo userInfo = DBManager.getInstance().getUserInfo(item.getSenderUserId());
-        if (userInfo != null) {
-            Glide.with(mContext).load(userInfo.getPortraitUri()).centerCrop().into(ivAvatar);
-        }
+        Glide.with(mContext).load(userInfo == null ? null : userInfo.getPortraitUri())
+                .placeholder(R.mipmap.default_header).error(R.mipmap.default_header).centerCrop().into(ivAvatar);
     }
 
     private void setName(LQRViewHolderForRecyclerView helper, Message item, int position) {
