@@ -37,6 +37,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import io.rong.imlib.IRongCallback;
+import io.rong.imlib.MessageTag;
 import io.rong.imlib.RongIMClient;
 import io.rong.imlib.model.Conversation;
 import io.rong.imlib.model.Message;
@@ -204,7 +205,7 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
                     @Override
                     public void onSuccess(RecallNotificationMessage recallNotificationMessage) {
                         UIUtils.postTaskSafely(() -> {
-                            recallMessageAndInsertMessage(recallNotificationMessage, position);
+                            replaceRecalledMessage(message.getMessageId(), recallNotificationMessage);
                             dismissSessionMenuDialog();
                             UIUtils.showToast(UIUtils.getString(R.string.recall_success));
                         });
@@ -223,9 +224,12 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
                     public void onSuccess(Boolean aBoolean) {
                         UIUtils.postTaskSafely(() -> {
                             dismissSessionMenuDialog();
-                            mData.remove(position);
-                            mAdapter.notifyDataSetChangedWrapper();
-                            UIUtils.showToast(UIUtils.getString(R.string.delete_success));
+                            if (Boolean.TRUE.equals(aBoolean)) {
+                                removeMessageById(message.getMessageId());
+                                UIUtils.showToast(UIUtils.getString(R.string.delete_success));
+                            } else {
+                                UIUtils.showToast(UIUtils.getString(R.string.delete_fail));
+                            }
                         });
                     }
 
@@ -609,20 +613,50 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
         LogUtils.sf(throwable.getLocalizedMessage());
     }
 
-    public void recallMessageFromListener(int messageId, RecallNotificationMessage recallNotificationMessage) {
+    private int findMessageIndex(int messageId) {
         for (int i = 0; i < mData.size(); i++) {
-            Message message = mData.get(i);
-            if (message.getMessageId() == messageId) {
-                recallMessageAndInsertMessage(recallNotificationMessage, i);
-                break;
+            if (mData.get(i).getMessageId() == messageId) {
+                return i;
             }
         }
+        return -1;
     }
 
-    private void recallMessageAndInsertMessage(RecallNotificationMessage recallNotificationMessage, int position) {
-        RongIMClient.getInstance().insertMessage(mConversationType, mSessionId, UserCache.getId(), recallNotificationMessage);
-        mData.remove(position);
-        mData.add(Message.obtain(mSessionId, mConversationType, recallNotificationMessage));
-        mAdapter.notifyDataSetChangedWrapper();
+    public boolean removeMessageById(int messageId) {
+        int index = findMessageIndex(messageId);
+        if (index < 0) {
+            return false;
+        }
+        mData.remove(index);
+        if (mAdapter != null) {
+            mAdapter.notifyItemRemoved(index);
+            if (index < mData.size()) {
+                // Removing a predecessor can change the next row's time label.
+                mAdapter.notifyItemChanged(index);
+            }
+        }
+        return true;
+    }
+
+    public void recallMessageFromListener(int messageId, RecallNotificationMessage recallNotificationMessage) {
+        UIUtils.postTaskSafely(() -> replaceRecalledMessage(messageId, recallNotificationMessage));
+    }
+
+    private void replaceRecalledMessage(int messageId, RecallNotificationMessage recallNotificationMessage) {
+        int index = findMessageIndex(messageId);
+        if (index < 0 || recallNotificationMessage == null) {
+            return;
+        }
+        Message message = mData.get(index);
+        if (message.getContent() instanceof RecallNotificationMessage) {
+            return;
+        }
+        // RongCloud already updates the stored content; preserve this row's identity and timestamps.
+        message.setContent(recallNotificationMessage);
+        message.setObjectName(RecallNotificationMessage.class.getAnnotation(MessageTag.class).value());
+        mData.set(index, message);
+        if (mAdapter != null) {
+            mAdapter.notifyItemChanged(index);
+        }
     }
 }
