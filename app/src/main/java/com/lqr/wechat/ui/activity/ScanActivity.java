@@ -267,7 +267,7 @@ public class ScanActivity extends BaseActivity<IScanAtView, ScanAtPresenter> imp
                                 jumpToActivity(intent);
                                 finish();
                             } else {
-                                Observable.error(new ServerException(UIUtils.getString(R.string.select_group_info_fail_please_restart_app)));
+                                loadError(new ServerException(UIUtils.getString(R.string.select_group_info_fail_please_restart_app)));
                             }
                         }, this::loadError);
             }

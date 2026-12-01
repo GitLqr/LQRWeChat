@@ -14,7 +14,6 @@ import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Friend;
 import com.lqr.wechat.manager.BroadcastManager;
-import com.lqr.wechat.model.cache.UserCache;
 import com.lqr.wechat.model.exception.ServerException;
 import com.lqr.wechat.model.response.AgreeFriendsResponse;
 import com.lqr.wechat.model.response.GetUserInfoByIdResponse;
@@ -63,30 +62,24 @@ public class NewFriendAtPresenter extends BasePresenter<INewFriendAtView> {
                     if (!isViewAttached()) {
                         return;
                     }
-                    if (userRelationshipResponse.getCode() == 200) {
+                    if (userRelationshipResponse != null && userRelationshipResponse.getCode() == 200) {
                         List<UserRelationshipResponse.ResultEntity> result = userRelationshipResponse.getResult();
-
-                        if (result != null && result.size() > 0) {
-                            for (int i = 0; i < result.size(); i++) {
-                                UserRelationshipResponse.ResultEntity re = result.get(i);
-                                if (re.getStatus() == 10) {//是我发起的添加好友请求
-                                    result.remove(re);
-                                    i--;
+                        mData.clear();
+                        if (result != null) {
+                            for (UserRelationshipResponse.ResultEntity relationship : result) {
+                                if (relationship.getStatus() != 10) {
+                                    mData.add(relationship);
                                 }
                             }
                         }
-
-                        if (result != null && result.size() > 0) {
-                            getView().getLlHasNewFriend().setVisibility(View.VISIBLE);
-                            mData.clear();
-                            mData.addAll(result);
-                            if (mAdapter != null)
-                                mAdapter.notifyDataSetChangedWrapper();
-                        } else {
-                            getView().getLlNoNewFriend().setVisibility(View.VISIBLE);
+                        boolean hasNewFriends = !mData.isEmpty();
+                        getView().getLlHasNewFriend().setVisibility(hasNewFriends ? View.VISIBLE : View.GONE);
+                        getView().getLlNoNewFriend().setVisibility(hasNewFriends ? View.GONE : View.VISIBLE);
+                        if (mAdapter != null) {
+                            mAdapter.notifyDataSetChangedWrapper();
                         }
                     } else {
-                        Observable.error(new ServerException(UIUtils.getString(R.string.load_error)));
+                        loadError(new ServerException(UIUtils.getString(R.string.load_error)));
                     }
                 }, this::loadError));
     }
@@ -152,9 +145,10 @@ public class NewFriendAtPresenter extends BasePresenter<INewFriendAtView> {
                 })
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(getUserInfoByIdResponse -> {
-                    if (getUserInfoByIdResponse != null && getUserInfoByIdResponse.getCode() == 200) {
+                    if (getUserInfoByIdResponse != null && getUserInfoByIdResponse.getCode() == 200
+                            && getUserInfoByIdResponse.getResult() != null) {
                         GetUserInfoByIdResponse.ResultEntity result = getUserInfoByIdResponse.getResult();
-                        UserInfo userInfo = new UserInfo(UserCache.getId(), result.getNickname(), Uri.parse(result.getPortraitUri()));
+                        UserInfo userInfo = new UserInfo(friendId, result.getNickname(), Uri.parse(result.getPortraitUri() == null ? "" : result.getPortraitUri()));
                         if (TextUtils.isEmpty(userInfo.getPortraitUri().toString())) {
                             userInfo.setPortraitUri(Uri.parse(DBManager.getInstance().getPortraitUri(userInfo)));
                         }
@@ -164,6 +158,8 @@ public class NewFriendAtPresenter extends BasePresenter<INewFriendAtView> {
                             BroadcastManager.getInstance(UIUtils.getContext()).sendBroadcast(AppConst.UPDATE_FRIEND);
                             BroadcastManager.getInstance(UIUtils.getContext()).sendBroadcast(AppConst.UPDATE_CONVERSATIONS);
                         }, 1000);
+                    } else {
+                        loadError(new ServerException(UIUtils.getString(R.string.agree_friend_fail)));
                     }
                 }, this::loadError);
     }
