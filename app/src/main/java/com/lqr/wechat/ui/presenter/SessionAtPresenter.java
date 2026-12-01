@@ -115,33 +115,26 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
                 MessageContent content = message.getContent();
                 if (content instanceof ImageMessage) {
                     ImageMessage imageMessage = (ImageMessage) content;
+                    Uri imageUri = imageMessage.getLocalUri() == null ? imageMessage.getRemoteUri() : imageMessage.getLocalUri();
+                    if (imageUri == null || TextUtils.isEmpty(imageUri.toString())) {
+                        UIUtils.showToast(UIUtils.getString(R.string.file_out_of_date));
+                        return;
+                    }
                     Intent intent = new Intent(mContext, ShowBigImageActivity.class);
-                    intent.putExtra("url", imageMessage.getLocalUri() == null ? imageMessage.getRemoteUri().toString() : imageMessage.getLocalUri().toString());
+                    intent.putExtra("url", imageUri.toString());
                     mContext.jumpToActivity(intent);
                 } else if (content instanceof FileMessage) {
                     FileMessage fileMessage = (FileMessage) content;
                     if (MediaFileUtils.isVideoFileType(fileMessage.getName())) {
-                        helper.getView(R.id.bivPic).setOnClickListener(v -> {
-                            boolean isSend = message.getMessageDirection() == Message.MessageDirection.SEND ? true : false;
-                            if (isSend) {
-                                if (fileMessage.getLocalPath() != null && new File(fileMessage.getLocalPath().getPath()).exists()) {
-                                    FileOpenUtils.openFile(mContext, fileMessage.getLocalPath().getPath());
-                                } else {
-                                    downloadMediaMessage(message);
-                                }
-                            } else {
-                                Message.ReceivedStatus receivedStatus = message.getReceivedStatus();
-                                if (receivedStatus.isDownload() || receivedStatus.isRetrieved()) {
-                                    if (fileMessage.getLocalPath() != null) {
-                                        FileOpenUtils.openFile(mContext, fileMessage.getLocalPath().getPath());
-                                    } else {
-                                        UIUtils.showToast(UIUtils.getString(R.string.file_out_of_date));
-                                    }
-                                } else {
-                                    downloadMediaMessage(message);
-                                }
-                            }
-                        });
+                        Uri localUri = fileMessage.getLocalPath();
+                        String localPath = localUri == null ? null : localUri.getPath();
+                        if (!TextUtils.isEmpty(localPath) && new File(localPath).isFile()) {
+                            FileOpenUtils.openFile(mContext, localPath);
+                        } else if (fileMessage.getMediaUrl() != null && !TextUtils.isEmpty(fileMessage.getMediaUrl().toString())) {
+                            downloadMediaMessage(message);
+                        } else {
+                            UIUtils.showToast(UIUtils.getString(R.string.file_out_of_date));
+                        }
                     }
                 } else if (content instanceof VoiceMessage) {
                     VoiceMessage voiceMessage = (VoiceMessage) content;
