@@ -2,6 +2,7 @@ package com.lqr.wechat.ui.presenter;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.ImageView;
@@ -27,7 +28,9 @@ import com.lqr.wechat.util.SortUtils;
 import com.lqr.wechat.util.UIUtils;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 import rx.Observable;
 import rx.android.schedulers.AndroidSchedulers;
@@ -36,7 +39,6 @@ import rx.schedulers.Schedulers;
 
 public class CreateGroupAtPresenter extends BasePresenter<ICreateGroupAtView> {
 
-    private String mGroupName = "";
     private List<Friend> mData = new ArrayList<>();
     private List<Friend> mSelectedData = new ArrayList<>();
     private LQRHeaderAndFooterAdapter mAdapter;
@@ -161,40 +163,45 @@ public class CreateGroupAtPresenter extends BasePresenter<ICreateGroupAtView> {
     }
 
     public void createGroup() {
-        mSelectedData.add(0, DBManager.getInstance().getFriendById(UserCache.getId()));
-        int size = mSelectedData.size();
-        if (size == 0)
+        if (mSelectedData.isEmpty()) {
             return;
+        }
+        String currentUserId = UserCache.getId();
+        Friend currentUser = DBManager.getInstance().getFriendById(currentUserId);
+        if (TextUtils.isEmpty(currentUserId) || currentUser == null) {
+            UIUtils.showToast(UIUtils.getString(R.string.create_group_fail));
+            return;
+        }
 
-        List<String> selectedIds = new ArrayList<>(size);
-        for (int i = 0; i < size; i++) {
-            Friend friend = mSelectedData.get(i);
-            selectedIds.add(friend.getUserId());
-        }
-        mGroupName = "";
-        if (size > 3) {
-            for (int i = 0; i < 3; i++) {
-                Friend friend = mSelectedData.get(i);
-                mGroupName += friend.getName() + "、";
-            }
-        } else {
-            for (Friend friend : mSelectedData) {
-                mGroupName += friend.getName() + "、";
+        Set<String> memberIds = new LinkedHashSet<>();
+        memberIds.add(currentUserId);
+        List<String> groupNames = new ArrayList<>(3);
+        groupNames.add(TextUtils.isEmpty(currentUser.getName()) ? currentUserId : currentUser.getName());
+        for (Friend friend : mSelectedData) {
+            if (friend != null && !TextUtils.isEmpty(friend.getUserId()) && memberIds.add(friend.getUserId())) {
+                if (groupNames.size() < 3) {
+                    groupNames.add(TextUtils.isEmpty(friend.getName()) ? friend.getUserId() : friend.getName());
+                }
             }
         }
-        mGroupName = mGroupName.substring(0, mGroupName.length() - 1);
+        if (memberIds.size() == 1) {
+            return;
+        }
+        List<String> selectedIds = new ArrayList<>(memberIds);
+        String groupName = TextUtils.join("、", groupNames);
 
         mContext.showWaitingDialog(UIUtils.getString(R.string.please_wait));
-        ApiRetrofit.getInstance().createGroup(mGroupName, selectedIds)
+        ApiRetrofit.getInstance().createGroup(groupName, selectedIds)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(createGroupResponse -> {
                     if (isViewAttached()) {
                         mContext.hideWaitingDialog();
                     }
-                    if (createGroupResponse.getCode() == 200) {
+                    if (createGroupResponse != null && createGroupResponse.getCode() == 200
+                            && createGroupResponse.getResult() != null && !TextUtils.isEmpty(createGroupResponse.getResult().getId())) {
                         CreateGroupResponse.ResultEntity resultEntity = createGroupResponse.getResult();
-                        DBManager.getInstance().saveOrUpdateGroup(new Groups(resultEntity.getId(), mGroupName, null, String.valueOf(0)));
+                        DBManager.getInstance().saveOrUpdateGroup(new Groups(resultEntity.getId(), groupName, null, String.valueOf(0)));
                         if (!isViewAttached()) {
                             return;
                         }
@@ -207,7 +214,14 @@ public class CreateGroupAtPresenter extends BasePresenter<ICreateGroupAtView> {
                     } else if (isViewAttached()) {
                         UIUtils.showToast(UIUtils.getString(R.string.create_group_fail));
                     }
-                }, this::loadError);
+                }, this::createGroupError);
+    }
+
+    private void createGroupError(Throwable throwable) {
+        loadError(throwable);
+        if (isViewAttached()) {
+            UIUtils.showToast(UIUtils.getString(R.string.create_group_fail));
+        }
     }
 
     private void loadError(Throwable throwable) {
