@@ -73,18 +73,12 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
     }
 
     public void loadMessage() {
-        loadData();
         setAdapter();
-    }
-
-    private void loadData() {
         getLocalHistoryMessage();
-        setAdapter();
     }
 
     public void loadMore() {
         getLocalHistoryMessage();
-        mAdapter.notifyDataSetChangedWrapper();
     }
 
     public void receiveNewMessage(Message message) {
@@ -268,30 +262,27 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
     }
 
     private void updateMessageStatus(Message message) {
-        for (int i = 0; i < mData.size(); i++) {
-            Message msg = mData.get(i);
-            if (msg.getMessageId() == message.getMessageId()) {
-                mData.remove(i);
-                mData.add(i, message);
-                mAdapter.notifyDataSetChangedWrapper();
-                break;
-            }
+        if (message == null) {
+            return;
         }
+        UIUtils.postTaskSafely(() -> {
+            for (int i = 0; i < mData.size(); i++) {
+                if (mData.get(i).getMessageId() == message.getMessageId()) {
+                    mData.set(i, message);
+                    if (mAdapter != null) {
+                        mAdapter.notifyItemChanged(i);
+                    }
+                    break;
+                }
+            }
+        });
     }
 
     private void updateMessageStatus(int messageId) {
         RongIMClient.getInstance().getMessage(messageId, new RongIMClient.ResultCallback<Message>() {
             @Override
             public void onSuccess(Message message) {
-                for (int i = 0; i < mData.size(); i++) {
-                    Message msg = mData.get(i);
-                    if (msg.getMessageId() == message.getMessageId()) {
-                        mData.remove(i);
-                        mData.add(i, message);
-                        mAdapter.notifyDataSetChangedWrapper();
-                        break;
-                    }
-                }
+                updateMessageStatus(message);
             }
 
             @Override
@@ -592,13 +583,22 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
     }
 
     private void saveHistoryMsg(List<Message> messages) {
-        //messages的时间顺序从新到旧排列，所以必须反过来加入到mData中
-        if (messages != null && messages.size() > 0 && isViewAttached()) {
+        UIUtils.postTaskSafely(() -> {
+            if (messages == null || messages.isEmpty() || !isViewAttached()) {
+                return;
+            }
+            int previousSize = mData.size();
+            // History arrives newest first; prepend it in chronological order before notifying.
             for (Message msg : messages) {
                 mData.add(0, msg);
             }
+            mAdapter.notifyItemRangeInserted(0, messages.size());
+            if (previousSize > 0) {
+                // The old first row now has a predecessor, so its time label may change.
+                mAdapter.notifyItemChanged(messages.size());
+            }
             getView().getRvMsg().moveToPosition(messages.size() - 1);
-        }
+        });
     }
 
     private void loadMessageError(RongIMClient.ErrorCode errorCode) {
