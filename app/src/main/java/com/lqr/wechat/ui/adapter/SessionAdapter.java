@@ -125,22 +125,30 @@ public class SessionAdapter extends LQRAdapterForRecyclerView<Message> {
         } else if (msgContent instanceof GroupNotificationMessage) {
             GroupNotificationMessage groupNotificationMessage = (GroupNotificationMessage) msgContent;
             try {
-                UserInfo curUserInfo = DBManager.getInstance().getUserInfo(UserCache.getId());
                 GroupNotificationMessageData data = JsonMananger.jsonToBean(groupNotificationMessage.getData(), GroupNotificationMessageData.class);
                 String operation = groupNotificationMessage.getOperation();
                 String notification = "";
-                String operatorName = data.getOperatorNickname().equals(curUserInfo.getName()) ? UIUtils.getString(R.string.you) : data.getOperatorNickname();
-                String targetUserDisplayNames = "";
+                String currentUserId = UserCache.getId();
+                boolean isOperatorSelf = currentUserId != null && currentUserId.equals(groupNotificationMessage.getOperatorUserId());
+                String operatorName = isOperatorSelf ? UIUtils.getString(R.string.you) : data.getOperatorNickname();
+                List<String> targetNames = new ArrayList<>();
                 List<String> targetUserDisplayNameList = data.getTargetUserDisplayNames();
-                for (String name : targetUserDisplayNameList) {
-                    targetUserDisplayNames += name.equals(curUserInfo.getName()) ? UIUtils.getString(R.string.you) : name;
+                List<String> targetUserIds = data.getTargetUserIds();
+                if (targetUserDisplayNameList != null) {
+                    for (int i = 0; i < targetUserDisplayNameList.size(); i++) {
+                        boolean isTargetSelf = currentUserId != null && targetUserIds != null
+                                && i < targetUserIds.size() && currentUserId.equals(targetUserIds.get(i));
+                        String name = targetUserDisplayNameList.get(i);
+                        targetNames.add(isTargetSelf ? UIUtils.getString(R.string.you) : name == null ? "" : name);
+                    }
                 }
+                String targetUserDisplayNames = TextUtils.join("、", targetNames);
                 if (operation.equalsIgnoreCase(GroupNotificationMessage.GROUP_OPERATION_CREATE)) {
                     notification = UIUtils.getString(R.string.created_group, operatorName);
                 } else if (operation.equalsIgnoreCase(GroupNotificationMessage.GROUP_OPERATION_DISMISS)) {
                     notification = operatorName + UIUtils.getString(R.string.dismiss_groups);
                 } else if (operation.equalsIgnoreCase(GroupNotificationMessage.GROUP_OPERATION_KICKED)) {
-                    if (operatorName.contains(UIUtils.getString(R.string.you))) {
+                    if (isOperatorSelf) {
                         notification = UIUtils.getString(R.string.remove_group_member, operatorName, targetUserDisplayNames);
                     } else {
                         notification = UIUtils.getString(R.string.remove_self, targetUserDisplayNames, operatorName);
