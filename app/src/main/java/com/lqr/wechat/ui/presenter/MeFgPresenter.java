@@ -41,12 +41,15 @@ public class MeFgPresenter extends BasePresenter<IMeFgView> {
                         if (!isViewAttached()) {
                             return;
                         }
-                        if (getUserInfoByIdResponse != null && getUserInfoByIdResponse.getCode() == 200) {
+                        if (getUserInfoByIdResponse != null && getUserInfoByIdResponse.getCode() == 200
+                                && getUserInfoByIdResponse.getResult() != null) {
                             GetUserInfoByIdResponse.ResultEntity result = getUserInfoByIdResponse.getResult();
 
-                            mUserInfo = new UserInfo(UserCache.getId(), result.getNickname(), Uri.parse(result.getPortraitUri()));
+                            String portraitUri = result.getPortraitUri();
+                            mUserInfo = new UserInfo(UserCache.getId(), result.getNickname(), Uri.parse(portraitUri == null ? "" : portraitUri));
                             if (TextUtils.isEmpty(mUserInfo.getPortraitUri().toString())) {
-                                mUserInfo.setPortraitUri(Uri.parse(DBManager.getInstance().getPortraitUri(mUserInfo)));
+                                String defaultPortraitUri = DBManager.getInstance().getPortraitUri(mUserInfo);
+                                mUserInfo.setPortraitUri(Uri.parse(defaultPortraitUri == null ? "" : defaultPortraitUri));
                             }
 
                             DBManager.getInstance().saveOrUpdateFriend(new Friend(mUserInfo.getUserId(), mUserInfo.getName(), mUserInfo.getPortraitUri().toString()));
@@ -64,12 +67,14 @@ public class MeFgPresenter extends BasePresenter<IMeFgView> {
             loadUserInfo();
         } else {
             mUserInfo = userInfo;
+            fillView();
         }
     }
 
     public void fillView() {
-        if (mUserInfo != null) {
-            Glide.with(mContext).load(mUserInfo.getPortraitUri()).centerCrop().into(getView().getIvHeader());
+        if (mUserInfo != null && isViewAttached()) {
+            Glide.with(mContext).load(mUserInfo.getPortraitUri())
+                    .placeholder(R.mipmap.default_header).error(R.mipmap.default_header).centerCrop().into(getView().getIvHeader());
             getView().getTvAccount().setText(UIUtils.getString(R.string.my_chat_account, mUserInfo.getUserId()));
             getView().getTvName().setText(mUserInfo.getName());
         }
