@@ -88,9 +88,9 @@ public abstract class BaseFragmentActivity<V, T extends BaseFragmentPresenter<V>
      * 设置AppBar和Toolbar
      */
     private void setupAppBarAndToolbar() {
-        //如果该应用运行在android 5.0以上设备，设置标题栏的z轴高度
-        if (mAppBar != null && Build.VERSION.SDK_INT > 21) {
-            mAppBar.setElevation(10.6f);
+        // Apply the toolbar elevation on Android 5.0 and later.
+        if (mAppBar != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            mAppBar.setElevation(getResources().getDimension(R.dimen.toolbar_elevation));
         }
 
         //如果界面中有使用toolbar，则使用toolbar替代actionbar
