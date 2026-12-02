@@ -121,7 +121,7 @@ public class RegisterActivity extends BaseActivity<IRegisterAtView, RegisterAtPr
 
     private boolean canRegister() {
         int nickNameLength = mEtNick.getText().toString().trim().length();
-        int pwdLength = mEtPwd.getText().toString().trim().length();
+        int pwdLength = mEtPwd.getText().toString().length();
         int phoneLength = mEtPhone.getText().toString().trim().length();
         int codeLength = mEtVerifyCode.getText().toString().trim().length();
         if (nickNameLength > 0 && pwdLength > 0 && phoneLength > 0 && codeLength > 0) {

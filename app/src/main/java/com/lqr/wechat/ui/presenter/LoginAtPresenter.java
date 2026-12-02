@@ -25,7 +25,7 @@ public class LoginAtPresenter extends BasePresenter<ILoginAtView> {
 
     public void login() {
         String phone = getView().getEtPhone().getText().toString().trim();
-        String pwd = getView().getEtPwd().getText().toString().trim();
+        String pwd = getView().getEtPwd().getText().toString();
 
         if (TextUtils.isEmpty(phone)) {
             UIUtils.showToast(UIUtils.getString(R.string.phone_not_empty));

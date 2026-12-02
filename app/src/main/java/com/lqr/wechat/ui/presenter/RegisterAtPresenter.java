@@ -56,8 +56,7 @@ public class RegisterAtPresenter extends BasePresenter<IRegisterAtView> {
                 .flatMap(new Func1<CheckPhoneResponse, Observable<SendCodeResponse>>() {
                     @Override
                     public Observable<SendCodeResponse> call(CheckPhoneResponse checkPhoneResponse) {
-                        int code = checkPhoneResponse.getCode();
-                        if (code == 200) {
+                        if (checkPhoneResponse != null && checkPhoneResponse.getCode() == 200 && checkPhoneResponse.isResult()) {
                             return ApiRetrofit.getInstance().sendCode(AppConst.REGION, phone);
                         } else {
                             return Observable.error(new ServerException(UIUtils.getString(R.string.phone_not_available)));
@@ -116,7 +115,7 @@ public class RegisterAtPresenter extends BasePresenter<IRegisterAtView> {
 
     public void register() {
         String phone = getView().getEtPhone().getText().toString().trim();
-        String password = getView().getEtPwd().getText().toString().trim();
+        String password = getView().getEtPwd().getText().toString();
         String nickName = getView().getEtNickName().getText().toString().trim();
         String code = getView().getEtVerifyCode().getText().toString().trim();
 
@@ -174,6 +173,7 @@ public class RegisterAtPresenter extends BasePresenter<IRegisterAtView> {
                     } else {
                         UIUtils.showToast(UIUtils.getString(R.string.login_error));
                         mContext.jumpToActivity(LoginActivity.class);
+                        mContext.finish();
                     }
                 }, this::registerError));
     }
