@@ -34,7 +34,8 @@ public class BaseApp extends MultiDexApplication {
         mContext = getApplicationContext();
         mMainThread = Thread.currentThread();
         mMainThreadId = android.os.Process.myTid();
-        mHandler = new Handler();
+        mMainLooper = Looper.getMainLooper();
+        mHandler = new Handler(mMainLooper);
 
     }
 

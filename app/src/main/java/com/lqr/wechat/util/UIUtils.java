@@ -37,29 +37,25 @@ public class UIUtils {
         showToast(msg, Toast.LENGTH_SHORT);
     }
 
-    public static void showToast(String msg, int duration) {
-        if (mToast == null) {
-            mToast = Toast.makeText(getContext(), "", duration);
-        }
-        mToast.setText(msg);
-        mToast.show();
-    }
-
-    /**
-     * 用于在线程中执行弹土司操作
-     */
-    public static void showToastSafely(final String msg) {
-        UIUtils.getMainThreadHandler().post(new Runnable() {
-
+    public static void showToast(final String msg, final int duration) {
+        postTaskSafely(new Runnable() {
             @Override
             public void run() {
                 if (mToast == null) {
-                    mToast = Toast.makeText(getContext(), "", Toast.LENGTH_SHORT);
+                    mToast = Toast.makeText(getContext(), "", duration);
                 }
                 mToast.setText(msg);
+                mToast.setDuration(duration);
                 mToast.show();
             }
         });
+    }
+
+    /**
+     * Show a short toast on the main thread.
+     */
+    public static void showToastSafely(final String msg) {
+        showToast(msg);
     }
 
 
