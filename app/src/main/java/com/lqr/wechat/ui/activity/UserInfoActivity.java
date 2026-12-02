@@ -89,7 +89,11 @@ public class UserInfoActivity extends BaseActivity {
     @Override
     public void init() {
         Intent intent = getIntent();
-        mUserInfo = intent.getExtras().getParcelable("userInfo");
+        mUserInfo = intent == null ? null : intent.getParcelableExtra("userInfo");
+        if (mUserInfo == null) {
+            finish();
+            return;
+        }
         registerBR();
     }
 
@@ -109,6 +113,13 @@ public class UserInfoActivity extends BaseActivity {
         Glide.with(this).load(DBManager.getInstance().getPortraitUri(mUserInfo)).centerCrop().into(mIvHeader);
         mTvAccount.setText(UIUtils.getString(R.string.my_chat_account, mUserInfo.getUserId()));
         mTvName.setText(mUserInfo.getName());
+        mTvNickName.setText("");
+        mTvNickName.setVisibility(View.INVISIBLE);
+        mBtnCheat.setVisibility(View.VISIBLE);
+        mBtnAddToContact.setVisibility(View.GONE);
+        mOivAliasAndTag.setVisibility(View.VISIBLE);
+        mLlArea.setVisibility(View.VISIBLE);
+        mLlSignature.setVisibility(View.VISIBLE);
 
         if (mFriend == null) {//陌生人
             mBtnCheat.setVisibility(View.GONE);
@@ -121,11 +132,11 @@ public class UserInfoActivity extends BaseActivity {
                 mLlArea.setVisibility(View.GONE);
                 mLlSignature.setVisibility(View.GONE);
             } else if (DBManager.getInstance().isMyFriend(mFriend.getUserId())) {//我的朋友
-                String nickName = mFriend.getDisplayName();
-                mTvName.setText(nickName);
-                if (TextUtils.isEmpty(nickName)) {
-                    mTvNickName.setVisibility(View.INVISIBLE);
-                } else {
+                String alias = mFriend.getDisplayName();
+                boolean hasAlias = !TextUtils.isEmpty(alias);
+                mTvName.setText(hasAlias ? alias : mFriend.getName());
+                mTvNickName.setVisibility(hasAlias ? View.VISIBLE : View.INVISIBLE);
+                if (hasAlias) {
                     mTvNickName.setText(UIUtils.getString(R.string.nickname_colon, mFriend.getName()));
                 }
             } else {//陌生人
@@ -261,7 +272,10 @@ public class UserInfoActivity extends BaseActivity {
         BroadcastManager.getInstance(this).register(AppConst.CHANGE_INFO_FOR_USER_INFO, new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
-                mUserInfo = DBManager.getInstance().getUserInfo(mUserInfo.getUserId());
+                UserInfo userInfo = DBManager.getInstance().getUserInfo(mUserInfo.getUserId());
+                if (userInfo != null) {
+                    mUserInfo = userInfo;
+                }
                 initData();
             }
         });
