@@ -183,6 +183,9 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(addGroupMemberResponse -> {
+                    if (isViewAttached()) {
+                        mContext.hideWaitingDialog();
+                    }
                     if (addGroupMemberResponse != null && addGroupMemberResponse.getCode() == 200) {
                         LogUtils.sf("网络请求成功，开始添加群成员：");
                         Groups groups = DBManager.getInstance().getGroupsById(mSessionId);
@@ -204,10 +207,12 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
                             }
                         }
                         LogUtils.sf("添加群成员结束");
-                        mContext.hideWaitingDialog();
-                        loadData();
-                        LogUtils.sf("重新加载数据");
-                        UIUtils.showToast(UIUtils.getString(R.string.add_member_success));
+                        if (isViewAttached()) {
+                            loadData();
+                            UIUtils.showToast(UIUtils.getString(R.string.add_member_success));
+                        }
+                    } else if (isViewAttached()) {
+                        UIUtils.showToast(UIUtils.getString(R.string.add_member_fail));
                     }
                 }, this::addMembersError);
     }
@@ -218,6 +223,9 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(deleteGroupMemberResponse -> {
+                    if (isViewAttached()) {
+                        mContext.hideWaitingDialog();
+                    }
                     if (deleteGroupMemberResponse != null && deleteGroupMemberResponse.getCode() == 200) {
                         LogUtils.sf("网络请求成功，开始删除：");
                         for (int i = 0; i < mData.size(); i++) {
@@ -230,12 +238,11 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
                             }
                         }
                         LogUtils.sf("删除结束");
-                        mContext.hideWaitingDialog();
-                        setAdapter();
-                        UIUtils.showToast(UIUtils.getString(R.string.del_member_success));
-                    } else {
-                        LogUtils.sf("网络请求失败");
-                        mContext.hideWaitingDialog();
+                        if (isViewAttached()) {
+                            setAdapter();
+                            UIUtils.showToast(UIUtils.getString(R.string.del_member_success));
+                        }
+                    } else if (isViewAttached()) {
                         UIUtils.showToast(UIUtils.getString(R.string.del_member_fail));
                     }
                 }, this::delMembersError);
@@ -243,12 +250,18 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
 
     private void addMembersError(Throwable throwable) {
         LogUtils.sf(throwable.getLocalizedMessage());
+        if (!isViewAttached()) {
+            return;
+        }
         mContext.hideWaitingDialog();
         UIUtils.showToast(UIUtils.getString(R.string.add_member_fail));
     }
 
     private void delMembersError(Throwable throwable) {
         LogUtils.sf(throwable.getLocalizedMessage());
+        if (!isViewAttached()) {
+            return;
+        }
         mContext.hideWaitingDialog();
         UIUtils.showToast(UIUtils.getString(R.string.del_member_fail));
     }
@@ -311,12 +324,14 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
                         .subscribeOn(Schedulers.io())
                         .observeOn(AndroidSchedulers.mainThread())
                         .subscribe(quitGroupResponse -> {
-                            mContext.hideMaterialDialog();
+                            if (isViewAttached()) {
+                                mContext.hideMaterialDialog();
+                            }
                             if (quitGroupResponse != null && quitGroupResponse.getCode() == 200) {
                                 RongIMClient.getInstance().getConversation(mConversationType, mSessionId, new RongIMClient.ResultCallback<Conversation>() {
                                     @Override
                                     public void onSuccess(Conversation conversation) {
-                                        RongIMClient.getInstance().clearMessages(Conversation.ConversationType.GROUP, mSessionId, new RongIMClient.ResultCallback<Boolean>() {
+                                        RongIMClient.getInstance().clearMessages(mConversationType, mSessionId, new RongIMClient.ResultCallback<Boolean>() {
                                             @Override
                                             public void onSuccess(Boolean aBoolean) {
                                                 RongIMClient.getInstance().removeConversation(mConversationType, mSessionId, null);
@@ -339,8 +354,10 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
                                 BroadcastManager.getInstance(mContext).sendBroadcast(AppConst.UPDATE_CONVERSATIONS);
                                 BroadcastManager.getInstance(mContext).sendBroadcast(AppConst.UPDATE_GROUP);
                                 BroadcastManager.getInstance(mContext).sendBroadcast(AppConst.CLOSE_CURRENT_SESSION);
-                                mContext.finish();
-                            } else {
+                                if (isViewAttached()) {
+                                    mContext.finish();
+                                }
+                            } else if (isViewAttached()) {
                                 UIUtils.showToast(UIUtils.getString(R.string.exit_group_fail));
                             }
                         }, this::quitError)
@@ -350,6 +367,10 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
 
     private void quitError(Throwable throwable) {
         LogUtils.sf(throwable.getLocalizedMessage());
+        if (!isViewAttached()) {
+            return;
+        }
+        mContext.hideMaterialDialog();
         UIUtils.showToast(UIUtils.getString(R.string.exit_group_fail));
     }
 
