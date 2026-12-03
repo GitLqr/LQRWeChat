@@ -32,6 +32,7 @@ import butterknife.Bind;
 public class MainActivity extends BaseActivity<IMainAtView, MainAtPresenter> implements ViewPager.OnPageChangeListener, IMainAtView {
 
     private List<BaseFragment> mFragmentList = new ArrayList<>(4);
+    private int mPageScrollState = ViewPager.SCROLL_STATE_IDLE;
 
     @Bind(R.id.ibAddMenu)
     ImageButton mIbAddMenu;
@@ -149,7 +150,7 @@ public class MainActivity extends BaseActivity<IMainAtView, MainAtPresenter> imp
         mLlContacts.setOnClickListener(v -> bottomBtnClick(v));
         mLlDiscovery.setOnClickListener(v -> bottomBtnClick(v));
         mLlMe.setOnClickListener(v -> bottomBtnClick(v));
-        mVpContent.setOnPageChangeListener(this);
+        mVpContent.addOnPageChangeListener(this);
     }
 
     @Override
@@ -283,22 +284,18 @@ public class MainActivity extends BaseActivity<IMainAtView, MainAtPresenter> imp
 
     @Override
     public void onPageSelected(int position) {
-        if (position == 1) {
-            //如果是“通讯录”页被选中，则显示快速导航条
-            FragmentFactory.getInstance().getContactsFragment().showQuickIndexBar(true);
-        } else {
-            FragmentFactory.getInstance().getContactsFragment().showQuickIndexBar(false);
-        }
+        updateQuickIndexBar();
     }
 
     @Override
     public void onPageScrollStateChanged(int state) {
-        if (state != ViewPager.SCROLL_STATE_IDLE) {
-            //滚动过程中隐藏快速导航条
-            FragmentFactory.getInstance().getContactsFragment().showQuickIndexBar(false);
-        } else {
-            FragmentFactory.getInstance().getContactsFragment().showQuickIndexBar(true);
-        }
+        mPageScrollState = state;
+        updateQuickIndexBar();
+    }
+
+    private void updateQuickIndexBar() {
+        FragmentFactory.getInstance().getContactsFragment().showQuickIndexBar(
+                mPageScrollState == ViewPager.SCROLL_STATE_IDLE && mVpContent.getCurrentItem() == 1);
     }
 
     private void registerBR() {
