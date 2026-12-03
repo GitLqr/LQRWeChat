@@ -13,6 +13,9 @@ import android.widget.TextView;
 
 import com.bm.library.PhotoView;
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.resource.drawable.GlideDrawable;
+import com.bumptech.glide.request.RequestListener;
+import com.bumptech.glide.request.target.Target;
 import com.lqr.wechat.R;
 import com.lqr.wechat.api.ApiRetrofit;
 import com.lqr.wechat.app.AppConst;
@@ -65,7 +68,24 @@ public class ShowBigImageActivity extends BaseActivity {
             return;
         }
         mPv.enable();// 启用图片缩放功能
-        Glide.with(this).load(Uri.parse(mUrl)).placeholder(R.mipmap.default_image).centerCrop().into(mPv);
+        mPb.setVisibility(View.VISIBLE);
+        Glide.with(this).load(Uri.parse(mUrl))
+                .placeholder(R.mipmap.default_image)
+                .fitCenter()
+                .listener(new RequestListener<Uri, GlideDrawable>() {
+                    @Override
+                    public boolean onException(Exception e, Uri model, Target<GlideDrawable> target, boolean isFirstResource) {
+                        mPb.setVisibility(View.GONE);
+                        return false;
+                    }
+
+                    @Override
+                    public boolean onResourceReady(GlideDrawable resource, Uri model, Target<GlideDrawable> target, boolean isFromMemoryCache, boolean isFirstResource) {
+                        mPb.setVisibility(View.GONE);
+                        return false;
+                    }
+                })
+                .into(mPv);
     }
 
     @Override
