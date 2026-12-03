@@ -20,6 +20,7 @@ import com.lqr.wechat.R;
 public class QuickIndexBar extends View {
 
     private Paint mPaint;
+    private final Rect mTextBounds = new Rect();
     private float mTextSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 14, getResources().getDisplayMetrics());
     private static final String[] LETTERS = new String[]{
             "↑", "☆", "A", "B", "C", "D", "E", "F", "G", "H",
@@ -77,18 +78,15 @@ public class QuickIndexBar extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        setBackgroundColor(Color.TRANSPARENT);
-
         for (int i = 0; i < LETTERS.length; i++) {
             String text = LETTERS[i];
             //计算坐标
             //x坐标为单元格宽度的一半 减去 文字宽度的一半
             int x = (int) (mCellWidth / 2.0f - mPaint.measureText(text) / 2.0f);
 
-            Rect bounds = new Rect();
-            mPaint.getTextBounds(text, 0, text.length(), bounds);
+            mPaint.getTextBounds(text, 0, text.length(), mTextBounds);
             //文本的高度
-            int textHeight = bounds.height();
+            int textHeight = mTextBounds.height();
 
             //y坐标为单元格高度的一半 + 文字高度的一半 + 上面有多少个单元格的高度(index * mCellHeight)
             int y = (int) (mCellHeight / 2.0f + textHeight / 2.0f + i * mCellHeight);
@@ -101,41 +99,29 @@ public class QuickIndexBar extends View {
 
     @Override
     public boolean onTouchEvent(MotionEvent event) {
-        int index = -1;
-        switch (event.getAction()) {
+        switch (event.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
-                index = (int) (event.getY() / mCellHeight);//   y值/每个单元格的高度 = 当前单元格的索引
-                if (index >= 0 && index < LETTERS.length) {
-                    if (index != mTouchIndex) {
-                        if (mListener != null) {
-                            mListener.onLetterUpdate(LETTERS[index]);
-                            mTouchIndex = index;
-                        }
-                    }
-                }
-                setBackgroundColor(getResources().getColor(R.color.side_bar_pressed));
-                break;
             case MotionEvent.ACTION_MOVE:
-                index = (int) (event.getY() / mCellHeight);
-                if (index >= 0 && index < LETTERS.length) {
-                    if (index != mTouchIndex) {
+                if (mCellHeight > 0 && event.getY() >= 0) {
+                    int index = (int) (event.getY() / mCellHeight);
+                    if (index < LETTERS.length && index != mTouchIndex) {
+                        mTouchIndex = index;
                         if (mListener != null) {
                             mListener.onLetterUpdate(LETTERS[index]);
-                            mTouchIndex = index;
                         }
                     }
                 }
                 setBackgroundColor(getResources().getColor(R.color.side_bar_pressed));
                 break;
             case MotionEvent.ACTION_UP:
+            case MotionEvent.ACTION_CANCEL:
                 mTouchIndex = -1;
+                setBackgroundColor(Color.TRANSPARENT);
                 if (mListener != null) {
                     mListener.onLetterCancel();
                 }
-                setBackgroundColor(Color.TRANSPARENT);
                 break;
         }
-//        invalidate();//重新调用onDraw方法实现选中的字母更改颜色
         return true;
     }
 }
