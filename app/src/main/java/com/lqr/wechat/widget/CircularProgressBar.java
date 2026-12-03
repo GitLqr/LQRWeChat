@@ -20,7 +20,7 @@ public class CircularProgressBar extends View {
 	private Paint mPaint = new Paint();
 	private RectF mRectF = new RectF();
 	
-	private int mBackgroundColor = Color.LTGRAY;
+	private int mTrackColor = Color.LTGRAY;
 	private int mPrimaryColor = Color.parseColor("#6DCAEC");
 	private float mStrokeWidth = 10F;
 	
@@ -58,14 +58,12 @@ public class CircularProgressBar extends View {
 	}
 	
 	/**
-	 * 设置进度条的最大值, 该值要 大于 0
+	 * Set the maximum, normalizing non-positive values to one and clamping progress.
 	 * @param max
 	 */
 	public void setMax( int max ) {
-		if( max < 0 ) {
-			max = 0;
-		}
-		mDuration = max;
+		mDuration = Math.max(1, max);
+		setProgress(mProgress);
 	}
 	
 	/**
@@ -77,13 +75,11 @@ public class CircularProgressBar extends View {
 	}
 	
 	/**
-	 * 设置进度条的当前的值
+	 * Set progress within the inclusive range from zero to the maximum.
 	 * @param progress 
 	 */
 	public void setProgress( int progress ) {
-		if( progress > mDuration ) {
-			progress = mDuration;
-		}
+		progress = Math.max(0, Math.min(progress, mDuration));
 		mProgress = progress;
 		if( mOnChangeListener != null ) {
 			mOnChangeListener.onChange(mDuration, progress, getRateOfProgress());
@@ -100,10 +96,11 @@ public class CircularProgressBar extends View {
 	}
 	
 	/**
-	 * 设置进度条背景的颜色
+	 * Set the color of the unfilled ring independently of the View background.
 	 */
-	public void setBackgroundColor( int color ) {
-		mBackgroundColor = color;
+	public void setTrackColor( int color ) {
+		mTrackColor = color;
+		invalidate();
 	}
 	
 	/**
@@ -111,19 +108,23 @@ public class CircularProgressBar extends View {
 	 */
 	public void setPrimaryColor( int color ) {
 		mPrimaryColor = color;
+		invalidate();
 	}
 	
 	/**
-	 * 设置环形的宽度
+	 * Set a finite, non-negative ring width.
 	 * @param width
 	 */
 	public void setCircleWidth(float width) {
+		if (Float.isNaN(width) || Float.isInfinite(width) || width < 0) {
+			throw new IllegalArgumentException("Circle width must be finite and non-negative");
+		}
 		mStrokeWidth = width;
-		
+		invalidate();
 	}
 
 	@Override
-	protected synchronized void onDraw(Canvas canvas) {
+	protected void onDraw(Canvas canvas) {
 		super.onDraw(canvas);
 		
 		int halfWidth = getWidth() / 2;
@@ -132,9 +133,8 @@ public class CircularProgressBar extends View {
 		float halfStrokeWidth = mStrokeWidth / 2;
 		
 		// 设置画笔
-		mPaint.setColor(mBackgroundColor);
+		mPaint.setColor(mTrackColor);
 		mPaint.setDither(true);
-		mPaint.setFlags(Paint.ANTI_ALIAS_FLAG);
 		mPaint.setAntiAlias(true);
 		mPaint.setStrokeWidth(mStrokeWidth);
 		mPaint.setStyle(Paint.Style.STROKE);	//设置图形为空心
@@ -149,7 +149,6 @@ public class CircularProgressBar extends View {
 		mRectF.left = halfWidth - radius + halfStrokeWidth;
 		mRectF.right = halfWidth + radius - halfStrokeWidth;
 		canvas.drawArc(mRectF, -90, getRateOfProgress() * 360, false, mPaint);
-		canvas.save();
 	}
 	
 	/**
