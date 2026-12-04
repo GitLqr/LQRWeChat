@@ -2,6 +2,7 @@ package com.lqr.wechat.util;
 
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.Locale;
 
 /**
  * 判断文件类型
@@ -147,10 +148,15 @@ public class MediaFileUtils {
     }
 
     public static MediaFileType getFileType(String path) {
-        int lastDot = path.lastIndexOf(".");
-        if (lastDot < 0)
+        if (path == null) {
             return null;
-        return sFileTypeMap.get(path.substring(lastDot + 1).toUpperCase());
+        }
+        int lastDot = path.lastIndexOf(".");
+        if (lastDot < 0 || lastDot == path.length() - 1)
+            return null;
+        //The table is keyed by upper case extensions; Locale.US keeps the Turkish
+        //dotless i from turning "mid" into "MİD"
+        return sFileTypeMap.get(path.substring(lastDot + 1).toUpperCase(Locale.US));
     }
 
     //根据视频文件路径判断文件类型  
