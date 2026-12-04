@@ -31,7 +31,8 @@ public class MainAtPresenter extends BasePresenter<IMainAtView> {
      */
     private void connect(String token) {
 
-        if (UIUtils.getContext().getApplicationInfo().packageName.equals(MyApp.getCurProcessName(UIUtils.getContext()))) {
+        //Only the main process connects; a null process name must not drop the connection
+        if (MyApp.isMainProcess()) {
 
             /**
              * IMKit SDK调用第二步,建立与服务器的连接

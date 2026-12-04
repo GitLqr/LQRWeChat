@@ -86,12 +86,30 @@ import retrofit2.converter.gson.GsonConverterFactory;
  */
 public class MyApp extends BaseApp implements RongIMClient.OnReceiveMessageListener {
 
+    private static final String PUSH_PROCESS_NAME = "io.rong.push";
+
+    private static boolean sMainProcess = true;
+
+    /**
+     * True when the app runs in the main process; only it initialises the business SDKs
+     */
+    public static boolean isMainProcess() {
+        return sMainProcess;
+    }
+
     @Override
     public void onCreate() {
         super.onCreate();
+        String processName = getCurProcessName(this);
+        //getRunningAppProcesses returns null on some ROMs; treat that as the main process
+        //so a missing answer never leaves the whole app uninitialised
+        sMainProcess = processName == null || getPackageName().equals(processName);
+        //Rong must be initialised in both the main and the push process
+        initRongCloud(processName);
+        if (!sMainProcess) {
+            return;
+        }
         LitePal.initialize(this);
-        //初始化融云
-        initRongCloud();
         //初始化红包
         initRedPacket();
         //初始化仿微信控件ImagePicker
@@ -326,19 +344,21 @@ public class MyApp extends BaseApp implements RongIMClient.OnReceiveMessageListe
         return dataEntity;
     }
 
-    private void initRongCloud() {
+    private void initRongCloud(String processName) {
         /**
          * OnCreate 会被多个进程重入，这段保护代码，确保只有您需要使用 RongIMClient 的进程和 Push 进程执行了 init。
          * io.rong.push 为融云 push 进程名称，不可修改。
          */
-        if (getApplicationInfo().packageName.equals(getCurProcessName(getApplicationContext())) ||
-                "io.rong.push".equals(getCurProcessName(getApplicationContext()))) {
+        if (sMainProcess || PUSH_PROCESS_NAME.equals(processName)) {
             RongIMClient.init(this);
         }
 
-        //监听接收到的消息
-        RongIMClient.setOnReceiveMessageListener(this);
+        //The listener writes to the database, so it only belongs to the main process
+        if (sMainProcess) {
+            RongIMClient.setOnReceiveMessageListener(this);
+        }
         try {
+            //Custom message types are needed in the push process too, or it cannot parse them
             RongIMClient.registerMessageType(RedPacketMessage.class);
             RongIMClient.registerMessageType(DeleteContactMessage.class);
         } catch (AnnotationNotFoundException e) {
@@ -432,13 +452,23 @@ public class MyApp extends BaseApp implements RongIMClient.OnReceiveMessageListe
 
     public static String getCurProcessName(Context context) {
 
-        int pid = android.os.Process.myPid();
-
+        if (context == null) {
+            return null;
+        }
         ActivityManager activityManager = (ActivityManager) context
                 .getSystemService(Context.ACTIVITY_SERVICE);
+        if (activityManager == null) {
+            return null;
+        }
+        //Some ROMs return null here, so the list cannot be walked directly
+        List<ActivityManager.RunningAppProcessInfo> processes = activityManager.getRunningAppProcesses();
+        if (processes == null) {
+            return null;
+        }
 
-        for (ActivityManager.RunningAppProcessInfo appProcess : activityManager
-                .getRunningAppProcesses()) {
+        int pid = android.os.Process.myPid();
+
+        for (ActivityManager.RunningAppProcessInfo appProcess : processes) {
 
             if (appProcess.pid == pid) {
                 return appProcess.processName;
