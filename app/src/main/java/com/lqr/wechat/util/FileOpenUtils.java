@@ -1,8 +1,12 @@
 package com.lqr.wechat.util;
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
+import android.support.v4.content.FileProvider;
+import android.text.TextUtils;
 
 import java.io.File;
 
@@ -12,48 +16,7 @@ import java.io.File;
  */
 public class FileOpenUtils {
 
-    /**
-     * 调用自带的视频播放器
-     *
-     * @param context
-     * @param path
-     */
-    private static void openVideo(Context context, String path) {
-        Uri uri = Uri.parse(path);
-        Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        intent.setDataAndType(uri, "video/mp4");// "video/mp4"
-        context.startActivity(intent);
-    }
-
-    /**
-     * 调用自带的音频播放器
-     *
-     * @param context
-     * @param path
-     */
-    private static void openAudio(Context context, String path) {
-        File f = new File(path);
-        Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        intent.setDataAndType(Uri.fromFile(f), "audio/*");// "audio/mp3"
-        context.startActivity(intent);
-    }
-
-    /**
-     * 调用自带的图库
-     *
-     * @param context
-     * @param path
-     */
-    private static void openPic(Context context, String path) {
-        File f = new File(path);
-        Intent intent = new Intent();
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        intent.setAction(Intent.ACTION_VIEW);
-        intent.setDataAndType(Uri.fromFile(f), "image/*");
-        context.startActivity(intent);
-    }
+    private static final String FILE_PROVIDER_SUFFIX = ".fileprovider";
 
     /**
      * 调用手机上能打开对应类型文件的程序
@@ -63,19 +26,43 @@ public class FileOpenUtils {
      * @return true表示成功找到程序，false表示找不到能成功打开的程序
      */
     public static boolean openFile(Context context, String path) {
-        String mimeType = MimeTypeUtils.getMimeType(path);
-        File f = new File(path);
-        Intent intent = new Intent();
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        intent.setAction(Intent.ACTION_VIEW);
-        intent.setDataAndType(Uri.fromFile(f), mimeType);
+        if (context == null || TextUtils.isEmpty(path)) {
+            return false;
+        }
+        File file = new File(path);
+        if (!file.isFile()) {
+            return false;
+        }
+        Uri uri = getShareUri(context, file);
+        if (uri == null) {
+            //The file lives outside the roots declared in res/xml/file_paths.xml
+            return false;
+        }
+        Intent intent = new Intent(Intent.ACTION_VIEW);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        intent.setDataAndType(uri, MimeTypeUtils.getMimeType(path));
         try {
             context.startActivity(intent);
             return true;
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (ActivityNotFoundException e) {
             return false;
         }
     }
 
+    /**
+     * 7.0 起禁止把 file:// uri 交给别的应用，改用 FileProvider 的 content:// uri
+     *
+     * @return null 表示该文件不在 file_paths.xml 声明的目录内
+     */
+    private static Uri getShareUri(Context context, File file) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
+            return Uri.fromFile(file);
+        }
+        try {
+            return FileProvider.getUriForFile(context,
+                    context.getPackageName() + FILE_PROVIDER_SUFFIX, file);
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
 }

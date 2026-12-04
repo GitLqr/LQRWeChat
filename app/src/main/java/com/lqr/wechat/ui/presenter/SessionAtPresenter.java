@@ -129,7 +129,9 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
                         Uri localUri = fileMessage.getLocalPath();
                         String localPath = localUri == null ? null : localUri.getPath();
                         if (!TextUtils.isEmpty(localPath) && new File(localPath).isFile()) {
-                            FileOpenUtils.openFile(mContext, localPath);
+                            if (!FileOpenUtils.openFile(mContext, localPath)) {
+                                UIUtils.showToast(UIUtils.getString(R.string.open_file_failed));
+                            }
                         } else if (fileMessage.getMediaUrl() != null && !TextUtils.isEmpty(fileMessage.getMediaUrl().toString())) {
                             downloadMediaMessage(message);
                         } else {

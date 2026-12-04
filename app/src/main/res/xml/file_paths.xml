@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Roots the FileProvider may hand out. Android 7.0+ rejects file:// uris, so
+     opened files are shared through this provider instead. -->
+<paths>
+    <!-- Files received from the IM SDK and files the app writes itself -->
+    <files-path name="internal_files" path="."/>
+    <!-- Image thumbnails, see ImageUtils.genThumbImgFile -->
+    <cache-path name="internal_cache" path="."/>
+    <!-- Photos picked from the gallery, recordings and anything on the SD card;
+         this also covers the Android/data/<package> directories below it -->
+    <external-path name="external_storage" path="."/>
+</paths>

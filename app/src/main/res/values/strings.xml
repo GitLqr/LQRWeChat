@@ -183,6 +183,7 @@
     <string name="red_pack">红包</string>
     <string name="wx_red_pack">微信红包</string>
     <string name="file_out_of_date">文件已过期</string>
+    <string name="open_file_failed">没有可以打开该文件的程序</string>
     <string name="SET_TEXT_TYPING_TITLE">对方正在输入</string>
     <string name="SET_VOICE_TYPING_TITLE">对方正在讲话</string>
 
