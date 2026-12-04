@@ -43,6 +43,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.litepal.LitePal;
 
+import java.io.IOException;
 import java.util.List;
 
 import cn.sharesdk.framework.ShareSDK;
@@ -53,6 +54,7 @@ import io.rong.imlib.model.Message;
 import io.rong.imlib.model.MessageContent;
 import io.rong.message.ContactNotificationMessage;
 import io.rong.message.GroupNotificationMessage;
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -366,6 +368,22 @@ public class MyApp extends BaseApp implements RongIMClient.OnReceiveMessageListe
         }
     }
 
+    /**
+     * Reads the error body of a failed response. It is the only way to see what the
+     * server actually said; toString() on the body just prints the object address.
+     */
+    private static String readErrorBody(Response<?> response) {
+        ResponseBody errorBody = response.errorBody();
+        if (errorBody == null) {
+            return "no error body";
+        }
+        try {
+            return errorBody.string();
+        } catch (IOException e) {
+            return "unreadable error body: " + e.getMessage();
+        }
+    }
+
     private void initRedPacket() {
         //初始化红包SDK
         RedPacket.getInstance().initRedPacket(this, RPConstant.AUTH_METHOD_SIGN, new RPInitRedPacketCallback() {
@@ -387,8 +405,15 @@ public class MyApp extends BaseApp implements RongIMClient.OnReceiveMessageListe
                 call.enqueue(new Callback<SignModel>() {
                     @Override
                     public void onResponse(Call<SignModel> call, Response<SignModel> response) {
+                        String statusCode = response.code() + "";
                         if (response.isSuccessful()) {
                             SignModel signModel = response.body();
+                            //A successful response with an empty body would NPE on every field below
+                            if (signModel == null) {
+                                LogUtils.d("StatusCode : " + statusCode + " Message : empty response body");
+                                callback.onError(statusCode, "empty response body");
+                                return;
+                            }
                             LogUtils.sf(signModel.toString());
                             //赋值返回参数给TokenData
                             TokenData tokenData = new TokenData();
@@ -399,17 +424,19 @@ public class MyApp extends BaseApp implements RongIMClient.OnReceiveMessageListe
                             //回传签名参数给红包SDK
                             callback.onSuccess(tokenData);
                         } else {
-                            String statusCode = response.code() + "";
-                            callback.onError(statusCode, response.errorBody().toString());
-                            LogUtils.d("StatusCode : " + statusCode + " Message : " + response.errorBody().toString());
+                            //errorBody().toString() only prints the object address
+                            String message = readErrorBody(response);
+                            callback.onError(statusCode, message);
+                            LogUtils.d("StatusCode : " + statusCode + " Message : " + message);
                         }
 
                     }
 
                     @Override
                     public void onFailure(Call<SignModel> call, Throwable t) {
-                        LogUtils.d("onFailure :" + t.getMessage());
-                        callback.onError("onFailure", t.getMessage());
+                        String message = t.getMessage() == null ? t.getClass().getSimpleName() : t.getMessage();
+                        LogUtils.d("onFailure :" + message);
+                        callback.onError("onFailure", message);
                     }
                 });
             }

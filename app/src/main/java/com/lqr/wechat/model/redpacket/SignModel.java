@@ -19,12 +19,17 @@ public class SignModel {
 
     @Override
     public String toString() {
+        //The sign is a credential for the red packet SDK, it must not end up in a log
         return "SignModel{" +
                 "partner='" + partner + '\'' +
                 ", user_id='" + user_id + '\'' +
                 ", timestamp='" + timestamp + '\'' +
-                ", sign='" + sign + '\'' +
+                ", sign='" + maskSign() + '\'' +
                 ", reg_hongbao_user='" + reg_hongbao_user + '\'' +
                 '}';
+    }
+
+    private String maskSign() {
+        return sign == null || sign.length() == 0 ? "" : "***";
     }
 }
