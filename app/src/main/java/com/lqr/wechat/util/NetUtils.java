@@ -1,11 +1,12 @@
 package com.lqr.wechat.util;
 
 import android.app.Activity;
-import android.content.ComponentName;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.provider.Settings;
 
 /**
  * @创建者 GitLqr
@@ -33,44 +34,45 @@ public class NetUtils {
      * 判断网络是否可用
      */
     public static boolean isNetworkAvailable(Context context) {
-
-        ConnectivityManager connectivity = (ConnectivityManager) context
-                .getSystemService(Context.CONNECTIVITY_SERVICE);
-
-        if (null != connectivity) {
-            NetworkInfo info = connectivity.getActiveNetworkInfo();
-            if (null != info && info.isConnected()) {
-                if (info.getState() == NetworkInfo.State.CONNECTED) {
-                    return true;
-                }
-            }
-        }
-        return false;
+        NetworkInfo info = getActiveNetworkInfo(context);
+        //没有网络时 getActiveNetworkInfo 返回 null，不能直接调用它的方法
+        return info != null && info.isConnected();
     }
 
     /**
      * 判断是否是wifi连接
      */
     public static boolean isWifi(Context context) {
-        ConnectivityManager cm = (ConnectivityManager) context
-                .getSystemService(Context.CONNECTIVITY_SERVICE);
-
-        if (cm == null)
-            return false;
-        return cm.getActiveNetworkInfo().getType() == ConnectivityManager.TYPE_WIFI;
-
+        NetworkInfo info = getActiveNetworkInfo(context);
+        return info != null && info.getType() == ConnectivityManager.TYPE_WIFI;
     }
 
     /**
      * 打开网络设置界面
      */
     public static void openSetting(Activity activity) {
-        Intent intent = new Intent("/");
-        ComponentName cm = new ComponentName("com.android.settings",
-                "com.android.settings.WirelessSettings");
-        intent.setComponent(cm);
-        intent.setAction("android.intent.action.VIEW");
-        activity.startActivityForResult(intent, 0);
+        if (activity == null) {
+            return;
+        }
+        try {
+            activity.startActivityForResult(
+                    new Intent(Settings.ACTION_WIRELESS_SETTINGS), 0);
+        } catch (ActivityNotFoundException e) {
+            //部分 ROM 没有单独的无线设置页，退回到系统设置首页
+            activity.startActivityForResult(new Intent(Settings.ACTION_SETTINGS), 0);
+        }
     }
 
-}  
+    private static NetworkInfo getActiveNetworkInfo(Context context) {
+        if (context == null) {
+            return null;
+        }
+        ConnectivityManager cm = (ConnectivityManager) context
+                .getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (cm == null) {
+            return null;
+        }
+        return cm.getActiveNetworkInfo();
+    }
+
+}
