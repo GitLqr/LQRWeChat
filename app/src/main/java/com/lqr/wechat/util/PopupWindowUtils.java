@@ -1,10 +1,10 @@
 package com.lqr.wechat.util;
 
-import android.annotation.TargetApi;
 import android.app.Activity;
+import android.graphics.Rect;
 import android.graphics.drawable.BitmapDrawable;
-import android.os.Build;
 import android.support.annotation.NonNull;
+import android.support.v4.widget.PopupWindowCompat;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -84,16 +84,25 @@ public class PopupWindowUtils {
      */
     public static PopupWindow getPopupWindowAsDropDownParentAuto(View contentView, int width, int height, View anchorView, Activity activity) {
 
-        //        View itemView = (View) contentView.getParent();// 得到contentView的父控件
+        Rect visibleFrame = new Rect();
+        anchorView.getWindowVisibleDisplayFrame(visibleFrame);
+        if (visibleFrame.isEmpty()) {
+            visibleFrame.set(0, 0, activity.getWindowManager().getDefaultDisplay().getWidth(),
+                    activity.getWindowManager().getDefaultDisplay().getHeight());
+        }
+        contentView.measure(makeMeasureSpec(width, visibleFrame.width()),
+                makeMeasureSpec(height, visibleFrame.height()));
+        int popupHeight = height >= 0 ? height : height == ViewGroup.LayoutParams.MATCH_PARENT
+                ? visibleFrame.height() : contentView.getMeasuredHeight();
         PopupWindow popupWindow = getPopupWindow(contentView, width, height);
 
-        // 控制它放置的位置
-        if (isShowBottom(activity, anchorView)) {// 显示popupwindow在itemView的下方，偏移量都为0
-            popupWindow.showAsDropDown(anchorView, 0, 0);
-        } else {// 显示popupwindow在itemView的上方，偏移量y都为-2*itemView.getHeight()
-            popupWindow.showAsDropDown(anchorView, 0,
-                    -2 * anchorView.getHeight());
-        }
+        int[] location = new int[2];
+        anchorView.getLocationOnScreen(location);
+        int spaceBelow = visibleFrame.bottom - location[1] - anchorView.getHeight();
+        int spaceAbove = location[1] - visibleFrame.top;
+        boolean showBelow = spaceBelow >= popupHeight || spaceBelow >= spaceAbove;
+        int yoff = showBelow ? 0 : -anchorView.getHeight() - popupHeight;
+        PopupWindowCompat.showAsDropDown(popupWindow, anchorView, 0, yoff, Gravity.START);
 
         return popupWindow;
     }
@@ -117,7 +126,7 @@ public class PopupWindowUtils {
     }
 
     /**
-     * 得到在指定某个视图外的popupwindow并显示(该方法只支持4.4以上)
+     * Show a popup outside the anchor with gravity support on all supported Android versions.
      *
      * @param contentView popupwindow要显示的视图
      * @param width       popupwindow的宽度
@@ -128,41 +137,19 @@ public class PopupWindowUtils {
      * @param yoff        y轴偏移量
      * @return
      */
-    @TargetApi(Build.VERSION_CODES.KITKAT)
     public static PopupWindow getPopupWindowAsDropDown(View contentView, int width, int height, View anchorView, int gravityType, int xoff, int yoff) {
         PopupWindow popupWindow = getPopupWindow(contentView, width, height);
-        popupWindow.showAsDropDown(anchorView, xoff, yoff, gravityType);
+        PopupWindowCompat.showAsDropDown(popupWindow, anchorView, xoff, yoff, gravityType);
         return popupWindow;
     }
 
 
-    /**
-     * 判断popupWindow是否显示在条目的下方
-     *
-     * @param itemView
-     * @return
-     */
-    private static boolean isShowBottom(Activity context, View itemView) {
-        // 得到屏幕的高度
-        // int heightPixels =
-        // getResources().getDisplayMetrics().heightPixels;//方式1
-        int screenHeight = context.getWindowManager().getDefaultDisplay().getHeight();// 方式2
-
-        int[] location = new int[2];
-        // location[0]-->x
-        // location[1]-->y
-        itemView.getLocationInWindow(location);
-        // 得到itemView在屏幕中Y轴的值
-        int itemViewY = location[1];
-
-        // 得到itemView距离屏幕底部的距离
-        int distance = screenHeight - itemViewY - itemView.getHeight();
-
-        if (distance < itemView.getHeight()) {// 条目下方放不下popupWindow
-            return false;
-        } else {// 条目下方放得下popupWindow
-            return true;
+    private static int makeMeasureSpec(int dimension, int available) {
+        if (dimension >= 0) {
+            return View.MeasureSpec.makeMeasureSpec(dimension, View.MeasureSpec.EXACTLY);
         }
+        return View.MeasureSpec.makeMeasureSpec(available, dimension == ViewGroup.LayoutParams.MATCH_PARENT
+                ? View.MeasureSpec.EXACTLY : View.MeasureSpec.AT_MOST);
     }
 
     /**
@@ -208,9 +195,7 @@ public class PopupWindowUtils {
      * 使window变亮
      */
     public static void makeWindowLight(Activity activity) {
-        WindowManager.LayoutParams lp = activity.getWindow().getAttributes();
-        lp.alpha = 1f;
-        activity.getWindow().setAttributes(lp);
+        makeWindowDark(activity, 1f);
     }
 
 
