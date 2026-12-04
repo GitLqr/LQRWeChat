@@ -21,7 +21,7 @@ import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Friend;
 import com.lqr.wechat.db.model.Groups;
 import com.lqr.wechat.manager.BroadcastManager;
-import com.lqr.wechat.manager.JsonMananger;
+import com.lqr.wechat.manager.JsonManager;
 import com.lqr.wechat.model.cache.UserCache;
 import com.lqr.wechat.model.data.GroupNotificationMessageData;
 import com.lqr.wechat.model.message.DeleteContactMessage;
@@ -59,7 +59,6 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 import retrofit2.Retrofit;
-import retrofit2.adapter.rxjava.HttpException;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 /**
@@ -134,10 +133,7 @@ public class MyApp extends BaseApp implements RongIMClient.OnReceiveMessageListe
                 //对方同意我的好友请求
                 ContactNotificationMessageData c = null;
                 try {
-                    c = JsonMananger.jsonToBean(contactNotificationMessage.getExtra(), ContactNotificationMessageData.class);
-                } catch (HttpException e) {
-                    e.printStackTrace();
-                    return false;
+                    c = JsonManager.jsonToBean(contactNotificationMessage.getExtra(), ContactNotificationMessageData.class);
                 } catch (JSONException e) {
                     e.printStackTrace();
                     return false;

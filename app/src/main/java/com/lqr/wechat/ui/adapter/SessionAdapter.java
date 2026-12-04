@@ -9,6 +9,7 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 
+import com.alibaba.fastjson.JSONException;
 import com.bumptech.glide.Glide;
 import com.lqr.adapter.LQRAdapterForRecyclerView;
 import com.lqr.adapter.LQRViewHolderForRecyclerView;
@@ -16,7 +17,7 @@ import com.lqr.emoji.MoonUtils;
 import com.lqr.wechat.R;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.db.DBManager;
-import com.lqr.wechat.manager.JsonMananger;
+import com.lqr.wechat.manager.JsonManager;
 import com.lqr.wechat.model.cache.UserCache;
 import com.lqr.wechat.model.data.GroupNotificationMessageData;
 import com.lqr.wechat.model.message.RedPacketMessage;
@@ -45,7 +46,6 @@ import io.rong.message.LocationMessage;
 import io.rong.message.RecallNotificationMessage;
 import io.rong.message.TextMessage;
 import io.rong.message.VoiceMessage;
-import retrofit2.adapter.rxjava.HttpException;
 
 /**
  * @创建者 GitLqr
@@ -125,7 +125,7 @@ public class SessionAdapter extends LQRAdapterForRecyclerView<Message> {
         } else if (msgContent instanceof GroupNotificationMessage) {
             GroupNotificationMessage groupNotificationMessage = (GroupNotificationMessage) msgContent;
             try {
-                GroupNotificationMessageData data = JsonMananger.jsonToBean(groupNotificationMessage.getData(), GroupNotificationMessageData.class);
+                GroupNotificationMessageData data = JsonManager.jsonToBean(groupNotificationMessage.getData(), GroupNotificationMessageData.class);
                 String operation = groupNotificationMessage.getOperation();
                 String notification = "";
                 String currentUserId = UserCache.getId();
@@ -161,7 +161,7 @@ public class SessionAdapter extends LQRAdapterForRecyclerView<Message> {
                     notification = UIUtils.getString(R.string.change_group_name, operatorName, data.getTargetGroupName());
                 }
                 helper.setText(R.id.tvNotification, notification);
-            } catch (HttpException e) {
+            } catch (JSONException e) {
                 e.printStackTrace();
             }
         } else if (msgContent instanceof VoiceMessage) {

@@ -6,10 +6,10 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.Parcelable;
 
+import com.alibaba.fastjson.JSONException;
+
 import java.util.HashMap;
 import java.util.Map;
-
-import retrofit2.adapter.rxjava.HttpException;
 
 /**
  * @创建者 GitLqr
@@ -68,9 +68,9 @@ public class BroadcastManager {
         try {
             Intent intent = new Intent();
             intent.setAction(action);
-            intent.putExtra("result", JsonMananger.beanToJson(obj));
+            intent.putExtra("result", JsonManager.beanToJson(obj));
             mContext.sendBroadcast(intent);
-        } catch (HttpException e) {
+        } catch (JSONException e) {
             e.printStackTrace();
         }
     }

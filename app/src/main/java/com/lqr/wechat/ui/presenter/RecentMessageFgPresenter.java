@@ -8,6 +8,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.alibaba.fastjson.JSONException;
 import com.bumptech.glide.Glide;
 import com.lqr.adapter.LQRAdapterForRecyclerView;
 import com.lqr.adapter.LQRViewHolderForRecyclerView;
@@ -18,7 +19,7 @@ import com.lqr.wechat.R;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.GroupMember;
 import com.lqr.wechat.db.model.Groups;
-import com.lqr.wechat.manager.JsonMananger;
+import com.lqr.wechat.manager.JsonManager;
 import com.lqr.wechat.model.cache.UserCache;
 import com.lqr.wechat.model.data.GroupNotificationMessageData;
 import com.lqr.wechat.model.message.RedPacketMessage;
@@ -45,7 +46,6 @@ import io.rong.message.ImageMessage;
 import io.rong.message.LocationMessage;
 import io.rong.message.TextMessage;
 import io.rong.message.VoiceMessage;
-import retrofit2.adapter.rxjava.HttpException;
 
 public class RecentMessageFgPresenter extends BasePresenter<IRecentMessageFgView> {
 
@@ -190,7 +190,7 @@ public class RecentMessageFgPresenter extends BasePresenter<IRecentMessageFgView
                     } else if (item.getLatestMessage() instanceof GroupNotificationMessage) {
                         GroupNotificationMessage groupNotificationMessage = (GroupNotificationMessage) item.getLatestMessage();
                         try {
-                            GroupNotificationMessageData data = JsonMananger.jsonToBean(groupNotificationMessage.getData(), GroupNotificationMessageData.class);
+                            GroupNotificationMessageData data = JsonManager.jsonToBean(groupNotificationMessage.getData(), GroupNotificationMessageData.class);
                             String operation = groupNotificationMessage.getOperation();
                             String notification = "";
                             String currentUserId = UserCache.getId();
@@ -226,7 +226,7 @@ public class RecentMessageFgPresenter extends BasePresenter<IRecentMessageFgView
                                 notification = UIUtils.getString(R.string.change_group_name, operatorName, data.getTargetGroupName());
                             }
                             tvContent.setText(notification);
-                        } catch (HttpException e) {
+                        } catch (JSONException e) {
                             e.printStackTrace();
                         }
                     } else if (item.getLatestMessage() instanceof RedPacketMessage) {
