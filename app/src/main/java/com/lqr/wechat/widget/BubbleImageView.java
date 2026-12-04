@@ -38,6 +38,10 @@ public class BubbleImageView extends ImageView {
     private int mArrowOffset = 0;
     private int mArrowLocation = LOCATION_LEFT;
 
+    private final RectF mDrawRect = new RectF();
+    private final RectF mCornerRect = new RectF();
+    private final RectF mShadowRect = new RectF();
+    private final Path mBubblePath = new Path();
     private Rect mDrawableRect;
     private Bitmap mBitmap;
     private BitmapShader mBitmapShader;
@@ -105,7 +109,7 @@ public class BubbleImageView extends ImageView {
             mArrowTop = (int) a.getDimension(
                     R.styleable.BubbleImageView_bubble_arrowTop, mArrowTop);
             mArrowWidth = (int) a.getDimension(
-                    R.styleable.BubbleImageView_bubble_arrowWidth, mAngle);
+                    R.styleable.BubbleImageView_bubble_arrowWidth, mArrowWidth);
             mArrowLocation = a.getInt(
                     R.styleable.BubbleImageView_bubble_arrowLocation,
                     mArrowLocation);
@@ -117,22 +121,19 @@ public class BubbleImageView extends ImageView {
 
     @Override
     protected void onDraw(Canvas canvas) {
-        if (getDrawable() == null) {
+        if (getDrawable() == null || mBitmapPaint == null) {
             return;
         }
-        RectF rect = new RectF(getPaddingLeft(), getPaddingTop(), getRight()
-                - getLeft() - getPaddingRight(), getBottom() - getTop()
-                - getPaddingBottom());
-
-        Path path = new Path();
-
+        mDrawRect.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(),
+                getHeight() - getPaddingBottom());
+        mBubblePath.reset();
         if (mArrowLocation == LOCATION_LEFT) {
-            leftPath(rect, path);
+            leftPath(mDrawRect, mBubblePath);
         } else {
-            rightPath(rect, path);
+            rightPath(mDrawRect, mBubblePath);
         }
 
-        canvas.drawPath(path, mBitmapPaint);
+        canvas.drawPath(mBubblePath, mBitmapPaint);
         drawText(canvas, mAngle);
     }
 
@@ -150,18 +151,12 @@ public class BubbleImageView extends ImageView {
         if (mShowShadow) {//根据是否要画阴影
             // 画阴影部分
             mPaint.setColor(Color.parseColor("#70000000"));// 半透明
-            Rect shadowRect = null;
             if (mArrowLocation == LOCATION_LEFT) {
-                //如果是在左边
-                shadowRect = new Rect(mArrowWidth, 0, getWidth(), getHeight() - getHeight()
-                        * percent / 100);//阴影的宽度（图片的宽度）为ImageView的宽度减去箭头的宽度
+                mShadowRect.set(mArrowWidth, 0, getWidth(), getHeight() - getHeight() * percent / 100);
             } else {
-                shadowRect = new Rect(0, 0, getWidth() - mArrowWidth, getHeight() - getHeight()
-                        * percent / 100);//阴影的宽度（图片的宽度）为ImageView的宽度减去箭头的宽度
+                mShadowRect.set(0, 0, getWidth() - mArrowWidth, getHeight() - getHeight() * percent / 100);
             }
-            RectF shadowRectF = new RectF(shadowRect);
-            //shadowRectF.set(0, 0, getWidth(), getHeight() - getHeight()* percent / 100 );
-            canvas.drawRoundRect(shadowRectF, radiusPx, radiusPx, mPaint);
+            canvas.drawRoundRect(mShadowRect, radiusPx, radiusPx, mPaint);
         }
 
 
@@ -171,65 +166,64 @@ public class BubbleImageView extends ImageView {
             mPaint.setColor(Color.parseColor("#FFFFFF"));
             mPaint.setStrokeWidth(2);
 
-            Rect rect = null;
-            int marginLeft = 0;//文字的左边距
-            if (mArrowLocation == LOCATION_LEFT) {//如果是向左的
-                rect = new Rect(mArrowWidth, 0, 0, 0);
-                marginLeft = (getWidth() - mArrowWidth) / 2;
-            } else {
-                rect = new Rect(mArrowWidth, 0, 0, 0);
-                marginLeft = getWidth() / 2 - mArrowWidth;
-            }
-            mPaint.getTextBounds("100%", 0, "100%".length(), rect);// 确定文字的宽度
+            int marginLeft = mArrowLocation == LOCATION_LEFT
+                    ? (getWidth() - mArrowWidth) / 2 : getWidth() / 2 - mArrowWidth;
             canvas.drawText(percent + "%", marginLeft,
                     getHeight() / 2, mPaint);
         }
     }
 
     public void rightPath(RectF rect, Path path) {
-        path.moveTo(mAngle, rect.top);
-        path.lineTo(rect.width(), rect.top);
-        path.arcTo(new RectF(rect.right - mAngle * 2 - mArrowWidth, rect.top,
-                rect.right - mArrowWidth, mAngle * 2 + rect.top), 270, 90);
-        path.lineTo(rect.right - mArrowWidth, mArrowTop);
-        path.lineTo(rect.right, mArrowTop - mArrowOffset);
-        path.lineTo(rect.right - mArrowWidth, mArrowTop + mArrowHeight);
-        path.lineTo(rect.right - mArrowWidth, rect.height() - mAngle);
-        path.arcTo(new RectF(rect.right - mAngle * 2 - mArrowWidth, rect.bottom
-                - mAngle * 2, rect.right - mArrowWidth, rect.bottom), 0, 90);
-        path.lineTo(rect.left, rect.bottom);
-        path.arcTo(new RectF(rect.left, rect.bottom - mAngle * 2, mAngle * 2
-                + rect.left, rect.bottom), 90, 90);
-        path.lineTo(rect.left, rect.top);
-        path.arcTo(new RectF(rect.left, rect.top, mAngle * 2 + rect.left,
-                mAngle * 2 + rect.top), 180, 90);
+        float right = rect.right - mArrowWidth;
+        path.moveTo(rect.left + mAngle, rect.top);
+        path.lineTo(right - mAngle, rect.top);
+        mCornerRect.set(right - mAngle * 2, rect.top, right, rect.top + mAngle * 2);
+        path.arcTo(mCornerRect, 270, 90);
+        path.lineTo(right, rect.top + mArrowTop);
+        path.lineTo(rect.right, rect.top + mArrowTop - mArrowOffset);
+        path.lineTo(right, rect.top + mArrowTop + mArrowHeight);
+        path.lineTo(right, rect.bottom - mAngle);
+        mCornerRect.set(right - mAngle * 2, rect.bottom - mAngle * 2, right, rect.bottom);
+        path.arcTo(mCornerRect, 0, 90);
+        path.lineTo(rect.left + mAngle, rect.bottom);
+        mCornerRect.set(rect.left, rect.bottom - mAngle * 2, rect.left + mAngle * 2, rect.bottom);
+        path.arcTo(mCornerRect, 90, 90);
+        path.lineTo(rect.left, rect.top + mAngle);
+        mCornerRect.set(rect.left, rect.top, rect.left + mAngle * 2, rect.top + mAngle * 2);
+        path.arcTo(mCornerRect, 180, 90);
         path.close();
     }
 
     public void leftPath(RectF rect, Path path) {
-        path.moveTo(mAngle + mArrowWidth, rect.top);
-        path.lineTo(rect.width(), rect.top);
-        path.arcTo(new RectF(rect.right - mAngle * 2, rect.top, rect.right,
-                mAngle * 2 + rect.top), 270, 90);
-        path.lineTo(rect.right, rect.top);
-        path.arcTo(new RectF(rect.right - mAngle * 2, rect.bottom - mAngle * 2,
-                rect.right, rect.bottom), 0, 90);
-        path.lineTo(rect.left + mArrowWidth, rect.bottom);
-        path.arcTo(new RectF(rect.left + mArrowWidth, rect.bottom - mAngle * 2,
-                mAngle * 2 + rect.left + mArrowWidth, rect.bottom), 90, 90);
-        path.lineTo(rect.left + mArrowWidth, mArrowTop + mArrowHeight);
-        path.lineTo(rect.left, mArrowTop - mArrowOffset);
-        path.lineTo(rect.left + mArrowWidth, mArrowTop);
-        path.lineTo(rect.left + mArrowWidth, rect.top);
-        path.arcTo(new RectF(rect.left + mArrowWidth, rect.top, mAngle * 2
-                + rect.left + mArrowWidth, mAngle * 2 + rect.top), 180, 90);
-
+        float left = rect.left + mArrowWidth;
+        path.moveTo(left + mAngle, rect.top);
+        path.lineTo(rect.right - mAngle, rect.top);
+        mCornerRect.set(rect.right - mAngle * 2, rect.top, rect.right, rect.top + mAngle * 2);
+        path.arcTo(mCornerRect, 270, 90);
+        path.lineTo(rect.right, rect.bottom - mAngle);
+        mCornerRect.set(rect.right - mAngle * 2, rect.bottom - mAngle * 2, rect.right, rect.bottom);
+        path.arcTo(mCornerRect, 0, 90);
+        path.lineTo(left + mAngle, rect.bottom);
+        mCornerRect.set(left, rect.bottom - mAngle * 2, left + mAngle * 2, rect.bottom);
+        path.arcTo(mCornerRect, 90, 90);
+        path.lineTo(left, rect.top + mArrowTop + mArrowHeight);
+        path.lineTo(rect.left, rect.top + mArrowTop - mArrowOffset);
+        path.lineTo(left, rect.top + mArrowTop);
+        path.lineTo(left, rect.top + mAngle);
+        mCornerRect.set(left, rect.top, left + mAngle * 2, rect.top + mAngle * 2);
+        path.arcTo(mCornerRect, 180, 90);
         path.close();
     }
 
     @Override
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
+        Drawable drawable = getDrawable();
+        if (drawable != null && !(drawable instanceof BitmapDrawable)
+                && !(drawable instanceof ColorDrawable)
+                && (drawable.getIntrinsicWidth() <= 0 || drawable.getIntrinsicHeight() <= 0)) {
+            mBitmap = getBitmapFromDrawable(drawable);
+        }
         setup();
     }
 
@@ -270,8 +264,15 @@ public class BubbleImageView extends ImageView {
                 bitmap = Bitmap.createBitmap(COLORDRAWABLE_DIMENSION,
                         COLORDRAWABLE_DIMENSION, BITMAP_CONFIG);
             } else {
-                bitmap = Bitmap.createBitmap(drawable.getIntrinsicWidth(),
-                        drawable.getIntrinsicHeight(), BITMAP_CONFIG);
+                int width = drawable.getIntrinsicWidth();
+                int height = drawable.getIntrinsicHeight();
+                if (width <= 0) {
+                    width = Math.max(1, getWidth() - getPaddingLeft() - getPaddingRight());
+                }
+                if (height <= 0) {
+                    height = Math.max(1, getHeight() - getPaddingTop() - getPaddingBottom());
+                }
+                bitmap = Bitmap.createBitmap(width, height, BITMAP_CONFIG);
             }
 
             Canvas canvas = new Canvas(bitmap);
