@@ -17,7 +17,7 @@ import com.lqr.wechat.db.model.GroupMember;
 import com.lqr.wechat.db.model.Groups;
 import com.lqr.wechat.manager.BroadcastManager;
 import com.lqr.wechat.model.cache.UserCache;
-import com.lqr.wechat.model.response.QuitGroupResponse;
+import com.lqr.wechat.model.response.BaseResponse;
 import com.lqr.wechat.ui.activity.CreateGroupActivity;
 import com.lqr.wechat.ui.activity.RemoveGroupMemberActivity;
 import com.lqr.wechat.ui.activity.SessionInfoActivity;
@@ -56,7 +56,7 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
     public String mDisplayName = "";
     private CustomDialog mSetDisplayNameDialog;
     private Groups mGroups;
-    private Observable<QuitGroupResponse> quitGroupResponseObservable = null;
+    private Observable<BaseResponse<Void>> quitGroupResponseObservable = null;
 
     public SessionInfoAtPresenter(BaseActivity context, String sessionId, Conversation.ConversationType conversationType) {
         super(context);
@@ -186,7 +186,7 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
                     if (isViewAttached()) {
                         mContext.hideWaitingDialog();
                     }
-                    if (addGroupMemberResponse != null && addGroupMemberResponse.getCode() == 200) {
+                    if (addGroupMemberResponse != null && addGroupMemberResponse.isSuccess()) {
                         LogUtils.sf("网络请求成功，开始添加群成员：");
                         Groups groups = DBManager.getInstance().getGroupsById(mSessionId);
                         for (String groupMemberId : selectedIds) {
@@ -226,7 +226,7 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
                     if (isViewAttached()) {
                         mContext.hideWaitingDialog();
                     }
-                    if (deleteGroupMemberResponse != null && deleteGroupMemberResponse.getCode() == 200) {
+                    if (deleteGroupMemberResponse != null && deleteGroupMemberResponse.isSuccess()) {
                         LogUtils.sf("网络请求成功，开始删除：");
                         for (int i = 0; i < mData.size(); i++) {
                             GroupMember member = mData.get(i);
@@ -327,7 +327,7 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
                             if (isViewAttached()) {
                                 mContext.hideMaterialDialog();
                             }
-                            if (quitGroupResponse != null && quitGroupResponse.getCode() == 200) {
+                            if (quitGroupResponse != null && quitGroupResponse.isSuccess()) {
                                 RongIMClient.getInstance().getConversation(mConversationType, mSessionId, new RongIMClient.ResultCallback<Conversation>() {
                                     @Override
                                     public void onSuccess(Conversation conversation) {
@@ -405,7 +405,7 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
                         .subscribeOn(Schedulers.io())
                         .observeOn(AndroidSchedulers.mainThread())
                         .subscribe(setGroupDisplayNameResponse -> {
-                            if (setGroupDisplayNameResponse != null && setGroupDisplayNameResponse.getCode() == 200) {
+                            if (setGroupDisplayNameResponse != null && setGroupDisplayNameResponse.isSuccess()) {
                                 Groups groups = DBManager.getInstance().getGroupsById(mSessionId);
                                 if (groups != null) {
                                     groups.setDisplayName(displayName);

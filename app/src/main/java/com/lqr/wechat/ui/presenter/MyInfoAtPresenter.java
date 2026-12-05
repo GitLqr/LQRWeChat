@@ -68,7 +68,7 @@ public class MyInfoAtPresenter extends BasePresenter<IMyInfoAtView> {
                                         .subscribeOn(Schedulers.io())
                                         .observeOn(AndroidSchedulers.mainThread())
                                         .subscribe(setPortraitResponse -> {
-                                            if (setPortraitResponse != null && setPortraitResponse.getCode() == 200) {
+                                            if (setPortraitResponse != null && setPortraitResponse.isSuccess()) {
                                                 Friend friend = DBManager.getInstance().getFriendById(UserCache.getId());
                                                 if (friend != null) {
                                                     friend.setPortraitUri(imageUrl);

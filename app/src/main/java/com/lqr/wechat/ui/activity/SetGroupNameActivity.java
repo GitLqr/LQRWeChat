@@ -92,7 +92,7 @@ public class SetGroupNameActivity extends BaseActivity {
                         .subscribeOn(Schedulers.io())
                         .observeOn(AndroidSchedulers.mainThread())
                         .subscribe(setGroupNameResponse -> {
-                            if (setGroupNameResponse != null && setGroupNameResponse.getCode() == 200) {
+                            if (setGroupNameResponse != null && setGroupNameResponse.isSuccess()) {
                                 Groups groups = DBManager.getInstance().getGroupsById(mGroupId);
                                 if (groups != null) {
                                     groups.setName(groupName);

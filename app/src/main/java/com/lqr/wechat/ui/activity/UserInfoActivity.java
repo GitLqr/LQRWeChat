@@ -185,7 +185,7 @@ public class UserInfoActivity extends BaseActivity {
                             .observeOn(AndroidSchedulers.mainThread())
                             .subscribe(deleteFriendResponse -> {
                                 hideMaterialDialog();
-                                if (deleteFriendResponse.getCode() == 200) {
+                                if (deleteFriendResponse != null && deleteFriendResponse.isSuccess()) {
                                     RongIMClient.getInstance().getConversation(Conversation.ConversationType.PRIVATE, mUserInfo.getUserId(), new RongIMClient.ResultCallback<Conversation>() {
                                         @Override
                                         public void onSuccess(Conversation conversation) {

@@ -23,8 +23,8 @@ import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Groups;
 import com.lqr.wechat.model.exception.ServerException;
+import com.lqr.wechat.model.response.BaseResponse;
 import com.lqr.wechat.model.response.GetGroupInfoResponse;
-import com.lqr.wechat.model.response.JoinGroupResponse;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.presenter.ScanAtPresenter;
 import com.lqr.wechat.ui.view.IScanAtView;
@@ -248,10 +248,10 @@ public class ScanActivity extends BaseActivity<IScanAtView, ScanAtPresenter> imp
             } else {
                 ApiRetrofit.getInstance().JoinGroup(groupId)
                         .subscribeOn(Schedulers.io())
-                        .filter(joinGroupResponse -> joinGroupResponse != null && joinGroupResponse.getCode() == 200)
-                        .flatMap(new Func1<JoinGroupResponse, Observable<GetGroupInfoResponse>>() {
+                        .filter(joinGroupResponse -> joinGroupResponse != null && joinGroupResponse.isSuccess())
+                        .flatMap(new Func1<BaseResponse<Void>, Observable<GetGroupInfoResponse>>() {
                             @Override
-                            public Observable<GetGroupInfoResponse> call(JoinGroupResponse joinGroupResponse) {
+                            public Observable<GetGroupInfoResponse> call(BaseResponse<Void> joinGroupResponse) {
                                 return ApiRetrofit.getInstance().getGroupInfo(groupId);
                             }
                         })

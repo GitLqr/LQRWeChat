@@ -93,7 +93,7 @@ public class SetAliasActivity extends BaseActivity {
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe(setFriendDisplayNameResponse -> {
-                        if (setFriendDisplayNameResponse.getCode() == 200) {
+                        if (setFriendDisplayNameResponse != null && setFriendDisplayNameResponse.isSuccess()) {
                             UIUtils.showToast(UIUtils.getString(R.string.change_success));
 
                             //更新本地好友数据库

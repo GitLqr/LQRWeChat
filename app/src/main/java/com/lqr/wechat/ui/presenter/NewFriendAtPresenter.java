@@ -15,7 +15,7 @@ import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Friend;
 import com.lqr.wechat.manager.BroadcastManager;
 import com.lqr.wechat.model.exception.ServerException;
-import com.lqr.wechat.model.response.AgreeFriendsResponse;
+import com.lqr.wechat.model.response.BaseResponse;
 import com.lqr.wechat.model.response.GetUserInfoByIdResponse;
 import com.lqr.wechat.model.response.UserRelationshipResponse;
 import com.lqr.wechat.ui.base.BaseActivity;
@@ -129,10 +129,10 @@ public class NewFriendAtPresenter extends BasePresenter<INewFriendAtView> {
         ApiRetrofit.getInstance().agreeFriends(friendId)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .flatMap(new Func1<AgreeFriendsResponse, Observable<GetUserInfoByIdResponse>>() {
+                .flatMap(new Func1<BaseResponse<Void>, Observable<GetUserInfoByIdResponse>>() {
                     @Override
-                    public Observable<GetUserInfoByIdResponse> call(AgreeFriendsResponse agreeFriendsResponse) {
-                        if (agreeFriendsResponse != null && agreeFriendsResponse.getCode() == 200) {
+                    public Observable<GetUserInfoByIdResponse> call(BaseResponse<Void> agreeFriendsResponse) {
+                        if (agreeFriendsResponse != null && agreeFriendsResponse.isSuccess()) {
                             if (isViewAttached()) {
                                 helper.setViewVisibility(R.id.tvAdded, View.VISIBLE)
                                         .setViewVisibility(R.id.btnAck, View.GONE);

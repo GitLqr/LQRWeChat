@@ -7,10 +7,10 @@ import com.lqr.wechat.api.ApiRetrofit;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.model.cache.UserCache;
 import com.lqr.wechat.model.exception.ServerException;
+import com.lqr.wechat.model.response.BaseResponse;
 import com.lqr.wechat.model.response.CheckPhoneResponse;
 import com.lqr.wechat.model.response.LoginResponse;
 import com.lqr.wechat.model.response.RegisterResponse;
-import com.lqr.wechat.model.response.SendCodeResponse;
 import com.lqr.wechat.model.response.VerifyCodeResponse;
 import com.lqr.wechat.ui.activity.LoginActivity;
 import com.lqr.wechat.ui.activity.MainActivity;
@@ -53,9 +53,9 @@ public class RegisterAtPresenter extends BasePresenter<IRegisterAtView> {
         mContext.showWaitingDialog(UIUtils.getString(R.string.please_wait));
         addSubscription(ApiRetrofit.getInstance().checkPhoneAvailable(AppConst.REGION, phone)
                 .subscribeOn(Schedulers.io())
-                .flatMap(new Func1<CheckPhoneResponse, Observable<SendCodeResponse>>() {
+                .flatMap(new Func1<CheckPhoneResponse, Observable<BaseResponse<Void>>>() {
                     @Override
-                    public Observable<SendCodeResponse> call(CheckPhoneResponse checkPhoneResponse) {
+                    public Observable<BaseResponse<Void>> call(CheckPhoneResponse checkPhoneResponse) {
                         if (checkPhoneResponse != null && checkPhoneResponse.getCode() == 200 && checkPhoneResponse.isResult()) {
                             return ApiRetrofit.getInstance().sendCode(AppConst.REGION, phone);
                         } else {
@@ -69,8 +69,7 @@ public class RegisterAtPresenter extends BasePresenter<IRegisterAtView> {
                         return;
                     }
                     mContext.hideWaitingDialog();
-                    int code = sendCodeResponse.getCode();
-                    if (code == 200) {
+                    if (sendCodeResponse != null && sendCodeResponse.isSuccess()) {
                         changeSendCodeBtn();
                     } else {
                         sendCodeError(new ServerException(UIUtils.getString(R.string.send_code_error)));

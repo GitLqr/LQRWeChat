@@ -77,7 +77,7 @@ public class ChangeMyNameActivity extends BaseActivity {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(setNameResponse -> {
                     hideWaitingDialog();
-                    if (setNameResponse.getCode() == 200) {
+                    if (setNameResponse != null && setNameResponse.isSuccess()) {
                         Friend friend = DBManager.getInstance().getFriendById(UserCache.getId());
                         if (friend != null) {
                             friend.setName(nickName);

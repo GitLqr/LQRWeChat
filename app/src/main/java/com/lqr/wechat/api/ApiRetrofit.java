@@ -27,15 +27,10 @@ import com.lqr.wechat.model.request.SetGroupPortraitRequest;
 import com.lqr.wechat.model.request.SetNameRequest;
 import com.lqr.wechat.model.request.SetPortraitRequest;
 import com.lqr.wechat.model.request.VerifyCodeRequest;
-import com.lqr.wechat.model.response.AddGroupMemberResponse;
-import com.lqr.wechat.model.response.AddToBlackListResponse;
-import com.lqr.wechat.model.response.AgreeFriendsResponse;
-import com.lqr.wechat.model.response.ChangePasswordResponse;
+import com.lqr.wechat.model.response.BaseResponse;
 import com.lqr.wechat.model.response.CheckPhoneResponse;
 import com.lqr.wechat.model.response.CreateGroupResponse;
 import com.lqr.wechat.model.response.DefaultConversationResponse;
-import com.lqr.wechat.model.response.DeleteFriendResponse;
-import com.lqr.wechat.model.response.DeleteGroupMemberResponse;
 import com.lqr.wechat.model.response.FriendInvitationResponse;
 import com.lqr.wechat.model.response.GetBlackListResponse;
 import com.lqr.wechat.model.response.GetFriendInfoByIDResponse;
@@ -46,20 +41,9 @@ import com.lqr.wechat.model.response.GetTokenResponse;
 import com.lqr.wechat.model.response.GetUserInfoByIdResponse;
 import com.lqr.wechat.model.response.GetUserInfoByPhoneResponse;
 import com.lqr.wechat.model.response.GetUserInfosResponse;
-import com.lqr.wechat.model.response.JoinGroupResponse;
 import com.lqr.wechat.model.response.LoginResponse;
 import com.lqr.wechat.model.response.QiNiuTokenResponse;
-import com.lqr.wechat.model.response.QuitGroupResponse;
 import com.lqr.wechat.model.response.RegisterResponse;
-import com.lqr.wechat.model.response.RemoveFromBlackListResponse;
-import com.lqr.wechat.model.response.RestPasswordResponse;
-import com.lqr.wechat.model.response.SendCodeResponse;
-import com.lqr.wechat.model.response.SetFriendDisplayNameResponse;
-import com.lqr.wechat.model.response.SetGroupDisplayNameResponse;
-import com.lqr.wechat.model.response.SetGroupNameResponse;
-import com.lqr.wechat.model.response.SetGroupPortraitResponse;
-import com.lqr.wechat.model.response.SetNameResponse;
-import com.lqr.wechat.model.response.SetPortraitResponse;
 import com.lqr.wechat.model.response.SyncTotalDataResponse;
 import com.lqr.wechat.model.response.UserRelationshipResponse;
 import com.lqr.wechat.model.response.VerifyCodeResponse;
@@ -126,7 +110,7 @@ public class ApiRetrofit extends BaseApiRetrofit {
         return mApi.checkPhoneAvailable(getRequestBody(new CheckPhoneRequest(phone, region)));
     }
 
-    public Observable<SendCodeResponse> sendCode(String region, String phone) {
+    public Observable<BaseResponse<Void>> sendCode(String region, String phone) {
         return mApi.sendCode(getRequestBody(new SendCodeRequest(region, phone)));
     }
 
@@ -143,15 +127,15 @@ public class ApiRetrofit extends BaseApiRetrofit {
     }
 
     //个人信息
-    public Observable<SetNameResponse> setName(String nickName) {
+    public Observable<BaseResponse<Void>> setName(String nickName) {
         return mApi.setName(getRequestBody(new SetNameRequest(nickName)));
     }
 
-    public Observable<SetPortraitResponse> setPortrait(String portraitUri) {
+    public Observable<BaseResponse<Void>> setPortrait(String portraitUri) {
         return mApi.setPortrait(getRequestBody(new SetPortraitRequest(portraitUri)));
     }
 
-    public Observable<ChangePasswordResponse> changePassword(String oldPassword, String newPassword) {
+    public Observable<BaseResponse<Void>> changePassword(String oldPassword, String newPassword) {
         return mApi.changePassword(getRequestBody(new ChangePasswordRequest(oldPassword, newPassword)));
     }
 
@@ -159,7 +143,7 @@ public class ApiRetrofit extends BaseApiRetrofit {
      * @param password           密码，6 到 20 个字节，不能包含空格
      * @param verification_token 调用 /user/verify_code 成功后返回的 activation_token
      */
-    public Observable<RestPasswordResponse> restPassword(String password, String verification_token) {
+    public Observable<BaseResponse<Void>> restPassword(String password, String verification_token) {
         return mApi.restPassword(getRequestBody(new RestPasswordRequest(password, verification_token)));
     }
 
@@ -185,15 +169,15 @@ public class ApiRetrofit extends BaseApiRetrofit {
         return mApi.getFriendInfoByID(userid);
     }
 
-    public Observable<AgreeFriendsResponse> agreeFriends(String friendId) {
+    public Observable<BaseResponse<Void>> agreeFriends(String friendId) {
         return mApi.agreeFriends(getRequestBody(new AgreeFriendsRequest(friendId)));
     }
 
-    public Observable<DeleteFriendResponse> deleteFriend(String friendId) {
+    public Observable<BaseResponse<Void>> deleteFriend(String friendId) {
         return mApi.deleteFriend(getRequestBody(new DeleteFriendRequest(friendId)));
     }
 
-    public Observable<SetFriendDisplayNameResponse> setFriendDisplayName(String friendId, String displayName) {
+    public Observable<BaseResponse<Void>> setFriendDisplayName(String friendId, String displayName) {
         return mApi.setFriendDisplayName(getRequestBody(new SetFriendDisplayNameRequest(friendId, displayName)));
     }
 
@@ -201,11 +185,11 @@ public class ApiRetrofit extends BaseApiRetrofit {
         return mApi.getBlackList();
     }
 
-    public Observable<AddToBlackListResponse> addToBlackList(String friendId) {
+    public Observable<BaseResponse<Void>> addToBlackList(String friendId) {
         return mApi.addToBlackList(getRequestBody(new AddToBlackListRequest(friendId)));
     }
 
-    public Observable<RemoveFromBlackListResponse> removeFromBlackList(String friendId) {
+    public Observable<BaseResponse<Void>> removeFromBlackList(String friendId) {
         return mApi.removeFromBlackList(getRequestBody(new RemoveFromBlacklistRequest(friendId)));
     }
 
@@ -215,7 +199,7 @@ public class ApiRetrofit extends BaseApiRetrofit {
         return mApi.createGroup(getRequestBody(new CreateGroupRequest(name, memberIds)));
     }
 
-    public Observable<SetGroupPortraitResponse> setGroupPortrait(String groupId, String portraitUri) {
+    public Observable<BaseResponse<Void>> setGroupPortrait(String groupId, String portraitUri) {
         return mApi.setGroupPortrait(getRequestBody(new SetGroupPortraitRequest(groupId, portraitUri)));
     }
 
@@ -231,34 +215,31 @@ public class ApiRetrofit extends BaseApiRetrofit {
         return mApi.getGroupMember(groupId);
     }
 
-    public Observable<AddGroupMemberResponse> addGroupMember(String groupId, List<String> memberIds) {
+    public Observable<BaseResponse<Void>> addGroupMember(String groupId, List<String> memberIds) {
         return mApi.addGroupMember(getRequestBody(new AddGroupMemberRequest(groupId, memberIds)));
     }
 
-    public Observable<DeleteGroupMemberResponse> deleGroupMember(String groupId, List<String> memberIds) {
+    public Observable<BaseResponse<Void>> deleGroupMember(String groupId, List<String> memberIds) {
         return mApi.deleGroupMember(getRequestBody(new DeleteGroupMemberRequest(groupId, memberIds)));
     }
 
-    public Observable<SetGroupNameResponse> setGroupName(String groupId, String name) {
+    public Observable<BaseResponse<Void>> setGroupName(String groupId, String name) {
         return mApi.setGroupName(getRequestBody(new SetGroupNameRequest(groupId, name)));
     }
 
-    public Observable<QuitGroupResponse> quitGroup(String groupId) {
+    public Observable<BaseResponse<Void>> quitGroup(String groupId) {
         return mApi.quitGroup(getRequestBody(new QuitGroupRequest(groupId)));
     }
 
-    public Observable<QuitGroupResponse> dissmissGroup(String groupId) {
+    public Observable<BaseResponse<Void>> dissmissGroup(String groupId) {
         return mApi.dissmissGroup(getRequestBody(new DismissGroupRequest(groupId)));
     }
-//    public Observable<DismissGroupResponse> dissmissGroup(String groupId) {
-//        return mApi.dissmissGroup(getRequestBody(new DismissGroupRequest(groupId)));
-//    }
 
-    public Observable<SetGroupDisplayNameResponse> setGroupDisplayName(String groupId, String displayName) {
+    public Observable<BaseResponse<Void>> setGroupDisplayName(String groupId, String displayName) {
         return mApi.setGroupDisplayName(getRequestBody(new SetGroupDisplayNameRequest(groupId, displayName)));
     }
 
-    public Observable<JoinGroupResponse> JoinGroup(String groupId) {
+    public Observable<BaseResponse<Void>> JoinGroup(String groupId) {
         return mApi.JoinGroup(getRequestBody(new JoinGroupRequest(groupId)));
     }
 
