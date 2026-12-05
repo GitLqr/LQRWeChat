@@ -8,7 +8,9 @@ import android.os.Parcelable;
 
 import com.alibaba.fastjson.JSONException;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -18,7 +20,9 @@ import java.util.Map;
 public class BroadcastManager {
     private Context mContext;
     private static volatile BroadcastManager mInstance;
-    private Map<String, BroadcastReceiver> mReceiverMap;
+    //One action can have several receivers: two instances of the same page register
+    //for the same action, and both of them have to be kept and unregistered later
+    private Map<String, List<BroadcastReceiver>> mReceiverMap;
 
     private BroadcastManager(Context context) {
         mContext = context.getApplicationContext();
@@ -39,14 +43,30 @@ public class BroadcastManager {
      * 添加
      */
     public void register(String action, BroadcastReceiver receiver) {
+        if (action == null || receiver == null) {
+            return;
+        }
+        List<BroadcastReceiver> receivers = mReceiverMap.get(action);
+        if (receivers == null) {
+            receivers = new ArrayList<>();
+            mReceiverMap.put(action, receivers);
+        }
+        if (receivers.contains(receiver)) {
+            //Registering the same receiver twice would leave a copy nobody can release
+            return;
+        }
         try {
             IntentFilter filter = new IntentFilter();
             filter.addAction(action);
             mContext.registerReceiver(receiver, filter);
-            mReceiverMap.put(action, receiver);
         } catch (Exception e) {
             e.printStackTrace();
+            if (receivers.isEmpty()) {
+                mReceiverMap.remove(action);
+            }
+            return;
         }
+        receivers.add(receiver);
     }
 
     /**
@@ -97,16 +117,45 @@ public class BroadcastManager {
 
 
     /**
-     * 销毁广播
+     * 销毁该 action 下的所有广播
      *
      * @param action
      */
     public void unregister(String action) {
-        if (mReceiverMap != null) {
-            BroadcastReceiver receiver = mReceiverMap.remove(action);
-            if (receiver != null) {
-                mContext.unregisterReceiver(receiver);
-            }
+        if (action == null) {
+            return;
+        }
+        List<BroadcastReceiver> receivers = mReceiverMap.remove(action);
+        if (receivers == null) {
+            return;
+        }
+        for (BroadcastReceiver receiver : receivers) {
+            unregisterQuietly(receiver);
+        }
+    }
+
+    /**
+     * 只销毁指定的 receiver，同一 action 下的其他 receiver 不受影响
+     */
+    public void unregister(String action, BroadcastReceiver receiver) {
+        if (action == null || receiver == null) {
+            return;
+        }
+        List<BroadcastReceiver> receivers = mReceiverMap.get(action);
+        if (receivers == null || !receivers.remove(receiver)) {
+            return;
+        }
+        unregisterQuietly(receiver);
+        if (receivers.isEmpty()) {
+            mReceiverMap.remove(action);
+        }
+    }
+
+    private void unregisterQuietly(BroadcastReceiver receiver) {
+        try {
+            mContext.unregisterReceiver(receiver);
+        } catch (IllegalArgumentException e) {
+            //Already unregistered, nothing left to do
         }
     }
 }

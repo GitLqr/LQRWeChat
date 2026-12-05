@@ -103,9 +103,11 @@ public class ContactsFragment extends BaseFragment<IContactsFgView, ContactsFgPr
     }
 
     @Override
-    public void onDestroy() {
-        super.onDestroy();
+    public void onDestroyView() {
+        //Receivers are registered in initView, which runs again whenever the view is
+        //recreated, so they have to be dropped together with the view
         unregisterBR();
+        super.onDestroyView();
     }
 
     private void registerBR() {
