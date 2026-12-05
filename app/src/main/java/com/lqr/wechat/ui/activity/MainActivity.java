@@ -303,7 +303,7 @@ public class MainActivity extends BaseActivity<IMainAtView, MainAtPresenter> imp
             @Override
             public void onReceive(Context context, Intent intent) {
                 hideWaitingDialog();
-                if (AppConst.FETCH_FAILED.equals(intent.getStringExtra("String"))) {
+                if (AppConst.FETCH_FAILED.equals(intent.getStringExtra(BroadcastManager.EXTRA_STRING))) {
                     UIUtils.showToast(UIUtils.getString(R.string.load_error));
                 }
             }

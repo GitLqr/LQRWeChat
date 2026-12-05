@@ -5,8 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.Parcelable;
-
-import com.alibaba.fastjson.JSONException;
+import android.support.v4.content.LocalBroadcastManager;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -18,6 +17,17 @@ import java.util.Map;
  * @描述 广播管理
  */
 public class BroadcastManager {
+
+    /**
+     * Extra carrying a Parcelable, see {@link #sendBroadcast(String, Parcelable)}
+     */
+    public static final String EXTRA_RESULT = "result";
+
+    /**
+     * Extra carrying a String, see {@link #sendBroadcast(String, String)}
+     */
+    public static final String EXTRA_STRING = "String";
+
     private Context mContext;
     private static volatile BroadcastManager mInstance;
     //One action can have several receivers: two instances of the same page register
@@ -58,7 +68,7 @@ public class BroadcastManager {
         try {
             IntentFilter filter = new IntentFilter();
             filter.addAction(action);
-            mContext.registerReceiver(receiver, filter);
+            LocalBroadcastManager.getInstance(mContext).registerReceiver(receiver, filter);
         } catch (Exception e) {
             e.printStackTrace();
             if (receivers.isEmpty()) {
@@ -78,28 +88,11 @@ public class BroadcastManager {
         sendBroadcast(action, "");
     }
 
-    /**
-     * 发送广播
-     *
-     * @param action 唯一码
-     * @param obj    参数
-     */
-    public void sendBroadcastWithObjct(String action, Object obj) {
-        try {
-            Intent intent = new Intent();
-            intent.setAction(action);
-            intent.putExtra("result", JsonManager.beanToJson(obj));
-            mContext.sendBroadcast(intent);
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
-    }
-
     public void sendBroadcast(String action, Parcelable obj) {
         Intent intent = new Intent();
         intent.setAction(action);
-        intent.putExtra("result", obj);
-        mContext.sendBroadcast(intent);
+        intent.putExtra(EXTRA_RESULT, obj);
+        LocalBroadcastManager.getInstance(mContext).sendBroadcast(intent);
     }
 
     /**
@@ -111,8 +104,8 @@ public class BroadcastManager {
     public void sendBroadcast(String action, String s) {
         Intent intent = new Intent();
         intent.setAction(action);
-        intent.putExtra("String", s);
-        mContext.sendBroadcast(intent);
+        intent.putExtra(EXTRA_STRING, s);
+        LocalBroadcastManager.getInstance(mContext).sendBroadcast(intent);
     }
 
 
@@ -153,7 +146,7 @@ public class BroadcastManager {
 
     private void unregisterQuietly(BroadcastReceiver receiver) {
         try {
-            mContext.unregisterReceiver(receiver);
+            LocalBroadcastManager.getInstance(mContext).unregisterReceiver(receiver);
         } catch (IllegalArgumentException e) {
             //Already unregistered, nothing left to do
         }

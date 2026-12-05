@@ -528,7 +528,7 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
         BroadcastManager.getInstance(this).register(AppConst.UPDATE_CURRENT_SESSION, new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
-                Message message = intent.getParcelableExtra("result");
+                Message message = intent.getParcelableExtra(BroadcastManager.EXTRA_RESULT);
                 if (message != null) {
                     if (message.getTargetId().equals(mSessionId)) {
                         mPresenter.receiveNewMessage(message);

@@ -149,7 +149,7 @@ public class SessionInfoActivity extends BaseActivity<ISessionInfoAtView, Sessio
         BroadcastManager.getInstance(this).register(AppConst.UPDATE_GROUP_MEMBER, new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
-                String groupId = intent.getStringExtra("String");
+                String groupId = intent.getStringExtra(BroadcastManager.EXTRA_STRING);
                 if (mSessionId.equalsIgnoreCase(groupId)) {
                     mPresenter.loadMembers();
                 }
