@@ -4,6 +4,12 @@
     <string name="error_code">异常码：</string>
     <string name="please_check_net">请检查网络</string>
     <string name="load_error">加载失败</string>
+    <string name="server_error_bad_request">请求参数有误，请稍后重试</string>
+    <string name="server_error_auth">登录状态已失效，请重新登录</string>
+    <string name="server_error_forbidden">没有权限执行该操作</string>
+    <string name="server_error_not_found">请求的数据不存在</string>
+    <string name="server_error_internal">服务器繁忙，请稍后重试</string>
+    <string name="server_error_default">操作失败，请稍后重试</string>
     <string name="please_wait">请稍等</string>
     <string name="content_no_empty">内容不能为空</string>
     <string name="complete">完成</string>
