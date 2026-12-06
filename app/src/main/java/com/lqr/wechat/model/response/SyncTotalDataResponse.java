@@ -6,7 +6,7 @@ import java.util.List;
  * Created by AMing on 16/9/1.
  * Company RongCloud
  */
-public class SyncTotalDataResponse {
+public class SyncTotalDataResponse implements IResponse {
 
 
     /**

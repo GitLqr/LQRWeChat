@@ -6,7 +6,7 @@ import java.util.List;
  * Created by AMing on 16/3/4.
  * Company RongCloud
  */
-public class GetBlackListResponse {
+public class GetBlackListResponse implements IResponse {
 
     /**
      * code : 200

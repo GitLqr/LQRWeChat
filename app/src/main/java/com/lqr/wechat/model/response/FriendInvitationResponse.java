@@ -5,7 +5,7 @@ package com.lqr.wechat.model.response;
  * Created by AMing on 16/1/7.
  * Company RongCloud
  */
-public class FriendInvitationResponse {
+public class FriendInvitationResponse implements IResponse {
 
     /**
      * code : 200

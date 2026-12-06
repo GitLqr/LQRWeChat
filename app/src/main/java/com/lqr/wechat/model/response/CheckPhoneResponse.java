@@ -5,7 +5,7 @@ package com.lqr.wechat.model.response;
  * Created by AMing on 15/12/22.
  * Company RongCloud
  */
-public class CheckPhoneResponse {
+public class CheckPhoneResponse implements IResponse {
 
     private int code;
 

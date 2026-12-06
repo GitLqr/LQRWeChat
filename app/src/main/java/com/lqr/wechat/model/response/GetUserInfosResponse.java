@@ -6,7 +6,7 @@ import java.util.List;
  * Created by AMing on 16/5/23.
  * Company RongCloud
  */
-public class GetUserInfosResponse {
+public class GetUserInfosResponse implements IResponse {
 
     /**
      * code : 200

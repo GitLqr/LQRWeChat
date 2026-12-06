@@ -4,7 +4,7 @@ package com.lqr.wechat.model.response;
  * @创建者 GitLqr
  * @描述 接口通用响应，code 为 SUCCESS_CODE 时表示成功
  */
-public class BaseResponse<T> {
+public class BaseResponse<T> implements IResponse {
 
     public static final int SUCCESS_CODE = 200;
 

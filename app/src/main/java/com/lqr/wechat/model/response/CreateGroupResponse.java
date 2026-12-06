@@ -4,7 +4,7 @@ package com.lqr.wechat.model.response;
  * Created by AMing on 16/1/25.
  * Company RongCloud
  */
-public class CreateGroupResponse {
+public class CreateGroupResponse implements IResponse {
 
 
     /**

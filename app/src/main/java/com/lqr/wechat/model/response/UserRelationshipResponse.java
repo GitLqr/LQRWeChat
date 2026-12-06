@@ -8,7 +8,7 @@ import java.util.List;
  * Created by AMing on 16/1/7.
  * Company RongCloud
  */
-public class UserRelationshipResponse {
+public class UserRelationshipResponse implements IResponse {
 
     /**
      * code : 200

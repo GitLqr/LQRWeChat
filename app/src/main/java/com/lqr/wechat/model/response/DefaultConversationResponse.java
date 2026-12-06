@@ -6,7 +6,7 @@ import java.util.List;
  * Created by AMing on 16/4/1.
  * Company RongCloud
  */
-public class DefaultConversationResponse {
+public class DefaultConversationResponse implements IResponse {
     /**
      * code : 200
      * result : [{"type":"group","id":"E1IoyL5Pj","name":"用户体验群 Ⅰ","portraitUri":"","memberCount":3,"maxMemberCount":3000},{"type":"group","id":"iNj2YO4ib","name":"用户体验群 Ⅱ","portraitUri":"","memberCount":3,"maxMemberCount":3000},{"type":"group","id":"qGEj03bpP","name":"用户体验群 Ⅲ","portraitUri":"","memberCount":3,"maxMemberCount":3000},{"type":"chatroom","id":"OIBbeKlkx","name":"聊天室 I"},{"type":"chatroom","id":"675NdFjkx","name":"聊天室 II"},{"type":"chatroom","id":"MfgILRowx","name":"聊天室 III"},{"type":"chatroom","id":"lFVuoM7Jx","name":"聊天室 IV"}]

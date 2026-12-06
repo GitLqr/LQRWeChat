@@ -7,7 +7,7 @@ import java.util.List;
  * Created by AMing on 16/1/27.
  * Company RongCloud
  */
-public class GetGroupMemberResponse implements Serializable {
+public class GetGroupMemberResponse implements Serializable, IResponse {
 
     private static final long serialVersionUID = -3972802951229254770L;
     /**

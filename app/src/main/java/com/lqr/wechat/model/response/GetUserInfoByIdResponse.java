@@ -4,7 +4,7 @@ package com.lqr.wechat.model.response;
  * Created by AMing on 16/1/4.
  * Company RongCloud
  */
-public class GetUserInfoByIdResponse {
+public class GetUserInfoByIdResponse implements IResponse {
 
     /**
      * code : 200

@@ -5,7 +5,7 @@ package com.lqr.wechat.model.response;
  * Company RongCloud
  */
 
-public class GetFriendInfoByIDResponse {
+public class GetFriendInfoByIDResponse implements IResponse {
     private int code;
     private ResultEntity result;
 
