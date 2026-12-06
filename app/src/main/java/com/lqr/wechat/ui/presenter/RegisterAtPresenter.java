@@ -4,6 +4,8 @@ import android.text.TextUtils;
 
 import com.lqr.wechat.R;
 import com.lqr.wechat.api.ApiRetrofit;
+import com.lqr.wechat.api.BaseSubscriber;
+import com.lqr.wechat.api.RxSchedulers;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.model.cache.UserCache;
 import com.lqr.wechat.model.exception.ServerException;
@@ -27,7 +29,6 @@ import rx.Observable;
 import rx.Subscription;
 import rx.android.schedulers.AndroidSchedulers;
 import rx.functions.Func1;
-import rx.schedulers.Schedulers;
 
 public class RegisterAtPresenter extends BasePresenter<IRegisterAtView> {
 
@@ -52,38 +53,19 @@ public class RegisterAtPresenter extends BasePresenter<IRegisterAtView> {
 
         mContext.showWaitingDialog(UIUtils.getString(R.string.please_wait));
         addSubscription(ApiRetrofit.getInstance().checkPhoneAvailable(AppConst.REGION, phone)
-                .subscribeOn(Schedulers.io())
+                .compose(RxSchedulers.<CheckPhoneResponse>checkCode())
                 .flatMap(new Func1<CheckPhoneResponse, Observable<BaseResponse<Void>>>() {
                     @Override
                     public Observable<BaseResponse<Void>> call(CheckPhoneResponse checkPhoneResponse) {
-                        if (checkPhoneResponse != null && checkPhoneResponse.getCode() == 200 && checkPhoneResponse.isResult()) {
-                            return ApiRetrofit.getInstance().sendCode(AppConst.REGION, phone);
-                        } else {
-                            return Observable.error(new ServerException(UIUtils.getString(R.string.phone_not_available)));
+                        if (checkPhoneResponse.isResult()) {
+                            return ApiRetrofit.getInstance().sendCode(AppConst.REGION, phone)
+                                    .compose(RxSchedulers.<BaseResponse<Void>>checkCode());
                         }
+                        return Observable.error(new ServerException(UIUtils.getString(R.string.phone_not_available)));
                     }
                 })
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(sendCodeResponse -> {
-                    if (!isViewAttached()) {
-                        return;
-                    }
-                    mContext.hideWaitingDialog();
-                    if (sendCodeResponse != null && sendCodeResponse.isSuccess()) {
-                        changeSendCodeBtn();
-                    } else {
-                        sendCodeError(new ServerException(UIUtils.getString(R.string.send_code_error)));
-                    }
-                }, this::sendCodeError));
-    }
-
-    private void sendCodeError(Throwable throwable) {
-        if (!isViewAttached()) {
-            return;
-        }
-        mContext.hideWaitingDialog();
-        LogUtils.e(throwable.getLocalizedMessage());
-        UIUtils.showToast(throwable.getLocalizedMessage());
+                .compose(RxSchedulers.<BaseResponse<Void>>io_main())
+                .subscribe(new BaseSubscriber<BaseResponse<Void>>(response -> changeSendCodeBtn(), mContext::hideWaitingDialog)));
     }
 
     private void changeSendCodeBtn() {
@@ -122,7 +104,6 @@ public class RegisterAtPresenter extends BasePresenter<IRegisterAtView> {
             UIUtils.showToast(UIUtils.getString(R.string.phone_not_empty));
             return;
         }
-
         if (TextUtils.isEmpty(password)) {
             UIUtils.showToast(UIUtils.getString(R.string.password_not_empty));
             return;
@@ -137,36 +118,27 @@ public class RegisterAtPresenter extends BasePresenter<IRegisterAtView> {
         }
 
         addSubscription(ApiRetrofit.getInstance().verifyCode(AppConst.REGION, phone, code)
+                .compose(RxSchedulers.<VerifyCodeResponse>checkCode())
                 .flatMap(new Func1<VerifyCodeResponse, Observable<RegisterResponse>>() {
                     @Override
                     public Observable<RegisterResponse> call(VerifyCodeResponse verifyCodeResponse) {
-                        int code = verifyCodeResponse.getCode();
-                        if (code == 200) {
-                            return ApiRetrofit.getInstance().register(nickName, password, verifyCodeResponse.getResult().getVerification_token());
-                        } else {
-                            return Observable.error(new ServerException(UIUtils.getString(R.string.vertify_code_error) + code));
-                        }
+                        return ApiRetrofit.getInstance().register(nickName, password,
+                                verifyCodeResponse.getResult().getVerification_token())
+                                .compose(RxSchedulers.<RegisterResponse>checkCode());
                     }
                 })
                 .flatMap(new Func1<RegisterResponse, Observable<LoginResponse>>() {
                     @Override
                     public Observable<LoginResponse> call(RegisterResponse registerResponse) {
-                        int code = registerResponse.getCode();
-                        if (code == 200) {
-                            return ApiRetrofit.getInstance().login(AppConst.REGION, phone, password);
-                        } else {
-                            return Observable.error(new ServerException(UIUtils.getString(R.string.register_error) + code));
-                        }
+                        return ApiRetrofit.getInstance().login(AppConst.REGION, phone, password);
                     }
                 })
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(loginResponse -> {
+                .compose(RxSchedulers.<LoginResponse>io_main())
+                .subscribe(new BaseSubscriber<LoginResponse>(loginResponse -> {
                     if (!isViewAttached()) {
                         return;
                     }
-                    int responseCode = loginResponse.getCode();
-                    if (responseCode == 200) {
+                    if (loginResponse.getCode() == BaseResponse.SUCCESS_CODE) {
                         UserCache.save(loginResponse.getResult().getId(), phone, loginResponse.getResult().getToken());
                         mContext.jumpToActivityAndClearTask(MainActivity.class);
                     } else {
@@ -174,15 +146,11 @@ public class RegisterAtPresenter extends BasePresenter<IRegisterAtView> {
                         mContext.jumpToActivity(LoginActivity.class);
                         mContext.finish();
                     }
-                }, this::registerError));
+                }) {
+                    @Override
+                    protected String resolveMessage(Throwable e) {
+                        return UIUtils.getString(R.string.login_error);
+                    }
+                }));
     }
-
-    private void registerError(Throwable throwable) {
-        if (!isViewAttached()) {
-            return;
-        }
-        LogUtils.sf(throwable.getLocalizedMessage());
-        UIUtils.showToast(throwable.getLocalizedMessage());
-    }
-
 }
