@@ -10,18 +10,18 @@ import com.lqr.adapter.LQRAdapterForRecyclerView;
 import com.lqr.adapter.LQRViewHolderForRecyclerView;
 import com.lqr.wechat.R;
 import com.lqr.wechat.api.ApiRetrofit;
+import com.lqr.wechat.api.BaseSubscriber;
+import com.lqr.wechat.api.RxSchedulers;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Friend;
 import com.lqr.wechat.manager.BroadcastManager;
-import com.lqr.wechat.model.exception.ServerException;
 import com.lqr.wechat.model.response.BaseResponse;
 import com.lqr.wechat.model.response.GetUserInfoByIdResponse;
 import com.lqr.wechat.model.response.UserRelationshipResponse;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
 import com.lqr.wechat.ui.view.INewFriendAtView;
-import com.lqr.wechat.util.LogUtils;
 import com.lqr.wechat.util.NetUtils;
 import com.lqr.wechat.util.UIUtils;
 
@@ -33,7 +33,6 @@ import rx.Observable;
 import rx.android.schedulers.AndroidSchedulers;
 import rx.functions.Func1;
 import rx.schedulers.Schedulers;
-
 
 public class NewFriendAtPresenter extends BasePresenter<INewFriendAtView> {
 
@@ -56,32 +55,33 @@ public class NewFriendAtPresenter extends BasePresenter<INewFriendAtView> {
 
     private void loadData() {
         addSubscription(ApiRetrofit.getInstance().getAllUserRelationship()
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(userRelationshipResponse -> {
+                .compose(RxSchedulers.<UserRelationshipResponse>checkCode())
+                .compose(RxSchedulers.<UserRelationshipResponse>io_main())
+                .subscribe(new BaseSubscriber<UserRelationshipResponse>(response -> {
                     if (!isViewAttached()) {
                         return;
                     }
-                    if (userRelationshipResponse != null && userRelationshipResponse.getCode() == 200) {
-                        List<UserRelationshipResponse.ResultEntity> result = userRelationshipResponse.getResult();
-                        mData.clear();
-                        if (result != null) {
-                            for (UserRelationshipResponse.ResultEntity relationship : result) {
-                                if (relationship.getStatus() != 10) {
-                                    mData.add(relationship);
-                                }
+                    List<UserRelationshipResponse.ResultEntity> result = response.getResult();
+                    mData.clear();
+                    if (result != null) {
+                        for (UserRelationshipResponse.ResultEntity relationship : result) {
+                            if (relationship.getStatus() != 10) {
+                                mData.add(relationship);
                             }
                         }
-                        boolean hasNewFriends = !mData.isEmpty();
-                        getView().getLlHasNewFriend().setVisibility(hasNewFriends ? View.VISIBLE : View.GONE);
-                        getView().getLlNoNewFriend().setVisibility(hasNewFriends ? View.GONE : View.VISIBLE);
-                        if (mAdapter != null) {
-                            mAdapter.notifyDataSetChangedWrapper();
-                        }
-                    } else {
-                        loadError(new ServerException(UIUtils.getString(R.string.load_error)));
                     }
-                }, this::loadError));
+                    boolean hasNewFriends = !mData.isEmpty();
+                    getView().getLlHasNewFriend().setVisibility(hasNewFriends ? View.VISIBLE : View.GONE);
+                    getView().getLlNoNewFriend().setVisibility(hasNewFriends ? View.GONE : View.VISIBLE);
+                    if (mAdapter != null) {
+                        mAdapter.notifyDataSetChangedWrapper();
+                    }
+                }) {
+                    @Override
+                    protected String resolveMessage(Throwable e) {
+                        return UIUtils.getString(R.string.load_error);
+                    }
+                }));
     }
 
     private void setAdapter() {
@@ -127,27 +127,25 @@ public class NewFriendAtPresenter extends BasePresenter<INewFriendAtView> {
             return;
         }
         ApiRetrofit.getInstance().agreeFriends(friendId)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
+                .compose(RxSchedulers.<BaseResponse<Void>>checkCode())
+                .compose(RxSchedulers.<BaseResponse<Void>>io_main())
                 .flatMap(new Func1<BaseResponse<Void>, Observable<GetUserInfoByIdResponse>>() {
                     @Override
                     public Observable<GetUserInfoByIdResponse> call(BaseResponse<Void> agreeFriendsResponse) {
-                        if (agreeFriendsResponse != null && agreeFriendsResponse.isSuccess()) {
-                            if (isViewAttached()) {
-                                helper.setViewVisibility(R.id.tvAdded, View.VISIBLE)
-                                        .setViewVisibility(R.id.btnAck, View.GONE);
-                            }
-                            //flatMap runs on the main thread because it updates the buttons, so the inner request needs its own subscribeOn(io)
-                            return ApiRetrofit.getInstance().getUserInfoById(friendId).subscribeOn(Schedulers.io());
+                        if (isViewAttached()) {
+                            helper.setViewVisibility(R.id.tvAdded, View.VISIBLE)
+                                    .setViewVisibility(R.id.btnAck, View.GONE);
                         }
-                        return Observable.error(new ServerException(UIUtils.getString(R.string.agree_friend_fail)));
+                        //flatMap runs on the main thread because it updates the buttons, so the inner request needs its own subscribeOn(io)
+                        return ApiRetrofit.getInstance().getUserInfoById(friendId)
+                                .compose(RxSchedulers.<GetUserInfoByIdResponse>checkCode())
+                                .subscribeOn(Schedulers.io());
                     }
                 })
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(getUserInfoByIdResponse -> {
-                    if (getUserInfoByIdResponse != null && getUserInfoByIdResponse.getCode() == 200
-                            && getUserInfoByIdResponse.getResult() != null) {
-                        GetUserInfoByIdResponse.ResultEntity result = getUserInfoByIdResponse.getResult();
+                .subscribe(new BaseSubscriber<GetUserInfoByIdResponse>(response -> {
+                    GetUserInfoByIdResponse.ResultEntity result = response.getResult();
+                    if (result != null) {
                         UserInfo userInfo = new UserInfo(friendId, result.getNickname(), Uri.parse(result.getPortraitUri() == null ? "" : result.getPortraitUri()));
                         if (TextUtils.isEmpty(userInfo.getPortraitUri().toString())) {
                             userInfo.setPortraitUri(Uri.parse(DBManager.getInstance().getPortraitUri(userInfo)));
@@ -158,18 +156,12 @@ public class NewFriendAtPresenter extends BasePresenter<INewFriendAtView> {
                             BroadcastManager.getInstance(UIUtils.getContext()).sendBroadcast(AppConst.UPDATE_FRIEND);
                             BroadcastManager.getInstance(UIUtils.getContext()).sendBroadcast(AppConst.UPDATE_CONVERSATIONS);
                         }, 1000);
-                    } else {
-                        loadError(new ServerException(UIUtils.getString(R.string.agree_friend_fail)));
                     }
-                }, this::loadError);
+                }) {
+                    @Override
+                    protected String resolveMessage(Throwable e) {
+                        return UIUtils.getString(R.string.agree_friend_fail);
+                    }
+                });
     }
-
-    private void loadError(Throwable throwable) {
-        if (!isViewAttached()) {
-            return;
-        }
-        LogUtils.sf(throwable.getLocalizedMessage());
-        UIUtils.showToast(throwable.getLocalizedMessage());
-    }
-
 }
