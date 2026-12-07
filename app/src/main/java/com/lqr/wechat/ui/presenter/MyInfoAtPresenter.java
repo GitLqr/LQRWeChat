@@ -11,20 +11,25 @@ import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Friend;
 import com.lqr.wechat.manager.BroadcastManager;
 import com.lqr.wechat.model.cache.UserCache;
+import com.lqr.wechat.model.exception.ServerException;
 import com.lqr.wechat.model.response.BaseResponse;
 import com.lqr.wechat.model.response.QiNiuTokenResponse;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
 import com.lqr.wechat.ui.view.IMyInfoAtView;
-import com.lqr.wechat.util.LogUtils;
 import com.lqr.wechat.util.UIUtils;
 import com.qiniu.android.storage.UploadManager;
 
 import java.io.File;
 
 import io.rong.imlib.model.UserInfo;
+import rx.Observable;
+import rx.android.schedulers.AndroidSchedulers;
+import rx.schedulers.Schedulers;
 
 public class MyInfoAtPresenter extends BasePresenter<IMyInfoAtView> {
+
+    private static final String QI_NIU_URL_SCHEME = "http://";
 
     public UserInfo mUserInfo;
     private UploadManager mUploadManager;
@@ -48,76 +53,56 @@ public class MyInfoAtPresenter extends BasePresenter<IMyInfoAtView> {
         addSubscription(ApiRetrofit.getInstance().getQiNiuToken()
                 .compose(RxSchedulers.<QiNiuTokenResponse>checkCode())
                 .compose(RxSchedulers.<QiNiuTokenResponse>io_main())
-                .subscribe(new BaseSubscriber<QiNiuTokenResponse>(qiNiuTokenResponse -> {
+                .flatMap(qiNiuTokenResponse -> {
                     QiNiuTokenResponse.ResultEntity result = qiNiuTokenResponse.getResult();
                     if (result == null) {
-                        uploadError(null);
-                        return;
+                        return Observable.error(new ServerException(UIUtils.getString(R.string.set_fail)));
                     }
-                    if (!isViewAttached()) {
-                        mContext.hideWaitingDialog();
-                        return;
-                    }
-                    if (mUploadManager == null)
-                        mUploadManager = new UploadManager();
-                    File imageFile = new File(imageItem.path);
-                    String domain = result.getDomain();
-                    String token = result.getToken();
-                    //上传到七牛
-                    mUploadManager.put(imageFile, null, token, (s, responseInfo, jsonObject) -> {
-                        if (responseInfo.isOK()) {
-                            String key = jsonObject.optString("key");
-                            String imageUrl = "http://" + domain + "/" + key;
-                            //修改自己服务器头像数据
-                            addSubscription(ApiRetrofit.getInstance().setPortrait(imageUrl)
-                                    .compose(RxSchedulers.<BaseResponse<Void>>checkCode())
-                                    .compose(RxSchedulers.<BaseResponse<Void>>io_main())
-                                    .subscribe(new BaseSubscriber<BaseResponse<Void>>(response -> {
-                                        Friend friend = DBManager.getInstance().getFriendById(UserCache.getId());
-                                        if (friend != null) {
-                                            friend.setPortraitUri(imageUrl);
-                                            DBManager.getInstance().saveOrUpdateFriend(friend);
-                                            DBManager.getInstance().updateGroupMemberPortraitUri(UserCache.getId(), imageUrl);
-                                            if (isViewAttached()) {
-                                                Glide.with(mContext).load(friend.getPortraitUri()).centerCrop().into(getView().getIvHeader());
-                                                UIUtils.showToast(UIUtils.getString(R.string.set_success));
-                                            }
-                                            BroadcastManager.getInstance(mContext).sendBroadcast(AppConst.CHANGE_INFO_FOR_ME);
-                                            BroadcastManager.getInstance(mContext).sendBroadcast(AppConst.UPDATE_CONVERSATIONS);
-                                            BroadcastManager.getInstance(mContext).sendBroadcast(AppConst.UPDATE_GROUP);
-                                        }
-                                    }, mContext::hideWaitingDialog) {
-                                        @Override
-                                        protected String resolveMessage(Throwable e) {
-                                            return UIUtils.getString(R.string.set_fail);
-                                        }
-                                    }));
-                        } else {
-                            uploadError(null);
+                    return uploadToQiNiu(new File(imageItem.path), result.getDomain(), result.getToken());
+                })
+                .flatMap(imageUrl -> ApiRetrofit.getInstance().setPortrait(imageUrl)
+                        .compose(RxSchedulers.<BaseResponse<Void>>checkCode())
+                        .subscribeOn(Schedulers.io())
+                        .map(response -> imageUrl))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(new BaseSubscriber<String>(imageUrl -> {
+                    Friend friend = DBManager.getInstance().getFriendById(UserCache.getId());
+                    if (friend != null) {
+                        friend.setPortraitUri(imageUrl);
+                        DBManager.getInstance().saveOrUpdateFriend(friend);
+                        DBManager.getInstance().updateGroupMemberPortraitUri(UserCache.getId(), imageUrl);
+                        if (isViewAttached()) {
+                            Glide.with(mContext).load(friend.getPortraitUri()).centerCrop().into(getView().getIvHeader());
+                            UIUtils.showToast(UIUtils.getString(R.string.set_success));
                         }
-                    }, null);
-                }) {
+                        BroadcastManager.getInstance(mContext).sendBroadcast(AppConst.CHANGE_INFO_FOR_ME);
+                        BroadcastManager.getInstance(mContext).sendBroadcast(AppConst.UPDATE_CONVERSATIONS);
+                        BroadcastManager.getInstance(mContext).sendBroadcast(AppConst.UPDATE_GROUP);
+                    }
+                }, mContext::hideWaitingDialog) {
                     @Override
                     protected String resolveMessage(Throwable e) {
                         return UIUtils.getString(R.string.set_fail);
                     }
-
-                    @Override
-                    public void onError(Throwable e) {
-                        super.onError(e);
-                        //The token request is only the first step, so its failure has to close the dialog too
-                        mContext.hideWaitingDialog();
-                    }
                 }));
     }
 
-    private void uploadError(Throwable throwable) {
-        if (!isViewAttached()) {
-            return;
-        }
-        if (throwable != null)
-            LogUtils.sf(throwable.getLocalizedMessage());
-        mContext.hideWaitingDialog();
-        UIUtils.showToast(UIUtils.getString(R.string.set_fail));
+    private Observable<String> uploadToQiNiu(File file, String domain, String token) {
+        return Observable.create(subscriber -> {
+            if (mUploadManager == null) {
+                mUploadManager = new UploadManager();
+            }
+            mUploadManager.put(file, null, token, (key, responseInfo, jsonObject) -> {
+                if (subscriber.isUnsubscribed()) {
+                    return;
+                }
+                if (responseInfo.isOK()) {
+                    subscriber.onNext(QI_NIU_URL_SCHEME + domain + "/" + jsonObject.optString("key"));
+                    subscriber.onCompleted();
+                } else {
+                    subscriber.onError(new ServerException(UIUtils.getString(R.string.set_fail)));
+                }
+            }, null);
+        });
     }
 }
