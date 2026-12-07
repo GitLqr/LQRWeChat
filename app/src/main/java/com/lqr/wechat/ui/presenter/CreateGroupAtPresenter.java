@@ -57,7 +57,7 @@ public class CreateGroupAtPresenter extends BasePresenter<ICreateGroupAtView> {
     }
 
     private void loadData() {
-        addSubscription(Observable.just(DBManager.getInstance().getFriends())
+        addSubscription(Observable.fromCallable(() -> DBManager.getInstance().getFriends())
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(friends -> {

@@ -56,7 +56,7 @@ public class SetGroupNameActivity extends BaseActivity {
 
     @Override
     public void initData() {
-        Observable.just(DBManager.getInstance().getGroupsById(mGroupId))
+        Observable.fromCallable(() -> DBManager.getInstance().getGroupsById(mGroupId))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(groups -> {

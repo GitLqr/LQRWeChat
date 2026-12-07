@@ -253,7 +253,7 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
 
                 break;
             case SESSION_TYPE_GROUP:
-                addSubscription(Observable.just(DBManager.getInstance().getGroupsById(sessionId))
+                addSubscription(Observable.fromCallable(() -> DBManager.getInstance().getGroupsById(sessionId))
                         .subscribeOn(Schedulers.io())
                         .observeOn(AndroidSchedulers.mainThread())
                         .subscribe(groups -> {
@@ -274,7 +274,7 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
     }
 
     private void setToTop() {
-        addSubscription(Observable.just(RongIMClient.getInstance().getConversation(mConversationType, mSessionId))
+        addSubscription(Observable.fromCallable(() -> RongIMClient.getInstance().getConversation(mConversationType, mSessionId))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(conversation -> {

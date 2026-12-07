@@ -89,7 +89,7 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
     }
 
     public void resetDraft() {
-        addSubscription(Observable.just(RongIMClient.getInstance().getTextMessageDraft(mConversationType, mSessionId))
+        addSubscription(Observable.fromCallable(() -> RongIMClient.getInstance().getTextMessageDraft(mConversationType, mSessionId))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(s -> {

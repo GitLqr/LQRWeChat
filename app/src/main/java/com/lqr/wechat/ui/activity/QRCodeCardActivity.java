@@ -67,7 +67,7 @@ public class QRCodeCardActivity extends BaseActivity {
         } else {
             mNgiv.setVisibility(View.VISIBLE);
             mIvHeader.setVisibility(View.GONE);
-            Observable.just(DBManager.getInstance().getGroupsById(mGroupId))
+            Observable.fromCallable(() -> DBManager.getInstance().getGroupsById(mGroupId))
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe(groups -> {
@@ -89,7 +89,7 @@ public class QRCodeCardActivity extends BaseActivity {
     }
 
     private void setQRCode(String content) {
-        Observable.just(QRCodeEncoder.syncEncodeQRCode(content, UIUtils.dip2Px(100)))
+        Observable.fromCallable(() -> QRCodeEncoder.syncEncodeQRCode(content, UIUtils.dip2Px(100)))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(bitmap -> mIvCard.setImageBitmap(bitmap), this::loadQRCardError);

@@ -105,7 +105,7 @@ public class MeFragment extends BaseFragment<IMeFgView, MeFgPresenter> implement
             if (userInfo != null) {
                 Glide.with(getActivity()).load(userInfo.getPortraitUri()).centerCrop().into(ivHeader);
                 tvName.setText(userInfo.getName());
-                Observable.just(QRCodeEncoder.syncEncodeQRCode(AppConst.QrCodeCommon.ADD + userInfo.getUserId(), UIUtils.dip2Px(100)))
+                Observable.fromCallable(() -> QRCodeEncoder.syncEncodeQRCode(AppConst.QrCodeCommon.ADD + userInfo.getUserId(), UIUtils.dip2Px(100)))
                         .subscribeOn(Schedulers.io())
                         .observeOn(AndroidSchedulers.mainThread())
                         .subscribe(bitmap -> ivCard.setImageBitmap(bitmap), this::loadQRCardError);
