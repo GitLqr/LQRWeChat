@@ -1,7 +1,6 @@
 package com.lqr.wechat.ui.adapter;
 
 import android.content.Context;
-import android.content.Intent;
 import android.text.TextUtils;
 import android.text.style.ImageSpan;
 import android.view.View;
@@ -21,7 +20,6 @@ import com.lqr.wechat.manager.JsonManager;
 import com.lqr.wechat.model.cache.UserCache;
 import com.lqr.wechat.model.data.GroupNotificationMessageData;
 import com.lqr.wechat.model.message.RedPacketMessage;
-import com.lqr.wechat.ui.activity.SessionActivity;
 import com.lqr.wechat.ui.activity.UserInfoActivity;
 import com.lqr.wechat.ui.presenter.SessionAtPresenter;
 import com.lqr.wechat.util.MediaFileUtils;
@@ -227,9 +225,7 @@ public class SessionAdapter extends LQRAdapterForRecyclerView<Message> {
         helper.getView(R.id.ivAvatar).setOnClickListener(v -> {
             UserInfo userInfo = DBManager.getInstance().getUserInfo(item.getSenderUserId());
             if (userInfo != null) {
-                Intent intent = new Intent(mContext, UserInfoActivity.class);
-                intent.putExtra("userInfo", userInfo);
-                ((SessionActivity) mContext).jumpToActivity(intent);
+                UserInfoActivity.start(mContext, userInfo);
             }
         });
     }

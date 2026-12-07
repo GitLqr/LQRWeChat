@@ -32,6 +32,7 @@ import com.lqr.imagepicker.ui.ImagePreviewActivity;
 import com.lqr.recyclerview.LQRRecyclerView;
 import com.lqr.wechat.R;
 import com.lqr.wechat.app.AppConst;
+import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Groups;
 import com.lqr.wechat.manager.BroadcastManager;
@@ -71,6 +72,13 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
 
     public final static int SESSION_TYPE_PRIVATE = 1;
     public final static int SESSION_TYPE_GROUP = 2;
+
+    public static void start(Context context, String sessionId, int sessionType) {
+        Intent intent = new Intent(context, SessionActivity.class);
+        intent.putExtra(IntentKeys.SESSION_ID, sessionId);
+        intent.putExtra(IntentKeys.SESSION_TYPE, sessionType);
+        context.startActivity(intent);
+    }
 
     private static final int AUDIO_CANCEL_DISTANCE_DP = 40;
 
@@ -125,8 +133,8 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
     @Override
     public void init() {
         Intent intent = getIntent();
-        mSessionId = intent.getStringExtra("sessionId");
-        int sessionType = intent.getIntExtra("sessionType", SESSION_TYPE_PRIVATE);
+        mSessionId = intent.getStringExtra(IntentKeys.SESSION_ID);
+        int sessionType = intent.getIntExtra(IntentKeys.SESSION_TYPE, SESSION_TYPE_PRIVATE);
         switch (sessionType) {
             case SESSION_TYPE_PRIVATE:
                 mConversationType = Conversation.ConversationType.PRIVATE;
@@ -174,8 +182,8 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
     public void initListener() {
         mIbToolbarMore.setOnClickListener(v -> {
             Intent intent = new Intent(SessionActivity.this, SessionInfoActivity.class);
-            intent.putExtra("sessionId", mSessionId);
-            intent.putExtra("sessionType", mConversationType == mConversationType.PRIVATE ? SessionActivity.SESSION_TYPE_PRIVATE : SessionActivity.SESSION_TYPE_GROUP);
+            intent.putExtra(IntentKeys.SESSION_ID, mSessionId);
+            intent.putExtra(IntentKeys.SESSION_TYPE, mConversationType == mConversationType.PRIVATE ? SessionActivity.SESSION_TYPE_PRIVATE : SessionActivity.SESSION_TYPE_GROUP);
             jumpToActivity(intent);
         });
         mElEmotion.setEmotionSelectedListener(this);
@@ -471,11 +479,11 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
                 break;
             case REQUEST_TAKE_PHOTO:
                 if (resultCode == RESULT_OK && data != null) {
-                    String path = data.getStringExtra("path");
+                    String path = data.getStringExtra(IntentKeys.PATH);
                     if (TextUtils.isEmpty(path)) {
                         break;
                     }
-                    if (data.getBooleanExtra("take_photo", true)) {
+                    if (data.getBooleanExtra(IntentKeys.TAKE_PHOTO, true)) {
                         //照片
                         File imageFileThumb = ImageUtils.genThumbImgFile(path);
                         if (imageFileThumb != null) {
@@ -489,7 +497,7 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
                 break;
             case REQUEST_MY_LOCATION:
                 if (resultCode == RESULT_OK && data != null) {
-                    LocationData locationData = (LocationData) data.getSerializableExtra("location");
+                    LocationData locationData = (LocationData) data.getSerializableExtra(IntentKeys.LOCATION);
                     if (locationData != null) {
                         mPresenter.sendLocationMessage(locationData);
                     }

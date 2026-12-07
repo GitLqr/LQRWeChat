@@ -1,7 +1,6 @@
 package com.lqr.wechat.ui.presenter;
 
 import android.content.Context;
-import android.content.Intent;
 import android.text.TextUtils;
 import android.text.style.ImageSpan;
 import android.view.View;
@@ -236,15 +235,10 @@ public class RecentMessageFgPresenter extends BasePresenter<IRecentMessageFgView
                 }
             };
             mAdapter.setOnItemClickListener((helper, parent, itemView, position) -> {
-                Intent intent = new Intent(mContext, SessionActivity.class);
                 Conversation item = mData.get(position);
-                intent.putExtra("sessionId", item.getTargetId());
-                if (item.getConversationType() == Conversation.ConversationType.PRIVATE) {
-                    intent.putExtra("sessionType", SessionActivity.SESSION_TYPE_PRIVATE);
-                } else {
-                    intent.putExtra("sessionType", SessionActivity.SESSION_TYPE_GROUP);
-                }
-                mContext.jumpToActivity(intent);
+                int sessionType = item.getConversationType() == Conversation.ConversationType.PRIVATE
+                        ? SessionActivity.SESSION_TYPE_PRIVATE : SessionActivity.SESSION_TYPE_GROUP;
+                SessionActivity.start(mContext, item.getTargetId(), sessionType);
             });
             mAdapter.setOnItemLongClickListener((helper, parent, itemView, position) -> {
                 Conversation item = mData.get(position);

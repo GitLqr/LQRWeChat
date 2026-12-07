@@ -1,7 +1,6 @@
 package com.lqr.wechat.ui.presenter;
 
 import android.content.Context;
-import android.content.Intent;
 import android.view.View;
 import android.widget.ImageView;
 
@@ -69,10 +68,7 @@ public class GroupListAtPresenter extends BasePresenter<IGroupListAtView> {
                 }
             };
             mAdapter.setOnItemClickListener((lqrViewHolder, viewGroup, view, i) -> {
-                Intent intent = new Intent(mContext, SessionActivity.class);
-                intent.putExtra("sessionId", mData.get(i).getGroupId());
-                intent.putExtra("sessionType", SessionActivity.SESSION_TYPE_GROUP);
-                mContext.jumpToActivity(intent);
+                SessionActivity.start(mContext, mData.get(i).getGroupId(), SessionActivity.SESSION_TYPE_GROUP);
                 mContext.finish();
             });
             getView().getRvGroupList().setAdapter(mAdapter);

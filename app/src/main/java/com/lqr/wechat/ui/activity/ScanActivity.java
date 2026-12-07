@@ -22,6 +22,7 @@ import com.lqr.wechat.api.ApiRetrofit;
 import com.lqr.wechat.api.BaseSubscriber;
 import com.lqr.wechat.api.RxSchedulers;
 import com.lqr.wechat.app.AppConst;
+import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Groups;
 import com.lqr.wechat.model.response.BaseResponse;
@@ -236,7 +237,7 @@ public class ScanActivity extends BaseActivity<IScanAtView, ScanAtPresenter> imp
                 return;
             }
             Intent intent = new Intent(ScanActivity.this, PostScriptActivity.class);
-            intent.putExtra("userId", account);
+            intent.putExtra(IntentKeys.USER_ID, account);
             startActivity(intent);
             finish();
         }
@@ -265,10 +266,7 @@ public class ScanActivity extends BaseActivity<IScanAtView, ScanAtPresenter> imp
                                 return;
                             }
                             DBManager.getInstance().saveOrUpdateGroup(new Groups(resultEntity.getId(), resultEntity.getName(), null, String.valueOf(0)));
-                            Intent intent = new Intent(ScanActivity.this, SessionActivity.class);
-                            intent.putExtra("sessionId", resultEntity.getId());
-                            intent.putExtra("sessionType", SessionActivity.SESSION_TYPE_GROUP);
-                            jumpToActivity(intent);
+                            SessionActivity.start(ScanActivity.this, resultEntity.getId(), SessionActivity.SESSION_TYPE_GROUP);
                             finish();
                         }));
             }

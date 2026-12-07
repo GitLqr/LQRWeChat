@@ -12,6 +12,7 @@ import com.lqr.wechat.api.ApiRetrofit;
 import com.lqr.wechat.api.BaseSubscriber;
 import com.lqr.wechat.api.RxSchedulers;
 import com.lqr.wechat.app.AppConst;
+import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Friend;
 import com.lqr.wechat.manager.BroadcastManager;
@@ -40,7 +41,7 @@ public class SetAliasActivity extends BaseActivity {
 
     @Override
     public void init() {
-        mFriendId = getIntent().getStringExtra("userId");
+        mFriendId = getIntent().getStringExtra(IntentKeys.USER_ID);
     }
 
     @Override

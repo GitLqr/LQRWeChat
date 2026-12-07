@@ -20,6 +20,7 @@ import com.lqr.optionitemview.OptionItemView;
 import com.lqr.wechat.R;
 import com.lqr.wechat.api.ApiRetrofit;
 import com.lqr.wechat.app.AppConst;
+import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Friend;
 import com.lqr.wechat.manager.BroadcastManager;
@@ -43,6 +44,12 @@ import rx.schedulers.Schedulers;
  * @描述 用户信息界面
  */
 public class UserInfoActivity extends BaseActivity {
+
+    public static void start(Context context, UserInfo userInfo) {
+        Intent intent = new Intent(context, UserInfoActivity.class);
+        intent.putExtra(IntentKeys.USER_INFO, userInfo);
+        context.startActivity(intent);
+    }
 
     UserInfo mUserInfo;
 
@@ -89,7 +96,7 @@ public class UserInfoActivity extends BaseActivity {
     @Override
     public void init() {
         Intent intent = getIntent();
-        mUserInfo = intent == null ? null : intent.getParcelableExtra("userInfo");
+        mUserInfo = intent == null ? null : intent.getParcelableExtra(IntentKeys.USER_INFO);
         if (mUserInfo == null) {
             finish();
             return;
@@ -153,17 +160,14 @@ public class UserInfoActivity extends BaseActivity {
         mOivAliasAndTag.setOnClickListener(v -> jumpToSetAlias());
 
         mBtnCheat.setOnClickListener(v -> {
-            Intent intent = new Intent(UserInfoActivity.this, SessionActivity.class);
-            intent.putExtra("sessionId", mUserInfo.getUserId());
-            intent.putExtra("sessionType", SessionActivity.SESSION_TYPE_PRIVATE);
-            jumpToActivity(intent);
+            SessionActivity.start(this, mUserInfo.getUserId(), SessionActivity.SESSION_TYPE_PRIVATE);
             finish();
         });
 
         mBtnAddToContact.setOnClickListener(v -> {
             //跳转到写附言界面
             Intent intent = new Intent(UserInfoActivity.this, PostScriptActivity.class);
-            intent.putExtra("userId", mUserInfo.getUserId());
+            intent.putExtra(IntentKeys.USER_ID, mUserInfo.getUserId());
             jumpToActivity(intent);
         });
 
@@ -235,7 +239,7 @@ public class UserInfoActivity extends BaseActivity {
 
     private void jumpToSetAlias() {
         Intent intent = new Intent(this, SetAliasActivity.class);
-        intent.putExtra("userId", mUserInfo.getUserId());
+        intent.putExtra(IntentKeys.USER_ID, mUserInfo.getUserId());
         jumpToActivity(intent);
     }
 

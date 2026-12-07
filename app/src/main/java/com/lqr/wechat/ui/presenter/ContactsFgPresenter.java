@@ -1,6 +1,5 @@
 package com.lqr.wechat.ui.presenter;
 
-import android.content.Intent;
 import android.view.View;
 import android.widget.ImageView;
 
@@ -94,9 +93,7 @@ public class ContactsFgPresenter extends BasePresenter<IContactsFgView> {
             getView().getRvContacts().setAdapter(mAdapter);
         }
         ((LQRAdapterForRecyclerView) mAdapter.getInnerAdapter()).setOnItemClickListener((lqrViewHolder, viewGroup, view, i) -> {
-            Intent intent = new Intent(mContext, UserInfoActivity.class);
-            intent.putExtra("userInfo", DBManager.getInstance().getUserInfo(mData.get(i - 1).getUserId()));//-1是因为有头部
-            mContext.jumpToActivity(intent);
+            UserInfoActivity.start(mContext, DBManager.getInstance().getUserInfo(mData.get(i - 1).getUserId()));//-1是因为有头部
         });
     }
 

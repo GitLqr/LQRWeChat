@@ -1,6 +1,5 @@
 package com.lqr.wechat.ui.presenter;
 
-import android.content.Intent;
 import android.net.Uri;
 import android.text.TextUtils;
 import android.view.View;
@@ -54,9 +53,7 @@ public class SearchUserAtPresenter extends BasePresenter<ISearchUserAtView> {
                     if (!isViewAttached()) {
                         return;
                     }
-                    Intent intent = new Intent(mContext, UserInfoActivity.class);
-                    intent.putExtra("userInfo", userInfo);
-                    mContext.jumpToActivity(intent);
+                    UserInfoActivity.start(mContext, userInfo);
                 }, mContext::hideWaitingDialog) {
                     @Override
                     protected String resolveMessage(Throwable e) {

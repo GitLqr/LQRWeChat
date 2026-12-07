@@ -7,6 +7,7 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 
 import com.lqr.wechat.R;
+import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.presenter.PostScriptAtPresenter;
 import com.lqr.wechat.ui.view.IPostScriptAtView;
@@ -30,7 +31,7 @@ public class PostScriptActivity extends BaseActivity<IPostScriptAtView, PostScri
 
     @Override
     public void init() {
-        mUserId = getIntent().getStringExtra("userId");
+        mUserId = getIntent().getStringExtra(IntentKeys.USER_ID);
     }
 
     @Override
