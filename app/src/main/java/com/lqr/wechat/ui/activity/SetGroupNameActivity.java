@@ -10,13 +10,15 @@ import android.widget.EditText;
 
 import com.lqr.wechat.R;
 import com.lqr.wechat.api.ApiRetrofit;
+import com.lqr.wechat.api.BaseSubscriber;
+import com.lqr.wechat.api.RxSchedulers;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Groups;
 import com.lqr.wechat.manager.BroadcastManager;
+import com.lqr.wechat.model.response.BaseResponse;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
-import com.lqr.wechat.util.LogUtils;
 import com.lqr.wechat.util.UIUtils;
 
 import butterknife.Bind;
@@ -89,28 +91,27 @@ public class SetGroupNameActivity extends BaseActivity {
             if (!TextUtils.isEmpty(groupName)) {
                 showWaitingDialog(UIUtils.getString(R.string.please_wait));
                 ApiRetrofit.getInstance().setGroupName(mGroupId, groupName)
-                        .subscribeOn(Schedulers.io())
-                        .observeOn(AndroidSchedulers.mainThread())
-                        .subscribe(setGroupNameResponse -> {
-                            if (setGroupNameResponse != null && setGroupNameResponse.isSuccess()) {
-                                Groups groups = DBManager.getInstance().getGroupsById(mGroupId);
-                                if (groups != null) {
-                                    groups.setName(groupName);
-                                    groups.saveOrUpdate("groupid=?", groups.getGroupId());
-                                }
-                                BroadcastManager.getInstance(SetGroupNameActivity.this).sendBroadcast(AppConst.UPDATE_CONVERSATIONS);
-                                BroadcastManager.getInstance(SetGroupNameActivity.this).sendBroadcast(AppConst.UPDATE_CURRENT_SESSION_NAME);
-                                UIUtils.showToast(UIUtils.getString(R.string.set_success));
-                                Intent data = new Intent();
-                                data.putExtra("group_name", groupName);
-                                setResult(RESULT_OK, data);
-                                hideWaitingDialog();
-                                finish();
-                            } else {
-                                hideWaitingDialog();
-                                UIUtils.showToast(UIUtils.getString(R.string.set_fail));
+                        .compose(RxSchedulers.<BaseResponse<Void>>checkCode())
+                        .compose(RxSchedulers.<BaseResponse<Void>>io_main())
+                        .subscribe(new BaseSubscriber<BaseResponse<Void>>(response -> {
+                            Groups groups = DBManager.getInstance().getGroupsById(mGroupId);
+                            if (groups != null) {
+                                groups.setName(groupName);
+                                groups.saveOrUpdate("groupid=?", groups.getGroupId());
                             }
-                        }, this::loadError);
+                            BroadcastManager.getInstance(SetGroupNameActivity.this).sendBroadcast(AppConst.UPDATE_CONVERSATIONS);
+                            BroadcastManager.getInstance(SetGroupNameActivity.this).sendBroadcast(AppConst.UPDATE_CURRENT_SESSION_NAME);
+                            UIUtils.showToast(UIUtils.getString(R.string.set_success));
+                            Intent data = new Intent();
+                            data.putExtra("group_name", groupName);
+                            setResult(RESULT_OK, data);
+                            finish();
+                        }, this::hideWaitingDialog) {
+                            @Override
+                            protected String resolveMessage(Throwable e) {
+                                return UIUtils.getString(R.string.set_fail);
+                            }
+                        });
             }
         });
     }
@@ -123,11 +124,5 @@ public class SetGroupNameActivity extends BaseActivity {
     @Override
     protected int provideContentViewId() {
         return R.layout.activity_group_name_set;
-    }
-
-    private void loadError(Throwable throwable) {
-        LogUtils.sf(throwable.getLocalizedMessage());
-        hideWaitingDialog();
-        UIUtils.showToast(UIUtils.getString(R.string.set_fail));
     }
 }

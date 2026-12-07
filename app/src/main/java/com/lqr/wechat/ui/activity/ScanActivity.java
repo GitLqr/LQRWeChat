@@ -19,10 +19,11 @@ import com.lqr.imagepicker.bean.ImageItem;
 import com.lqr.imagepicker.ui.ImageGridActivity;
 import com.lqr.wechat.R;
 import com.lqr.wechat.api.ApiRetrofit;
+import com.lqr.wechat.api.BaseSubscriber;
+import com.lqr.wechat.api.RxSchedulers;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Groups;
-import com.lqr.wechat.model.exception.ServerException;
 import com.lqr.wechat.model.response.BaseResponse;
 import com.lqr.wechat.model.response.GetGroupInfoResponse;
 import com.lqr.wechat.ui.base.BaseActivity;
@@ -247,35 +248,30 @@ public class ScanActivity extends BaseActivity<IScanAtView, ScanAtPresenter> imp
                 return;
             } else {
                 ApiRetrofit.getInstance().JoinGroup(groupId)
-                        .subscribeOn(Schedulers.io())
-                        .filter(joinGroupResponse -> joinGroupResponse != null && joinGroupResponse.isSuccess())
+                        .compose(RxSchedulers.<BaseResponse<Void>>checkCode())
                         .flatMap(new Func1<BaseResponse<Void>, Observable<GetGroupInfoResponse>>() {
                             @Override
                             public Observable<GetGroupInfoResponse> call(BaseResponse<Void> joinGroupResponse) {
-                                return ApiRetrofit.getInstance().getGroupInfo(groupId);
+                                return ApiRetrofit.getInstance().getGroupInfo(groupId)
+                                        .compose(RxSchedulers.<GetGroupInfoResponse>checkCode());
                             }
                         })
                         //observeOn must come after flatMap, otherwise the inner request runs on the main thread
-                        .observeOn(AndroidSchedulers.mainThread())
-                        .subscribe(getGroupInfoResponse -> {
-                            if (getGroupInfoResponse != null && getGroupInfoResponse.getCode() == 200) {
-                                GetGroupInfoResponse.ResultEntity resultEntity = getGroupInfoResponse.getResult();
-                                DBManager.getInstance().saveOrUpdateGroup(new Groups(resultEntity.getId(), resultEntity.getName(), null, String.valueOf(0)));
-                                Intent intent = new Intent(ScanActivity.this, SessionActivity.class);
-                                intent.putExtra("sessionId", resultEntity.getId());
-                                intent.putExtra("sessionType", SessionActivity.SESSION_TYPE_GROUP);
-                                jumpToActivity(intent);
-                                finish();
-                            } else {
-                                loadError(new ServerException(UIUtils.getString(R.string.select_group_info_fail_please_restart_app)));
+                        .compose(RxSchedulers.<GetGroupInfoResponse>io_main())
+                        .subscribe(new BaseSubscriber<GetGroupInfoResponse>(getGroupInfoResponse -> {
+                            GetGroupInfoResponse.ResultEntity resultEntity = getGroupInfoResponse.getResult();
+                            if (resultEntity == null) {
+                                UIUtils.showToast(UIUtils.getString(R.string.select_group_info_fail_please_restart_app));
+                                return;
                             }
-                        }, this::loadError);
+                            DBManager.getInstance().saveOrUpdateGroup(new Groups(resultEntity.getId(), resultEntity.getName(), null, String.valueOf(0)));
+                            Intent intent = new Intent(ScanActivity.this, SessionActivity.class);
+                            intent.putExtra("sessionId", resultEntity.getId());
+                            intent.putExtra("sessionType", SessionActivity.SESSION_TYPE_GROUP);
+                            jumpToActivity(intent);
+                            finish();
+                        }));
             }
         }
-    }
-
-    private void loadError(Throwable throwable) {
-        LogUtils.sf(throwable.getLocalizedMessage());
-        UIUtils.showToast(throwable.getLocalizedMessage());
     }
 }

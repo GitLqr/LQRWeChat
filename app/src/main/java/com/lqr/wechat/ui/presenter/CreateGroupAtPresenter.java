@@ -13,6 +13,8 @@ import com.lqr.adapter.LQRHeaderAndFooterAdapter;
 import com.lqr.adapter.LQRViewHolderForRecyclerView;
 import com.lqr.wechat.R;
 import com.lqr.wechat.api.ApiRetrofit;
+import com.lqr.wechat.api.BaseSubscriber;
+import com.lqr.wechat.api.RxSchedulers;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Friend;
 import com.lqr.wechat.db.model.Groups;
@@ -70,7 +72,7 @@ public class CreateGroupAtPresenter extends BasePresenter<ICreateGroupAtView> {
                         if (mAdapter != null)
                             mAdapter.notifyDataSetChanged();
                     }
-                }, this::loadError));
+                }, throwable -> LogUtils.sf(throwable.getLocalizedMessage())));
     }
 
     private void setAdapter() {
@@ -191,44 +193,30 @@ public class CreateGroupAtPresenter extends BasePresenter<ICreateGroupAtView> {
         String groupName = TextUtils.join("、", groupNames);
 
         mContext.showWaitingDialog(UIUtils.getString(R.string.please_wait));
-        ApiRetrofit.getInstance().createGroup(groupName, selectedIds)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(createGroupResponse -> {
-                    if (isViewAttached()) {
-                        mContext.hideWaitingDialog();
-                    }
-                    if (createGroupResponse != null && createGroupResponse.getCode() == 200
-                            && createGroupResponse.getResult() != null && !TextUtils.isEmpty(createGroupResponse.getResult().getId())) {
-                        CreateGroupResponse.ResultEntity resultEntity = createGroupResponse.getResult();
-                        DBManager.getInstance().saveOrUpdateGroup(new Groups(resultEntity.getId(), groupName, null, String.valueOf(0)));
-                        if (!isViewAttached()) {
-                            return;
-                        }
-                        UIUtils.showToast(UIUtils.getString(R.string.create_group_success));
-                        Intent intent = new Intent(mContext, SessionActivity.class);
-                        intent.putExtra("sessionId", resultEntity.getId());
-                        intent.putExtra("sessionType", SessionActivity.SESSION_TYPE_GROUP);
-                        mContext.jumpToActivity(intent);
-                        mContext.finish();
-                    } else if (isViewAttached()) {
+        addSubscription(ApiRetrofit.getInstance().createGroup(groupName, selectedIds)
+                .compose(RxSchedulers.<CreateGroupResponse>checkCode())
+                .compose(RxSchedulers.<CreateGroupResponse>io_main())
+                .subscribe(new BaseSubscriber<CreateGroupResponse>(createGroupResponse -> {
+                    CreateGroupResponse.ResultEntity resultEntity = createGroupResponse.getResult();
+                    if (resultEntity == null || TextUtils.isEmpty(resultEntity.getId())) {
                         UIUtils.showToast(UIUtils.getString(R.string.create_group_fail));
+                        return;
                     }
-                }, this::createGroupError);
-    }
-
-    private void createGroupError(Throwable throwable) {
-        loadError(throwable);
-        if (isViewAttached()) {
-            UIUtils.showToast(UIUtils.getString(R.string.create_group_fail));
-        }
-    }
-
-    private void loadError(Throwable throwable) {
-        if (!isViewAttached()) {
-            return;
-        }
-        LogUtils.sf(throwable.getLocalizedMessage());
-        mContext.hideWaitingDialog();
+                    DBManager.getInstance().saveOrUpdateGroup(new Groups(resultEntity.getId(), groupName, null, String.valueOf(0)));
+                    if (!isViewAttached()) {
+                        return;
+                    }
+                    UIUtils.showToast(UIUtils.getString(R.string.create_group_success));
+                    Intent intent = new Intent(mContext, SessionActivity.class);
+                    intent.putExtra("sessionId", resultEntity.getId());
+                    intent.putExtra("sessionType", SessionActivity.SESSION_TYPE_GROUP);
+                    mContext.jumpToActivity(intent);
+                    mContext.finish();
+                }, mContext::hideWaitingDialog) {
+                    @Override
+                    protected String resolveMessage(Throwable e) {
+                        return UIUtils.getString(R.string.create_group_fail);
+                    }
+                }));
     }
 }

@@ -11,6 +11,8 @@ import com.lqr.adapter.LQRAdapterForRecyclerView;
 import com.lqr.adapter.LQRViewHolderForRecyclerView;
 import com.lqr.wechat.R;
 import com.lqr.wechat.api.ApiRetrofit;
+import com.lqr.wechat.api.BaseSubscriber;
+import com.lqr.wechat.api.RxSchedulers;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.GroupMember;
@@ -179,91 +181,69 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
     public void addGroupMember(ArrayList<String> selectedIds) {
         LogUtils.sf("addGroupMember : " + selectedIds);
         mContext.showWaitingDialog(UIUtils.getString(R.string.please_wait));
-        ApiRetrofit.getInstance().addGroupMember(mSessionId, selectedIds)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(addGroupMemberResponse -> {
+        addSubscription(ApiRetrofit.getInstance().addGroupMember(mSessionId, selectedIds)
+                .compose(RxSchedulers.<BaseResponse<Void>>checkCode())
+                .compose(RxSchedulers.<BaseResponse<Void>>io_main())
+                .subscribe(new BaseSubscriber<BaseResponse<Void>>(response -> {
+                    LogUtils.sf("网络请求成功，开始添加群成员：");
+                    Groups groups = DBManager.getInstance().getGroupsById(mSessionId);
+                    for (String groupMemberId : selectedIds) {
+                        UserInfo userInfo = DBManager.getInstance().getUserInfo(groupMemberId);
+                        if (userInfo != null) {
+                            GroupMember newMember = new GroupMember(mSessionId,
+                                    userInfo.getUserId(),
+                                    userInfo.getName(),
+                                    userInfo.getPortraitUri().toString(),
+                                    userInfo.getName(),
+                                    PinyinUtils.getPinyin(userInfo.getName()),
+                                    PinyinUtils.getPinyin(userInfo.getName()),
+                                    groups.getName(),
+                                    PinyinUtils.getPinyin(groups.getName()),
+                                    groups.getPortraitUri());
+                            DBManager.getInstance().saveOrUpdateGroupMember(newMember);
+                            LogUtils.sf("添加群成员成功");
+                        }
+                    }
+                    LogUtils.sf("添加群成员结束");
                     if (isViewAttached()) {
-                        mContext.hideWaitingDialog();
+                        loadData();
+                        UIUtils.showToast(UIUtils.getString(R.string.add_member_success));
                     }
-                    if (addGroupMemberResponse != null && addGroupMemberResponse.isSuccess()) {
-                        LogUtils.sf("网络请求成功，开始添加群成员：");
-                        Groups groups = DBManager.getInstance().getGroupsById(mSessionId);
-                        for (String groupMemberId : selectedIds) {
-                            UserInfo userInfo = DBManager.getInstance().getUserInfo(groupMemberId);
-                            if (userInfo != null) {
-                                GroupMember newMember = new GroupMember(mSessionId,
-                                        userInfo.getUserId(),
-                                        userInfo.getName(),
-                                        userInfo.getPortraitUri().toString(),
-                                        userInfo.getName(),
-                                        PinyinUtils.getPinyin(userInfo.getName()),
-                                        PinyinUtils.getPinyin(userInfo.getName()),
-                                        groups.getName(),
-                                        PinyinUtils.getPinyin(groups.getName()),
-                                        groups.getPortraitUri());
-                                DBManager.getInstance().saveOrUpdateGroupMember(newMember);
-                                LogUtils.sf("添加群成员成功");
-                            }
-                        }
-                        LogUtils.sf("添加群成员结束");
-                        if (isViewAttached()) {
-                            loadData();
-                            UIUtils.showToast(UIUtils.getString(R.string.add_member_success));
-                        }
-                    } else if (isViewAttached()) {
-                        UIUtils.showToast(UIUtils.getString(R.string.add_member_fail));
+                }, mContext::hideWaitingDialog) {
+                    @Override
+                    protected String resolveMessage(Throwable e) {
+                        return UIUtils.getString(R.string.add_member_fail);
                     }
-                }, this::addMembersError);
+                }));
     }
 
     public void deleteGroupMembers(ArrayList<String> selectedIds) {
         mContext.showWaitingDialog(UIUtils.getString(R.string.please_wait));
-        ApiRetrofit.getInstance().deleGroupMember(mSessionId, selectedIds)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(deleteGroupMemberResponse -> {
+        addSubscription(ApiRetrofit.getInstance().deleGroupMember(mSessionId, selectedIds)
+                .compose(RxSchedulers.<BaseResponse<Void>>checkCode())
+                .compose(RxSchedulers.<BaseResponse<Void>>io_main())
+                .subscribe(new BaseSubscriber<BaseResponse<Void>>(response -> {
+                    LogUtils.sf("网络请求成功，开始删除：");
+                    for (int i = 0; i < mData.size(); i++) {
+                        GroupMember member = mData.get(i);
+                        if (selectedIds.contains(member.getUserId())) {
+                            LogUtils.sf("删除用户：" + member.getUserId());
+                            member.delete();
+                            mData.remove(i);
+                            i--;
+                        }
+                    }
+                    LogUtils.sf("删除结束");
                     if (isViewAttached()) {
-                        mContext.hideWaitingDialog();
+                        setAdapter();
+                        UIUtils.showToast(UIUtils.getString(R.string.del_member_success));
                     }
-                    if (deleteGroupMemberResponse != null && deleteGroupMemberResponse.isSuccess()) {
-                        LogUtils.sf("网络请求成功，开始删除：");
-                        for (int i = 0; i < mData.size(); i++) {
-                            GroupMember member = mData.get(i);
-                            if (selectedIds.contains(member.getUserId())) {
-                                LogUtils.sf("删除用户：" + member.getUserId());
-                                member.delete();
-                                mData.remove(i);
-                                i--;
-                            }
-                        }
-                        LogUtils.sf("删除结束");
-                        if (isViewAttached()) {
-                            setAdapter();
-                            UIUtils.showToast(UIUtils.getString(R.string.del_member_success));
-                        }
-                    } else if (isViewAttached()) {
-                        UIUtils.showToast(UIUtils.getString(R.string.del_member_fail));
+                }, mContext::hideWaitingDialog) {
+                    @Override
+                    protected String resolveMessage(Throwable e) {
+                        return UIUtils.getString(R.string.del_member_fail);
                     }
-                }, this::delMembersError);
-    }
-
-    private void addMembersError(Throwable throwable) {
-        LogUtils.sf(throwable.getLocalizedMessage());
-        if (!isViewAttached()) {
-            return;
-        }
-        mContext.hideWaitingDialog();
-        UIUtils.showToast(UIUtils.getString(R.string.add_member_fail));
-    }
-
-    private void delMembersError(Throwable throwable) {
-        LogUtils.sf(throwable.getLocalizedMessage());
-        if (!isViewAttached()) {
-            return;
-        }
-        mContext.hideWaitingDialog();
-        UIUtils.showToast(UIUtils.getString(R.string.del_member_fail));
+                }));
     }
 
     public void loadOtherInfo(int sessionType, String sessionId) {
@@ -321,57 +301,46 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
         }
         mContext.showMaterialDialog(null, tip, UIUtils.getString(R.string.sure), UIUtils.getString(R.string.cancel)
                 , v -> quitGroupResponseObservable
-                        .subscribeOn(Schedulers.io())
-                        .observeOn(AndroidSchedulers.mainThread())
-                        .subscribe(quitGroupResponse -> {
-                            if (isViewAttached()) {
-                                mContext.hideMaterialDialog();
-                            }
-                            if (quitGroupResponse != null && quitGroupResponse.isSuccess()) {
-                                RongIMClient.getInstance().getConversation(mConversationType, mSessionId, new RongIMClient.ResultCallback<Conversation>() {
-                                    @Override
-                                    public void onSuccess(Conversation conversation) {
-                                        RongIMClient.getInstance().clearMessages(mConversationType, mSessionId, new RongIMClient.ResultCallback<Boolean>() {
-                                            @Override
-                                            public void onSuccess(Boolean aBoolean) {
-                                                RongIMClient.getInstance().removeConversation(mConversationType, mSessionId, null);
-                                            }
+                        .compose(RxSchedulers.<BaseResponse<Void>>checkCode())
+                        .compose(RxSchedulers.<BaseResponse<Void>>io_main())
+                        .subscribe(new BaseSubscriber<BaseResponse<Void>>(response -> {
+                            RongIMClient.getInstance().getConversation(mConversationType, mSessionId, new RongIMClient.ResultCallback<Conversation>() {
+                                @Override
+                                public void onSuccess(Conversation conversation) {
+                                    RongIMClient.getInstance().clearMessages(mConversationType, mSessionId, new RongIMClient.ResultCallback<Boolean>() {
+                                        @Override
+                                        public void onSuccess(Boolean aBoolean) {
+                                            RongIMClient.getInstance().removeConversation(mConversationType, mSessionId, null);
+                                        }
 
-                                            @Override
-                                            public void onError(RongIMClient.ErrorCode errorCode) {
+                                        @Override
+                                        public void onError(RongIMClient.ErrorCode errorCode) {
 
-                                            }
-                                        });
-                                    }
-
-                                    @Override
-                                    public void onError(RongIMClient.ErrorCode errorCode) {
-
-                                    }
-                                });
-                                DBManager.getInstance().deleteGroupMembersByGroupId(mSessionId);
-                                DBManager.getInstance().deleteGroupsById(mSessionId);
-                                BroadcastManager.getInstance(mContext).sendBroadcast(AppConst.UPDATE_CONVERSATIONS);
-                                BroadcastManager.getInstance(mContext).sendBroadcast(AppConst.UPDATE_GROUP);
-                                BroadcastManager.getInstance(mContext).sendBroadcast(AppConst.CLOSE_CURRENT_SESSION);
-                                if (isViewAttached()) {
-                                    mContext.finish();
+                                        }
+                                    });
                                 }
-                            } else if (isViewAttached()) {
-                                UIUtils.showToast(UIUtils.getString(R.string.exit_group_fail));
+
+                                @Override
+                                public void onError(RongIMClient.ErrorCode errorCode) {
+
+                                }
+                            });
+                            DBManager.getInstance().deleteGroupMembersByGroupId(mSessionId);
+                            DBManager.getInstance().deleteGroupsById(mSessionId);
+                            BroadcastManager.getInstance(mContext).sendBroadcast(AppConst.UPDATE_CONVERSATIONS);
+                            BroadcastManager.getInstance(mContext).sendBroadcast(AppConst.UPDATE_GROUP);
+                            BroadcastManager.getInstance(mContext).sendBroadcast(AppConst.CLOSE_CURRENT_SESSION);
+                            if (isViewAttached()) {
+                                mContext.finish();
                             }
-                        }, this::quitError)
+                        }, mContext::hideMaterialDialog) {
+                            @Override
+                            protected String resolveMessage(Throwable e) {
+                                return UIUtils.getString(R.string.exit_group_fail);
+                            }
+                        })
 
                 , v -> mContext.hideMaterialDialog());
-    }
-
-    private void quitError(Throwable throwable) {
-        LogUtils.sf(throwable.getLocalizedMessage());
-        if (!isViewAttached()) {
-            return;
-        }
-        mContext.hideMaterialDialog();
-        UIUtils.showToast(UIUtils.getString(R.string.exit_group_fail));
     }
 
     public void clearConversationMsg() {
@@ -401,38 +370,32 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
         view.findViewById(R.id.tvOk).setOnClickListener(v -> {
             String displayName = etName.getText().toString().trim();
             if (!TextUtils.isEmpty(displayName)) {
-                ApiRetrofit.getInstance().setGroupDisplayName(mSessionId, displayName)
-                        .subscribeOn(Schedulers.io())
-                        .observeOn(AndroidSchedulers.mainThread())
-                        .subscribe(setGroupDisplayNameResponse -> {
-                            if (setGroupDisplayNameResponse != null && setGroupDisplayNameResponse.isSuccess()) {
-                                Groups groups = DBManager.getInstance().getGroupsById(mSessionId);
-                                if (groups != null) {
-                                    groups.setDisplayName(displayName);
-                                    groups.saveOrUpdate("groupid=?", groups.getGroupId());
-                                    mDisplayName = displayName;
-                                    //Not cancelled on detach: the server already changed, so the local copy must still follow
-                                    if (isViewAttached()) {
-                                        getView().getOivNickNameInGroup().setRightText(mDisplayName);
-                                    }
+                addSubscription(ApiRetrofit.getInstance().setGroupDisplayName(mSessionId, displayName)
+                        .compose(RxSchedulers.<BaseResponse<Void>>checkCode())
+                        .compose(RxSchedulers.<BaseResponse<Void>>io_main())
+                        .subscribe(new BaseSubscriber<BaseResponse<Void>>(response -> {
+                            Groups groups = DBManager.getInstance().getGroupsById(mSessionId);
+                            if (groups != null) {
+                                groups.setDisplayName(displayName);
+                                groups.saveOrUpdate("groupid=?", groups.getGroupId());
+                                mDisplayName = displayName;
+                                //Not cancelled on detach: the server already changed, so the local copy must still follow
+                                if (isViewAttached()) {
+                                    getView().getOivNickNameInGroup().setRightText(mDisplayName);
                                 }
-                                UIUtils.showToast(UIUtils.getString(R.string.change_success));
-                            } else {
-                                UIUtils.showToast(UIUtils.getString(R.string.change_fail));
                             }
-                            dismissSetDisplayNameDialog();
-                        }, this::setDisplayNameError);
+                            UIUtils.showToast(UIUtils.getString(R.string.change_success));
+                        }, this::dismissSetDisplayNameDialog) {
+                            @Override
+                            protected String resolveMessage(Throwable e) {
+                                return UIUtils.getString(R.string.change_fail);
+                            }
+                        }));
             }
         });
         mSetDisplayNameDialog.show();
     }
 
-
-    private void setDisplayNameError(Throwable throwable) {
-        LogUtils.sf(throwable.getLocalizedMessage());
-        UIUtils.showToast(UIUtils.getString(R.string.change_fail));
-        dismissSetDisplayNameDialog();
-    }
 
     private void dismissSetDisplayNameDialog() {
         UIUtils.dismissDialogSafely(mSetDisplayNameDialog);
