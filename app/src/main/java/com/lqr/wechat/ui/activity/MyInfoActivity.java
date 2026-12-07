@@ -12,6 +12,7 @@ import com.lqr.imagepicker.ui.ImageGridActivity;
 import com.lqr.optionitemview.OptionItemView;
 import com.lqr.wechat.R;
 import com.lqr.wechat.app.AppConst;
+import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.manager.BroadcastManager;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.presenter.MyInfoAtPresenter;
@@ -56,7 +57,7 @@ public class MyInfoActivity extends BaseActivity<IMyInfoAtView, MyInfoAtPresente
     public void initListener() {
         mIvHeader.setOnClickListener(v -> {
             Intent intent = new Intent(MyInfoActivity.this, ShowBigImageActivity.class);
-            intent.putExtra("url", mPresenter.mUserInfo.getPortraitUri().toString());
+            intent.putExtra(IntentKeys.URL, mPresenter.mUserInfo.getPortraitUri().toString());
             jumpToActivity(intent);
         });
         mLlHeader.setOnClickListener(v -> {

@@ -12,6 +12,7 @@ import com.lqr.adapter.LQRAdapterForRecyclerView;
 import com.lqr.adapter.LQRHeaderAndFooterAdapter;
 import com.lqr.adapter.LQRViewHolderForRecyclerView;
 import com.lqr.wechat.R;
+import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.api.ApiRetrofit;
 import com.lqr.wechat.api.BaseSubscriber;
 import com.lqr.wechat.api.RxSchedulers;
@@ -159,7 +160,7 @@ public class CreateGroupAtPresenter extends BasePresenter<ICreateGroupAtView> {
             selectedIds.add(friend.getUserId());
         }
         Intent data = new Intent();
-        data.putStringArrayListExtra("selectedIds", selectedIds);
+        data.putStringArrayListExtra(IntentKeys.SELECTED_IDS, selectedIds);
         mContext.setResult(Activity.RESULT_OK, data);
         mContext.finish();
     }
@@ -207,10 +208,7 @@ public class CreateGroupAtPresenter extends BasePresenter<ICreateGroupAtView> {
                         return;
                     }
                     UIUtils.showToast(UIUtils.getString(R.string.create_group_success));
-                    Intent intent = new Intent(mContext, SessionActivity.class);
-                    intent.putExtra("sessionId", resultEntity.getId());
-                    intent.putExtra("sessionType", SessionActivity.SESSION_TYPE_GROUP);
-                    mContext.jumpToActivity(intent);
+                    SessionActivity.start(mContext, resultEntity.getId(), SessionActivity.SESSION_TYPE_GROUP);
                     mContext.finish();
                 }, mContext::hideWaitingDialog) {
                     @Override

@@ -14,6 +14,7 @@ import com.lqr.wechat.R;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.manager.BroadcastManager;
 import com.lqr.wechat.ui.activity.MainActivity;
+import com.lqr.wechat.ui.activity.WebViewActivity;
 import com.lqr.wechat.ui.activity.MyInfoActivity;
 import com.lqr.wechat.ui.activity.SettingActivity;
 import com.lqr.wechat.ui.base.BaseFragment;
@@ -74,10 +75,10 @@ public class MeFragment extends BaseFragment<IMeFgView, MeFgPresenter> implement
     @Override
     public void initView(View rootView) {
         mIvQRCordCard.setOnClickListener(v -> showQRCard());
-        mOivAlbum.setOnClickListener(v -> ((MainActivity) getActivity()).jumpToWebViewActivity(AppConst.WeChatUrl.MY_JIAN_SHU));
-        mOivCollection.setOnClickListener(v -> ((MainActivity) getActivity()).jumpToWebViewActivity(AppConst.WeChatUrl.MY_CSDN));
-        mOivWallet.setOnClickListener(v -> ((MainActivity) getActivity()).jumpToWebViewActivity(AppConst.WeChatUrl.MY_OSCHINA));
-        mOivCardPaket.setOnClickListener(v -> ((MainActivity) getActivity()).jumpToWebViewActivity(AppConst.WeChatUrl.MY_GITHUB));
+        mOivAlbum.setOnClickListener(v -> WebViewActivity.start(getActivity(), AppConst.WeChatUrl.MY_JIAN_SHU));
+        mOivCollection.setOnClickListener(v -> WebViewActivity.start(getActivity(), AppConst.WeChatUrl.MY_CSDN));
+        mOivWallet.setOnClickListener(v -> WebViewActivity.start(getActivity(), AppConst.WeChatUrl.MY_OSCHINA));
+        mOivCardPaket.setOnClickListener(v -> WebViewActivity.start(getActivity(), AppConst.WeChatUrl.MY_GITHUB));
     }
 
     @Override

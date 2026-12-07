@@ -10,6 +10,7 @@ import android.support.v4.content.ContextCompat;
 import com.cjt2325.cameralibrary.JCameraView;
 import com.lqr.wechat.R;
 import com.lqr.wechat.app.AppConst;
+import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
 import com.lqr.wechat.util.IOUtils;
@@ -73,8 +74,8 @@ public class TakePhotoActivity extends BaseActivity {
                 //获取到拍照成功后返回的Bitmap
                 String path = saveBitmap(bitmap, AppConst.PHOTO_SAVE_DIR);
                 Intent data = new Intent();
-                data.putExtra("take_photo", true);
-                data.putExtra("path", path);
+                data.putExtra(IntentKeys.TAKE_PHOTO, true);
+                data.putExtra(IntentKeys.PATH, path);
                 setResult(RESULT_OK, data);
                 finish();
             }
@@ -83,8 +84,8 @@ public class TakePhotoActivity extends BaseActivity {
             public void recordSuccess(String url) {
                 //获取成功录像后的视频路径
                 Intent data = new Intent();
-                data.putExtra("take_photo", false);
-                data.putExtra("path", url);
+                data.putExtra(IntentKeys.TAKE_PHOTO, false);
+                data.putExtra(IntentKeys.PATH, url);
                 setResult(RESULT_OK, data);
                 finish();
             }

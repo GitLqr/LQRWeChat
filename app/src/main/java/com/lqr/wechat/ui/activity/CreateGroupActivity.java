@@ -9,6 +9,7 @@ import com.lqr.adapter.LQRAdapterForRecyclerView;
 import com.lqr.adapter.LQRHeaderAndFooterAdapter;
 import com.lqr.recyclerview.LQRRecyclerView;
 import com.lqr.wechat.R;
+import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.db.model.Friend;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.presenter.CreateGroupAtPresenter;
@@ -48,7 +49,7 @@ public class CreateGroupActivity extends BaseActivity<ICreateGroupAtView, Create
 
     @Override
     public void init() {
-        mSelectedTeamMemberAccounts = getIntent().getStringArrayListExtra("selectedMember");
+        mSelectedTeamMemberAccounts = getIntent().getStringArrayListExtra(IntentKeys.SELECTED_MEMBER);
     }
 
     @Override

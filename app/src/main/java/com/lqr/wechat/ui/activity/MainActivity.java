@@ -133,7 +133,7 @@ public class MainActivity extends BaseActivity<IMainAtView, MainAtPresenter> imp
                 popupWindow.dismiss();
             });
             menuView.findViewById(R.id.tvHelpFeedback).setOnClickListener(v1 -> {
-                jumpToWebViewActivity(AppConst.WeChatUrl.HELP_FEED_BACK);
+                WebViewActivity.start(this, AppConst.WeChatUrl.HELP_FEED_BACK);
                 popupWindow.dismiss();
             });
             menuView.findViewById(R.id.tvAddFriend).setOnClickListener(v1 -> {

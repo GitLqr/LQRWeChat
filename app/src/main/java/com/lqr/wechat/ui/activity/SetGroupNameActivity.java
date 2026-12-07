@@ -13,6 +13,7 @@ import com.lqr.wechat.api.ApiRetrofit;
 import com.lqr.wechat.api.BaseSubscriber;
 import com.lqr.wechat.api.RxSchedulers;
 import com.lqr.wechat.app.AppConst;
+import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Groups;
 import com.lqr.wechat.manager.BroadcastManager;
@@ -41,7 +42,7 @@ public class SetGroupNameActivity extends BaseActivity {
 
     @Override
     public void init() {
-        mGroupId = getIntent().getStringExtra("groupId");
+        mGroupId = getIntent().getStringExtra(IntentKeys.GROUP_ID);
     }
 
     @Override
@@ -103,7 +104,7 @@ public class SetGroupNameActivity extends BaseActivity {
                             BroadcastManager.getInstance(SetGroupNameActivity.this).sendBroadcast(AppConst.UPDATE_CURRENT_SESSION_NAME);
                             UIUtils.showToast(UIUtils.getString(R.string.set_success));
                             Intent data = new Intent();
-                            data.putExtra("group_name", groupName);
+                            data.putExtra(IntentKeys.GROUP_NAME, groupName);
                             setResult(RESULT_OK, data);
                             finish();
                         }, this::hideWaitingDialog) {

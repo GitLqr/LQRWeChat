@@ -12,6 +12,7 @@ import com.lqr.optionitemview.OptionItemView;
 import com.lqr.recyclerview.LQRRecyclerView;
 import com.lqr.wechat.R;
 import com.lqr.wechat.app.AppConst;
+import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.manager.BroadcastManager;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.presenter.SessionInfoAtPresenter;
@@ -65,8 +66,8 @@ public class SessionInfoActivity extends BaseActivity<ISessionInfoAtView, Sessio
     @Override
     public void init() {
         Intent intent = getIntent();
-        mSessionId = intent.getStringExtra("sessionId");
-        mSessionType = intent.getIntExtra("sessionType", SESSION_TYPE_PRIVATE);
+        mSessionId = intent.getStringExtra(IntentKeys.SESSION_ID);
+        mSessionType = intent.getIntExtra(IntentKeys.SESSION_TYPE, SESSION_TYPE_PRIVATE);
         switch (mSessionType) {
             case SESSION_TYPE_PRIVATE:
                 mConversationType = Conversation.ConversationType.PRIVATE;
@@ -104,12 +105,12 @@ public class SessionInfoActivity extends BaseActivity<ISessionInfoAtView, Sessio
     public void initListener() {
         mOivGroupName.setOnClickListener(v -> {
             Intent intent = new Intent(SessionInfoActivity.this, SetGroupNameActivity.class);
-            intent.putExtra("groupId", mSessionId);
+            intent.putExtra(IntentKeys.GROUP_ID, mSessionId);
             startActivityForResult(intent, REQ_SET_GROUP_NAME);
         });
         mOivQRCordCard.setOnClickListener(v -> {
             Intent intent = new Intent(SessionInfoActivity.this, QRCodeCardActivity.class);
-            intent.putExtra("groupId", mSessionId);
+            intent.putExtra(IntentKeys.GROUP_ID, mSessionId);
             jumpToActivity(intent);
         });
         mOivNickNameInGroup.setOnClickListener(v -> mPresenter.setDisplayName());
@@ -123,17 +124,17 @@ public class SessionInfoActivity extends BaseActivity<ISessionInfoAtView, Sessio
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQ_ADD_MEMBERS) {
             if (resultCode == RESULT_OK) {
-                ArrayList<String> selectedIds = data.getStringArrayListExtra("selectedIds");
+                ArrayList<String> selectedIds = data.getStringArrayListExtra(IntentKeys.SELECTED_IDS);
                 mPresenter.addGroupMember(selectedIds);
             }
         } else if (requestCode == REQ_REMOVE_MEMBERS) {
             if (resultCode == RESULT_OK) {
-                ArrayList<String> selectedIds = data.getStringArrayListExtra("selectedIds");
+                ArrayList<String> selectedIds = data.getStringArrayListExtra(IntentKeys.SELECTED_IDS);
                 mPresenter.deleteGroupMembers(selectedIds);
             }
         } else if (requestCode == REQ_SET_GROUP_NAME) {
             if (resultCode == RESULT_OK) {
-                String groupName = data.getStringExtra("group_name");
+                String groupName = data.getStringExtra(IntentKeys.GROUP_NAME);
                 mOivGroupName.setRightText(groupName);
             }
         }

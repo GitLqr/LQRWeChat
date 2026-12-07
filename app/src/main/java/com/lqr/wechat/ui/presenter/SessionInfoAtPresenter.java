@@ -14,6 +14,7 @@ import com.lqr.wechat.api.ApiRetrofit;
 import com.lqr.wechat.api.BaseSubscriber;
 import com.lqr.wechat.api.RxSchedulers;
 import com.lqr.wechat.app.AppConst;
+import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.GroupMember;
 import com.lqr.wechat.db.model.Groups;
@@ -160,7 +161,7 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
             for (int i = 0; i < mData.size(); i++) {
                 selectedTeamMemberAccounts.add(mData.get(i).getUserId());
             }
-            intent.putExtra("selectedMember", selectedTeamMemberAccounts);
+            intent.putExtra(IntentKeys.SELECTED_MEMBER, selectedTeamMemberAccounts);
         }
 
         mContext.startActivityForResult(intent, SessionInfoActivity.REQ_ADD_MEMBERS);
@@ -168,14 +169,12 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
 
     private void removeMember() {
         Intent intent = new Intent(mContext, RemoveGroupMemberActivity.class);
-        intent.putExtra("sessionId", mSessionId);
+        intent.putExtra(IntentKeys.GROUP_ID, mSessionId);
         mContext.startActivityForResult(intent, SessionInfoActivity.REQ_REMOVE_MEMBERS);
     }
 
     private void seeUserInfo(UserInfo userInfo) {
-        Intent intent = new Intent(mContext, UserInfoActivity.class);
-        intent.putExtra("userInfo", userInfo);
-        mContext.jumpToActivity(intent);
+        UserInfoActivity.start(mContext, userInfo);
     }
 
     public void addGroupMember(ArrayList<String> selectedIds) {

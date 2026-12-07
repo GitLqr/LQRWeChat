@@ -13,6 +13,7 @@ import com.lqr.adapter.LQRAdapterForRecyclerView;
 import com.lqr.adapter.LQRViewHolderForRecyclerView;
 import com.lqr.recyclerview.LQRRecyclerView;
 import com.lqr.wechat.R;
+import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.GroupMember;
 import com.lqr.wechat.model.cache.UserCache;
@@ -45,7 +46,7 @@ public class RemoveGroupMemberActivity extends BaseActivity {
 
     @Override
     public void init() {
-        mGroupId = getIntent().getStringExtra("sessionId");
+        mGroupId = getIntent().getStringExtra(IntentKeys.GROUP_ID);
     }
 
     @Override
@@ -87,7 +88,7 @@ public class RemoveGroupMemberActivity extends BaseActivity {
                 selectedIds.add(groupMember.getUserId());
             }
             Intent data = new Intent();
-            data.putStringArrayListExtra("selectedIds", selectedIds);
+            data.putStringArrayListExtra(IntentKeys.SELECTED_IDS, selectedIds);
             setResult(Activity.RESULT_OK, data);
             finish();
         });
@@ -124,9 +125,7 @@ public class RemoveGroupMemberActivity extends BaseActivity {
             mAdapter.setOnItemClickListener((helper, parent, itemView, position) -> {
                 UserInfo userInfo = DBManager.getInstance().getUserInfo(mData.get(position).getUserId());
                 if (userInfo != null) {
-                    Intent intent = new Intent(RemoveGroupMemberActivity.this, UserInfoActivity.class);
-                    intent.putExtra("userInfo", userInfo);
-                    jumpToActivity(intent);
+                    UserInfoActivity.start(RemoveGroupMemberActivity.this, userInfo);
                 }
             });
             mRvMember.setAdapter(mAdapter);

@@ -5,6 +5,7 @@ import com.lqr.wechat.R;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.ui.activity.MainActivity;
 import com.lqr.wechat.ui.activity.ScanActivity;
+import com.lqr.wechat.ui.activity.WebViewActivity;
 import com.lqr.wechat.ui.base.BaseFragment;
 import com.lqr.wechat.ui.presenter.DiscoveryFgPresenter;
 import com.lqr.wechat.ui.view.IDiscoveryFgView;
@@ -27,8 +28,8 @@ public class DiscoveryFragment extends BaseFragment<IDiscoveryFgView, DiscoveryF
     @Override
     public void initListener() {
         mOivScan.setOnClickListener(v -> ((MainActivity) getActivity()).jumpToActivity(ScanActivity.class));
-        mOivShop.setOnClickListener(v -> ((MainActivity) getActivity()).jumpToWebViewActivity(AppConst.WeChatUrl.JD));
-        mOivGame.setOnClickListener(v -> ((MainActivity) getActivity()).jumpToWebViewActivity(AppConst.WeChatUrl.GAME));
+        mOivShop.setOnClickListener(v -> WebViewActivity.start(getActivity(), AppConst.WeChatUrl.JD));
+        mOivGame.setOnClickListener(v -> WebViewActivity.start(getActivity(), AppConst.WeChatUrl.GAME));
     }
 
     @Override

@@ -11,6 +11,7 @@ import android.widget.TextView;
 import com.lqr.audio.AudioPlayManager;
 import com.lqr.audio.IAudioPlayListener;
 import com.lqr.wechat.R;
+import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.GroupMember;
 import com.lqr.wechat.model.cache.UserCache;
@@ -121,7 +122,7 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
                         return;
                     }
                     Intent intent = new Intent(mContext, ShowBigImageActivity.class);
-                    intent.putExtra("url", imageUri.toString());
+                    intent.putExtra(IntentKeys.URL, imageUri.toString());
                     mContext.jumpToActivity(intent);
                 } else if (content instanceof FileMessage) {
                     FileMessage fileMessage = (FileMessage) content;

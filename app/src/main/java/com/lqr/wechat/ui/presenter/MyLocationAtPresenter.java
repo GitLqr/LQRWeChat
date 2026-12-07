@@ -7,6 +7,7 @@ import android.view.View;
 import com.lqr.adapter.LQRAdapterForRecyclerView;
 import com.lqr.adapter.LQRViewHolderForRecyclerView;
 import com.lqr.wechat.R;
+import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.model.data.LocationData;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
@@ -63,7 +64,7 @@ public class MyLocationAtPresenter extends BasePresenter<IMyLocationAtView> {
             Geo2AddressResultObject.ReverseAddressResult.Poi poi = mData.get(mSelectedPosi);
             Intent data = new Intent();
             LocationData locationData = new LocationData(poi.location.lat, poi.location.lng, poi.title, getMapUrl(poi.location.lat, poi.location.lng));
-            data.putExtra("location", locationData);
+            data.putExtra(IntentKeys.LOCATION, locationData);
             mContext.setResult(Activity.RESULT_OK, data);
             mContext.finish();
         }

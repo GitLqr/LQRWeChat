@@ -1,5 +1,6 @@
 package com.lqr.wechat.ui.activity;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -13,6 +14,7 @@ import android.webkit.WebViewClient;
 import android.widget.ImageButton;
 
 import com.lqr.wechat.R;
+import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
 import com.lqr.wechat.widget.ProgressWebView;
@@ -26,6 +28,12 @@ import cn.sharesdk.onekeyshare.OnekeyShare;
  * @描述 内置浏览器界面
  */
 public class WebViewActivity extends BaseActivity {
+
+    public static void start(Context context, String url) {
+        Intent intent = new Intent(context, WebViewActivity.class);
+        intent.putExtra(IntentKeys.URL, url);
+        context.startActivity(intent);
+    }
 
     private Intent mIntent;
     private Bundle mExtras;
@@ -47,12 +55,12 @@ public class WebViewActivity extends BaseActivity {
                 finish();
                 return;
             }
-            mUrl = mExtras.getString("url");
+            mUrl = mExtras.getString(IntentKeys.URL);
             if (TextUtils.isEmpty(mUrl)) {
                 finish();
                 return;
             }
-            mTitle = mExtras.getString("title");
+            mTitle = mExtras.getString(IntentKeys.TITLE);
         } catch (Exception e) {
             e.printStackTrace();
             finish();

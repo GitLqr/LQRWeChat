@@ -19,6 +19,7 @@ import com.bumptech.glide.request.target.Target;
 import com.lqr.wechat.R;
 import com.lqr.wechat.api.ApiRetrofit;
 import com.lqr.wechat.app.AppConst;
+import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
 import com.lqr.wechat.util.IOUtils;
@@ -56,7 +57,7 @@ public class ShowBigImageActivity extends BaseActivity {
 
     @Override
     public void init() {
-        mUrl = getIntent().getStringExtra("url");
+        mUrl = getIntent().getStringExtra(IntentKeys.URL);
     }
 
     @Override

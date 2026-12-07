@@ -11,6 +11,7 @@ import com.lqr.ninegridimageview.LQRNineGridImageView;
 import com.lqr.ninegridimageview.LQRNineGridImageViewAdapter;
 import com.lqr.wechat.R;
 import com.lqr.wechat.app.AppConst;
+import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.GroupMember;
 import com.lqr.wechat.model.cache.UserCache;
@@ -48,7 +49,7 @@ public class QRCodeCardActivity extends BaseActivity {
 
     @Override
     public void init() {
-        mGroupId = getIntent().getStringExtra("groupId");
+        mGroupId = getIntent().getStringExtra(IntentKeys.GROUP_ID);
     }
 
     @Override

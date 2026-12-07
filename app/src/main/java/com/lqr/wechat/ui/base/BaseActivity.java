@@ -18,7 +18,6 @@ import android.widget.TextView;
 import com.jaeger.library.StatusBarUtil;
 import com.lqr.wechat.R;
 import com.lqr.wechat.app.MyApp;
-import com.lqr.wechat.ui.activity.WebViewActivity;
 import com.lqr.wechat.util.UIUtils;
 import com.lqr.wechat.widget.CustomDialog;
 import com.zhy.autolayout.AutoLinearLayout;
@@ -240,13 +239,6 @@ public abstract class BaseActivity<V, T extends BasePresenter<V>> extends AppCom
         Intent intent = new Intent(this, activity);
         startActivity(intent);
     }
-
-    public void jumpToWebViewActivity(String url) {
-        Intent intent = new Intent(this, WebViewActivity.class);
-        intent.putExtra("url", url);
-        jumpToActivity(intent);
-    }
-
 
     public void jumpToActivityAndClearTask(Class activity) {
         Intent intent = new Intent(this, activity);
