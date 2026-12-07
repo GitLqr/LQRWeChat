@@ -8,20 +8,20 @@ import android.widget.EditText;
 
 import com.lqr.wechat.R;
 import com.lqr.wechat.api.ApiRetrofit;
+import com.lqr.wechat.api.BaseSubscriber;
+import com.lqr.wechat.api.RxSchedulers;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Friend;
 import com.lqr.wechat.manager.BroadcastManager;
 import com.lqr.wechat.model.cache.UserCache;
+import com.lqr.wechat.model.response.BaseResponse;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
-import com.lqr.wechat.util.LogUtils;
 import com.lqr.wechat.util.UIUtils;
 
 import butterknife.Bind;
 import io.rong.imlib.model.UserInfo;
-import rx.android.schedulers.AndroidSchedulers;
-import rx.schedulers.Schedulers;
 
 /**
  * @创建者 GitLqr
@@ -73,27 +73,24 @@ public class ChangeMyNameActivity extends BaseActivity {
         showWaitingDialog(UIUtils.getString(R.string.please_wait));
         String nickName = mEtName.getText().toString().trim();
         ApiRetrofit.getInstance().setName(nickName)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(setNameResponse -> {
-                    hideWaitingDialog();
-                    if (setNameResponse != null && setNameResponse.isSuccess()) {
-                        Friend friend = DBManager.getInstance().getFriendById(UserCache.getId());
-                        if (friend != null) {
-                            friend.setName(nickName);
-                            friend.setDisplayName(nickName);
-                            DBManager.getInstance().saveOrUpdateFriend(friend);
-                            BroadcastManager.getInstance(ChangeMyNameActivity.this).sendBroadcast(AppConst.CHANGE_INFO_FOR_ME);
-                            BroadcastManager.getInstance(ChangeMyNameActivity.this).sendBroadcast(AppConst.CHANGE_INFO_FOR_CHANGE_NAME);
-                        }
-                        finish();
+                .compose(RxSchedulers.<BaseResponse<Void>>checkCode())
+                .compose(RxSchedulers.<BaseResponse<Void>>io_main())
+                .subscribe(new BaseSubscriber<BaseResponse<Void>>(response -> {
+                    Friend friend = DBManager.getInstance().getFriendById(UserCache.getId());
+                    if (friend != null) {
+                        friend.setName(nickName);
+                        friend.setDisplayName(nickName);
+                        DBManager.getInstance().saveOrUpdateFriend(friend);
+                        BroadcastManager.getInstance(ChangeMyNameActivity.this).sendBroadcast(AppConst.CHANGE_INFO_FOR_ME);
+                        BroadcastManager.getInstance(ChangeMyNameActivity.this).sendBroadcast(AppConst.CHANGE_INFO_FOR_CHANGE_NAME);
                     }
-                }, this::loadError);
-    }
-
-    private void loadError(Throwable throwable) {
-        hideWaitingDialog();
-        LogUtils.sf(throwable.getLocalizedMessage());
+                    finish();
+                }, this::hideWaitingDialog) {
+                    @Override
+                    protected String resolveMessage(Throwable e) {
+                        return UIUtils.getString(R.string.change_fail);
+                    }
+                });
     }
 
     @Override

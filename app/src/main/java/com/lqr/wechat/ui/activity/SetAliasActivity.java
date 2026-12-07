@@ -9,19 +9,19 @@ import android.widget.EditText;
 
 import com.lqr.wechat.R;
 import com.lqr.wechat.api.ApiRetrofit;
+import com.lqr.wechat.api.BaseSubscriber;
+import com.lqr.wechat.api.RxSchedulers;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Friend;
 import com.lqr.wechat.manager.BroadcastManager;
+import com.lqr.wechat.model.response.BaseResponse;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
-import com.lqr.wechat.util.LogUtils;
 import com.lqr.wechat.util.PinyinUtils;
 import com.lqr.wechat.util.UIUtils;
 
 import butterknife.Bind;
-import rx.android.schedulers.AndroidSchedulers;
-import rx.schedulers.Schedulers;
 
 /**
  * @创建者 GitLqr
@@ -90,33 +90,26 @@ public class SetAliasActivity extends BaseActivity {
 
             showWaitingDialog(UIUtils.getString(R.string.please_wait));
             ApiRetrofit.getInstance().setFriendDisplayName(mFriendId, displayName)
-                    .subscribeOn(Schedulers.io())
-                    .observeOn(AndroidSchedulers.mainThread())
-                    .subscribe(setFriendDisplayNameResponse -> {
-                        if (setFriendDisplayNameResponse != null && setFriendDisplayNameResponse.isSuccess()) {
-                            UIUtils.showToast(UIUtils.getString(R.string.change_success));
+                    .compose(RxSchedulers.<BaseResponse<Void>>checkCode())
+                    .compose(RxSchedulers.<BaseResponse<Void>>io_main())
+                    .subscribe(new BaseSubscriber<BaseResponse<Void>>(response -> {
+                        UIUtils.showToast(UIUtils.getString(R.string.change_success));
 
-                            //更新本地好友数据库
-                            mFriend.setDisplayName(displayName);
-                            mFriend.setDisplayNameSpelling(PinyinUtils.getPinyin(displayName));
-                            DBManager.getInstance().saveOrUpdateFriend(mFriend);
-                            BroadcastManager.getInstance(SetAliasActivity.this).sendBroadcast(AppConst.UPDATE_FRIEND);
-                            BroadcastManager.getInstance(SetAliasActivity.this).sendBroadcast(AppConst.CHANGE_INFO_FOR_USER_INFO);
+                        //更新本地好友数据库
+                        mFriend.setDisplayName(displayName);
+                        mFriend.setDisplayNameSpelling(PinyinUtils.getPinyin(displayName));
+                        DBManager.getInstance().saveOrUpdateFriend(mFriend);
+                        BroadcastManager.getInstance(SetAliasActivity.this).sendBroadcast(AppConst.UPDATE_FRIEND);
+                        BroadcastManager.getInstance(SetAliasActivity.this).sendBroadcast(AppConst.CHANGE_INFO_FOR_USER_INFO);
 
-                            finish();
-
-                        } else {
-                            UIUtils.showToast(UIUtils.getString(R.string.change_fail));
+                        finish();
+                    }, this::hideWaitingDialog) {
+                        @Override
+                        protected String resolveMessage(Throwable e) {
+                            return UIUtils.getString(R.string.change_fail);
                         }
-                        hideWaitingDialog();
-                    }, this::changeError);
+                    });
         });
-    }
-
-    private void changeError(Throwable throwable) {
-        hideWaitingDialog();
-        LogUtils.sf(throwable.getLocalizedMessage());
-        UIUtils.showToast(throwable.getLocalizedMessage());
     }
 
     @Override
