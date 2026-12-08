@@ -29,7 +29,6 @@ import butterknife.Bind;
  */
 public class MyInfoActivity extends BaseActivity<IMyInfoAtView, MyInfoAtPresenter> implements IMyInfoAtView {
 
-    public static final int REQUEST_IMAGE_PICKER = 1000;
 
     @Bind(R.id.llHeader)
     LinearLayout mLlHeader;
@@ -62,7 +61,7 @@ public class MyInfoActivity extends BaseActivity<IMyInfoAtView, MyInfoAtPresente
         });
         mLlHeader.setOnClickListener(v -> {
             Intent intent = new Intent(this, ImageGridActivity.class);
-            startActivityForResult(intent, REQUEST_IMAGE_PICKER);
+            startActivityForResult(intent, AppConst.RequestCode.IMAGE_PICKER);
         });
         mOivQRCodeCard.setOnClickListener(v -> jumpToActivity(QRCodeCardActivity.class));
         mOivName.setOnClickListener(v -> jumpToActivity(ChangeMyNameActivity.class));
@@ -78,7 +77,7 @@ public class MyInfoActivity extends BaseActivity<IMyInfoAtView, MyInfoAtPresente
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         switch (requestCode) {
-            case REQUEST_IMAGE_PICKER:
+            case AppConst.RequestCode.IMAGE_PICKER:
                 if (resultCode == ImagePicker.RESULT_CODE_ITEMS) {
                     if (data != null) {
                         ArrayList<ImageItem> images = (ArrayList<ImageItem>) data.getSerializableExtra(ImagePicker.EXTRA_RESULT_ITEMS);

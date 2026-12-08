@@ -41,7 +41,7 @@ public class TakePhotoActivity extends BaseActivity {
                 || ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
                 || ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED)
             PermissionGen.with(this)
-                    .addRequestCode(100)
+                    .addRequestCode(AppConst.RequestCode.PERMISSION)
                     .permissions(Manifest.permission.CAMERA, Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.RECORD_AUDIO)
                     .request();
     }
@@ -92,18 +92,18 @@ public class TakePhotoActivity extends BaseActivity {
         });
     }
 
-    @PermissionSuccess(requestCode = 100)
+    @PermissionSuccess(requestCode = AppConst.RequestCode.PERMISSION)
     public void permissionSuccess() {
         UIUtils.postTaskDelay(() -> {
             recreate();
 //            Intent intent = getIntent();
 //            finish();
 //            startActivity(intent);
-        }, 500);
+        }, AppConst.Delay.CAPTURE);
 //        UIUtils.postTaskSafely(() -> recreate());
     }
 
-    @PermissionFail(requestCode = 100)
+    @PermissionFail(requestCode = AppConst.RequestCode.PERMISSION)
     public void permissionFail() {
         UIUtils.showToast("获取相机权限失败");
     }

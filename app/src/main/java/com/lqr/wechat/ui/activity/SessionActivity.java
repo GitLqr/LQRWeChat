@@ -66,10 +66,6 @@ import io.rong.message.VoiceMessage;
  */
 public class SessionActivity extends BaseFragmentActivity<ISessionAtView, SessionAtPresenter> implements ISessionAtView, IEmotionSelectedListener, BGARefreshLayout.BGARefreshLayoutDelegate {
 
-    public static final int REQUEST_IMAGE_PICKER = 1000;
-    public final static int REQUEST_TAKE_PHOTO = 1001;
-    public final static int REQUEST_MY_LOCATION = 1002;
-
     public final static int SESSION_TYPE_PRIVATE = 1;
     public final static int SESSION_TYPE_GROUP = 2;
 
@@ -225,7 +221,7 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
                 hideEmotionLayout();
                 hideMoreLayout();
             }
-            UIUtils.postTaskDelay(() -> mRvMsg.smoothMoveToPosition(mRvMsg.getAdapter().getItemCount() - 1), 50);
+            UIUtils.postTaskDelay(() -> mRvMsg.smoothMoveToPosition(mRvMsg.getAdapter().getItemCount() - 1), AppConst.Delay.SCROLL_TO_BOTTOM);
         });
         mEtContent.addTextChangedListener(new TextWatcher() {
             @Override
@@ -252,7 +248,7 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
         });
         mEtContent.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus) {
-                UIUtils.postTaskDelay(() -> mRvMsg.smoothMoveToPosition(mRvMsg.getAdapter().getItemCount() - 1), 50);
+                UIUtils.postTaskDelay(() -> mRvMsg.smoothMoveToPosition(mRvMsg.getAdapter().getItemCount() - 1), AppConst.Delay.SCROLL_TO_BOTTOM);
             }
         });
         mBtnSend.setOnClickListener(v -> mPresenter.sendTextMsg());
@@ -281,15 +277,15 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
 
         mRlAlbum.setOnClickListener(v -> {
             Intent intent = new Intent(this, ImageGridActivity.class);
-            startActivityForResult(intent, REQUEST_IMAGE_PICKER);
+            startActivityForResult(intent, AppConst.RequestCode.IMAGE_PICKER);
         });
         mRlTakePhoto.setOnClickListener(v -> {
             Intent intent = new Intent(SessionActivity.this, TakePhotoActivity.class);
-            startActivityForResult(intent, REQUEST_TAKE_PHOTO);
+            startActivityForResult(intent, AppConst.RequestCode.TAKE_PHOTO);
         });
         mRlLocation.setOnClickListener(v -> {
             Intent intent = new Intent(SessionActivity.this, MyLocationActivity.class);
-            startActivityForResult(intent, REQUEST_MY_LOCATION);
+            startActivityForResult(intent, AppConst.RequestCode.MY_LOCATION);
         });
         mRlRedPacket.setOnClickListener(v -> mPresenter.sendRedPacketMsg());
     }
@@ -450,7 +446,7 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         switch (requestCode) {
-            case REQUEST_IMAGE_PICKER:
+            case AppConst.RequestCode.IMAGE_PICKER:
                 if (resultCode == ImagePicker.RESULT_CODE_ITEMS && data != null) {//返回多张照片
                     //是否发送原图
                     boolean isOrig = data.getBooleanExtra(ImagePreviewActivity.ISORIGIN, false);
@@ -477,7 +473,7 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
                     }
                 }
                 break;
-            case REQUEST_TAKE_PHOTO:
+            case AppConst.RequestCode.TAKE_PHOTO:
                 if (resultCode == RESULT_OK && data != null) {
                     String path = data.getStringExtra(IntentKeys.PATH);
                     if (TextUtils.isEmpty(path)) {
@@ -495,7 +491,7 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
                     }
                 }
                 break;
-            case REQUEST_MY_LOCATION:
+            case AppConst.RequestCode.MY_LOCATION:
                 if (resultCode == RESULT_OK && data != null) {
                     LocationData locationData = (LocationData) data.getSerializableExtra(IntentKeys.LOCATION);
                     if (locationData != null) {
@@ -627,7 +623,7 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
         mEmotionKeyboard.setOnEmotionButtonOnClickListener(view -> {
             switch (view.getId()) {
                 case R.id.ivEmo:
-                    UIUtils.postTaskDelay(() -> mRvMsg.smoothMoveToPosition(mRvMsg.getAdapter().getItemCount() - 1), 50);
+                    UIUtils.postTaskDelay(() -> mRvMsg.smoothMoveToPosition(mRvMsg.getAdapter().getItemCount() - 1), AppConst.Delay.SCROLL_TO_BOTTOM);
                     mEtContent.clearFocus();
                     if (!mElEmotion.isShown()) {
                         if (mLlMore.isShown()) {
@@ -645,7 +641,7 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
                     hideAudioButton();
                     break;
                 case R.id.ivMore:
-                    UIUtils.postTaskDelay(() -> mRvMsg.smoothMoveToPosition(mRvMsg.getAdapter().getItemCount() - 1), 50);
+                    UIUtils.postTaskDelay(() -> mRvMsg.smoothMoveToPosition(mRvMsg.getAdapter().getItemCount() - 1), AppConst.Delay.SCROLL_TO_BOTTOM);
                     mEtContent.clearFocus();
                     if (!mLlMore.isShown()) {
                         if (mElEmotion.isShown()) {

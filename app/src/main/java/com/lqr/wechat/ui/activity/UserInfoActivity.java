@@ -246,7 +246,7 @@ public class UserInfoActivity extends BaseActivity {
     private void showMenu() {
         mRlMenu.setVisibility(View.VISIBLE);
         TranslateAnimation ta = new TranslateAnimation(Animation.RELATIVE_TO_SELF, 0, Animation.RELATIVE_TO_SELF, 0, Animation.RELATIVE_TO_SELF, 1, Animation.RELATIVE_TO_SELF, 0);
-        ta.setDuration(200);
+        ta.setDuration(AppConst.Delay.ANIMATION);
         mSvMenu.startAnimation(ta);
     }
 
@@ -268,7 +268,7 @@ public class UserInfoActivity extends BaseActivity {
 
             }
         });
-        ta.setDuration(200);
+        ta.setDuration(AppConst.Delay.ANIMATION);
         mSvMenu.startAnimation(ta);
     }
 

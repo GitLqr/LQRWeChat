@@ -8,6 +8,7 @@ import android.widget.RelativeLayout;
 
 import com.jaeger.library.StatusBarUtil;
 import com.lqr.wechat.R;
+import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.model.cache.UserCache;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
@@ -32,7 +33,7 @@ public class SplashActivity extends BaseActivity {
     @Override
     public void init() {
         PermissionGen.with(this)
-                .addRequestCode(100)
+                .addRequestCode(AppConst.RequestCode.PERMISSION)
                 .permissions(
                         //Phone
                         Manifest.permission.READ_PHONE_STATE,
@@ -57,7 +58,7 @@ public class SplashActivity extends BaseActivity {
         StatusBarUtil.setColor(this, UIUtils.getColor(R.color.black));
 
         AlphaAnimation alphaAnimation = new AlphaAnimation(0, 1);
-        alphaAnimation.setDuration(1000);
+        alphaAnimation.setDuration(AppConst.Delay.SPLASH);
         mRlButton.startAnimation(alphaAnimation);
     }
 

@@ -11,6 +11,7 @@ import android.widget.TextView;
 import com.lqr.audio.AudioPlayManager;
 import com.lqr.audio.IAudioPlayListener;
 import com.lqr.wechat.R;
+import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.GroupMember;
@@ -62,7 +63,7 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
     private String mSessionId;
     private String mPushCotent = "";//接收方离线时需要显示的push消息内容。
     private String mPushData = "";//接收方离线时需要在push消息中携带的非显示内容。
-    private int mMessageCount = 5;//一次获取历史消息的最大数量
+    private int mMessageCount = AppConst.MESSAGE_PAGE_SIZE;//一次获取历史消息的最大数量
 
     private List<Message> mData = new ArrayList<>();
     private SessionAdapter mAdapter;
@@ -240,7 +241,7 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
                 mSessionMenuDialog.show();
                 return false;
             });
-            UIUtils.postTaskDelay(this::rvMoveToBottom, 200);
+            UIUtils.postTaskDelay(this::rvMoveToBottom, AppConst.Delay.ANIMATION);
         } else {
             mAdapter.notifyDataSetChangedWrapper();
             if (getView() != null && getView().getRvMsg() != null)

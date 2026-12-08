@@ -33,9 +33,6 @@ import static com.lqr.wechat.ui.activity.SessionActivity.SESSION_TYPE_PRIVATE;
  */
 public class SessionInfoActivity extends BaseActivity<ISessionInfoAtView, SessionInfoAtPresenter> implements ISessionInfoAtView {
 
-    public static int REQ_ADD_MEMBERS = 1000;
-    public static int REQ_REMOVE_MEMBERS = 1001;
-    public static int REQ_SET_GROUP_NAME = 1002;
 
     private String mSessionId = "";
     private Conversation.ConversationType mConversationType = Conversation.ConversationType.PRIVATE;
@@ -106,7 +103,7 @@ public class SessionInfoActivity extends BaseActivity<ISessionInfoAtView, Sessio
         mOivGroupName.setOnClickListener(v -> {
             Intent intent = new Intent(SessionInfoActivity.this, SetGroupNameActivity.class);
             intent.putExtra(IntentKeys.GROUP_ID, mSessionId);
-            startActivityForResult(intent, REQ_SET_GROUP_NAME);
+            startActivityForResult(intent, AppConst.RequestCode.SET_GROUP_NAME);
         });
         mOivQRCordCard.setOnClickListener(v -> {
             Intent intent = new Intent(SessionInfoActivity.this, QRCodeCardActivity.class);
@@ -122,17 +119,17 @@ public class SessionInfoActivity extends BaseActivity<ISessionInfoAtView, Sessio
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQ_ADD_MEMBERS) {
+        if (requestCode == AppConst.RequestCode.ADD_MEMBERS) {
             if (resultCode == RESULT_OK) {
                 ArrayList<String> selectedIds = data.getStringArrayListExtra(IntentKeys.SELECTED_IDS);
                 mPresenter.addGroupMember(selectedIds);
             }
-        } else if (requestCode == REQ_REMOVE_MEMBERS) {
+        } else if (requestCode == AppConst.RequestCode.REMOVE_MEMBERS) {
             if (resultCode == RESULT_OK) {
                 ArrayList<String> selectedIds = data.getStringArrayListExtra(IntentKeys.SELECTED_IDS);
                 mPresenter.deleteGroupMembers(selectedIds);
             }
-        } else if (requestCode == REQ_SET_GROUP_NAME) {
+        } else if (requestCode == AppConst.RequestCode.SET_GROUP_NAME) {
             if (resultCode == RESULT_OK) {
                 String groupName = data.getStringExtra(IntentKeys.GROUP_NAME);
                 mOivGroupName.setRightText(groupName);
