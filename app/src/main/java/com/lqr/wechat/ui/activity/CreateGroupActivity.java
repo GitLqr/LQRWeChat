@@ -5,21 +5,18 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
-import com.lqr.adapter.LQRAdapterForRecyclerView;
-import com.lqr.adapter.LQRHeaderAndFooterAdapter;
 import com.lqr.recyclerview.LQRRecyclerView;
 import com.lqr.wechat.R;
 import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.db.model.Friend;
+import com.lqr.wechat.ui.adapter.QuickIndexBarHelper;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.presenter.CreateGroupAtPresenter;
 import com.lqr.wechat.ui.view.ICreateGroupAtView;
-import com.lqr.wechat.util.SortUtils;
 import com.lqr.wechat.util.UIUtils;
 import com.lqr.wechat.widget.QuickIndexBar;
 
 import java.util.ArrayList;
-import java.util.List;
 
 import butterknife.Bind;
 
@@ -76,44 +73,7 @@ public class CreateGroupActivity extends BaseActivity<ICreateGroupAtView, Create
             }
         });
         mHeaderView.findViewById(R.id.tvSelectOneGroup).setOnClickListener(v -> UIUtils.showToast("选择一个群"));
-        mQib.setOnLetterUpdateListener(new QuickIndexBar.OnLetterUpdateListener() {
-            @Override
-            public void onLetterUpdate(String letter) {
-                //显示对话框
-                showLetter(letter);
-                //滑动到第一个对应字母开头的联系人
-                if ("↑".equalsIgnoreCase(letter)) {
-                    mRvContacts.moveToPosition(0);
-                } else if ("☆".equalsIgnoreCase(letter)) {
-                    mRvContacts.moveToPosition(0);
-                } else {
-                    List<Friend> data = ((LQRAdapterForRecyclerView) ((LQRHeaderAndFooterAdapter) mRvContacts.getAdapter()).getInnerAdapter()).getData();
-                    for (int i = 0; i < data.size(); i++) {
-                        Friend friend = data.get(i);
-                        String c = SortUtils.getContactLetter(friend.getDisplayNameSpelling());
-                        if (c.equalsIgnoreCase(letter)) {
-                            mRvContacts.moveToPosition(i);
-                            break;
-                        }
-                    }
-                }
-            }
-
-            @Override
-            public void onLetterCancel() {
-                //隐藏对话框
-                hideLetter();
-            }
-        });
-    }
-
-    private void showLetter(String letter) {
-        mTvLetter.setVisibility(View.VISIBLE);
-        mTvLetter.setText(letter);
-    }
-
-    private void hideLetter() {
-        mTvLetter.setVisibility(View.GONE);
+        QuickIndexBarHelper.bind(mQib, mRvContacts, mTvLetter);
     }
 
     @Override

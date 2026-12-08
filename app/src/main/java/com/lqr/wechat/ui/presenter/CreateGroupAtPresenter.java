@@ -24,6 +24,7 @@ import com.lqr.wechat.model.cache.UserCache;
 import com.lqr.wechat.model.response.CreateGroupResponse;
 import com.lqr.wechat.ui.activity.CreateGroupActivity;
 import com.lqr.wechat.ui.activity.SessionActivity;
+import com.lqr.wechat.ui.adapter.ContactsAdapterHelper;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
 import com.lqr.wechat.ui.view.ICreateGroupAtView;
@@ -98,22 +99,7 @@ public class CreateGroupAtPresenter extends BasePresenter<ICreateGroupAtView> {
                         cb.setChecked(mSelectedData.contains(item) ? true : false);
                     }
 
-                    String currentLetter = SortUtils.getContactLetter(item.getDisplayNameSpelling());
-                    boolean showLetter = position == 0 || !currentLetter.equalsIgnoreCase(
-                            SortUtils.getContactLetter(mData.get(position - 1).getDisplayNameSpelling()));
-                    helper.setViewVisibility(R.id.tvIndex, showLetter ? View.VISIBLE : View.GONE);
-                    if (showLetter) {
-                        helper.setText(R.id.tvIndex, currentLetter);
-                    }
-
-                    int nextIndex = position + 1;
-                    if (nextIndex < mData.size()) {
-                        String nextLetter = SortUtils.getContactLetter(mData.get(nextIndex).getDisplayNameSpelling());
-                        helper.setViewVisibility(R.id.vLine,
-                                currentLetter.equalsIgnoreCase(nextLetter) ? View.VISIBLE : View.INVISIBLE);
-                    } else {
-                        helper.setViewVisibility(R.id.vLine, View.GONE);
-                    }
+                    ContactsAdapterHelper.bindSection(helper, mData, position);
                 }
             };
             adapter.addHeaderView(getView().getHeaderView());

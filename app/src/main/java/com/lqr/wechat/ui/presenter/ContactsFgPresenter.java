@@ -1,6 +1,5 @@
 package com.lqr.wechat.ui.presenter;
 
-import android.view.View;
 import android.widget.ImageView;
 
 import com.bumptech.glide.Glide;
@@ -11,6 +10,7 @@ import com.lqr.wechat.R;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Friend;
 import com.lqr.wechat.ui.activity.UserInfoActivity;
+import com.lqr.wechat.ui.adapter.ContactsAdapterHelper;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
 import com.lqr.wechat.ui.view.IContactsFgView;
@@ -69,22 +69,7 @@ public class ContactsFgPresenter extends BasePresenter<IContactsFgView> {
                     ImageView ivHeader = helper.getView(R.id.ivHeader);
                     Glide.with(mContext).load(item.getPortraitUri()).centerCrop().into(ivHeader);
 
-                    String currentLetter = SortUtils.getContactLetter(item.getDisplayNameSpelling());
-                    boolean showLetter = position == 0 || !currentLetter.equalsIgnoreCase(
-                            SortUtils.getContactLetter(mData.get(position - 1).getDisplayNameSpelling()));
-                    helper.setViewVisibility(R.id.tvIndex, showLetter ? View.VISIBLE : View.GONE);
-                    if (showLetter) {
-                        helper.setText(R.id.tvIndex, currentLetter);
-                    }
-
-                    int nextIndex = position + 1;
-                    if (nextIndex < mData.size()) {
-                        String nextLetter = SortUtils.getContactLetter(mData.get(nextIndex).getDisplayNameSpelling());
-                        helper.setViewVisibility(R.id.vLine,
-                                currentLetter.equalsIgnoreCase(nextLetter) ? View.VISIBLE : View.INVISIBLE);
-                    } else {
-                        helper.setViewVisibility(R.id.vLine, View.GONE);
-                    }
+                    ContactsAdapterHelper.bindSection(helper, mData, position);
                 }
             };
             adapter.addHeaderView(getView().getHeaderView());
