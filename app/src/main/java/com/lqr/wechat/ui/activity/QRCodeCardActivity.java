@@ -1,6 +1,5 @@
 package com.lqr.wechat.ui.activity;
 
-import android.content.Context;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageView;
@@ -8,13 +7,13 @@ import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
 import com.lqr.ninegridimageview.LQRNineGridImageView;
-import com.lqr.ninegridimageview.LQRNineGridImageViewAdapter;
 import com.lqr.wechat.R;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.GroupMember;
 import com.lqr.wechat.model.cache.UserCache;
+import com.lqr.wechat.ui.adapter.GroupPortraitAdapter;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
 import com.lqr.wechat.util.LogUtils;
@@ -76,12 +75,7 @@ public class QRCodeCardActivity extends BaseActivity {
                             return;
                         mTvName.setText(groups.getName());
                     });
-            mNgiv.setAdapter(new LQRNineGridImageViewAdapter<GroupMember>() {
-                @Override
-                protected void onDisplayImage(Context context, ImageView imageView, GroupMember groupMember) {
-                    Glide.with(context).load(groupMember.getPortraitUri()).centerCrop().into(imageView);
-                }
-            });
+            mNgiv.setAdapter(new GroupPortraitAdapter());
             List<GroupMember> groupMembers = DBManager.getInstance().getGroupMembers(mGroupId);
             mNgiv.setImagesData(groupMembers);
             setQRCode(AppConst.QrCodeCommon.JOIN + mGroupId);

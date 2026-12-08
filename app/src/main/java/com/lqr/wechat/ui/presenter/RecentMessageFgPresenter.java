@@ -1,6 +1,5 @@
 package com.lqr.wechat.ui.presenter;
 
-import android.content.Context;
 import android.text.TextUtils;
 import android.text.style.ImageSpan;
 import android.view.View;
@@ -13,7 +12,6 @@ import com.lqr.adapter.LQRAdapterForRecyclerView;
 import com.lqr.adapter.LQRViewHolderForRecyclerView;
 import com.lqr.emoji.MoonUtils;
 import com.lqr.ninegridimageview.LQRNineGridImageView;
-import com.lqr.ninegridimageview.LQRNineGridImageViewAdapter;
 import com.lqr.wechat.R;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.GroupMember;
@@ -22,6 +20,7 @@ import com.lqr.wechat.manager.JsonManager;
 import com.lqr.wechat.model.cache.UserCache;
 import com.lqr.wechat.model.data.GroupNotificationMessageData;
 import com.lqr.wechat.model.message.RedPacketMessage;
+import com.lqr.wechat.ui.adapter.GroupPortraitAdapter;
 import com.lqr.wechat.ui.activity.MainActivity;
 import com.lqr.wechat.ui.activity.SessionActivity;
 import com.lqr.wechat.ui.base.BaseActivity;
@@ -51,12 +50,7 @@ public class RecentMessageFgPresenter extends BasePresenter<IRecentMessageFgView
     private List<Conversation> mData = new ArrayList<>();
     private LQRAdapterForRecyclerView<Conversation> mAdapter;
     private int mUnreadCountTotal = 0;
-    private LQRNineGridImageViewAdapter mNgivAdapter = new LQRNineGridImageViewAdapter<GroupMember>() {
-        @Override
-        protected void onDisplayImage(Context context, ImageView imageView, GroupMember groupMember) {
-            Glide.with(context).load(groupMember.getPortraitUri()).centerCrop().into(imageView);
-        }
-    };
+    private GroupPortraitAdapter mNgivAdapter = new GroupPortraitAdapter();
     private CustomDialog mConversationMenuDialog;
 
     public RecentMessageFgPresenter(BaseActivity context) {

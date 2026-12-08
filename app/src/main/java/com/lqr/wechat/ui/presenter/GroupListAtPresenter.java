@@ -1,18 +1,15 @@
 package com.lqr.wechat.ui.presenter;
 
-import android.content.Context;
 import android.view.View;
-import android.widget.ImageView;
 
-import com.bumptech.glide.Glide;
 import com.lqr.adapter.LQRAdapterForRecyclerView;
 import com.lqr.adapter.LQRViewHolderForRecyclerView;
 import com.lqr.ninegridimageview.LQRNineGridImageView;
-import com.lqr.ninegridimageview.LQRNineGridImageViewAdapter;
 import com.lqr.wechat.R;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.GroupMember;
 import com.lqr.wechat.db.model.Groups;
+import com.lqr.wechat.ui.adapter.GroupPortraitAdapter;
 import com.lqr.wechat.ui.activity.SessionActivity;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
@@ -26,12 +23,7 @@ public class GroupListAtPresenter extends BasePresenter<IGroupListAtView> {
 
     private List<Groups> mData = new ArrayList<>();
     private LQRAdapterForRecyclerView<Groups> mAdapter;
-    private LQRNineGridImageViewAdapter mNgivAdapter = new LQRNineGridImageViewAdapter<GroupMember>() {
-        @Override
-        protected void onDisplayImage(Context context, ImageView imageView, GroupMember groupMember) {
-            Glide.with(context).load(groupMember.getPortraitUri()).centerCrop().into(imageView);
-        }
-    };
+    private GroupPortraitAdapter mNgivAdapter = new GroupPortraitAdapter();
 
     public GroupListAtPresenter(BaseActivity context) {
         super(context);
