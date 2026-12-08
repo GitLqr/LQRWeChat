@@ -95,7 +95,7 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
             List<GroupMember> groupMembers = DBManager.getInstance().getGroupMembers(mSessionId);
             if (groupMembers != null && groupMembers.size() > 0) {
                 Groups groupsById = DBManager.getInstance().getGroupsById(mSessionId);
-                if (groupsById != null && groupsById.getRole().equals("0")) {
+                if (groupsById != null && AppConst.ROLE_OWNER.equals(groupsById.getRole())) {
                     mIsManager = true;
                 }
                 mData.clear();
@@ -164,13 +164,13 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
             intent.putExtra(IntentKeys.SELECTED_MEMBER, selectedTeamMemberAccounts);
         }
 
-        mContext.startActivityForResult(intent, SessionInfoActivity.REQ_ADD_MEMBERS);
+        mContext.startActivityForResult(intent, AppConst.RequestCode.ADD_MEMBERS);
     }
 
     private void removeMember() {
         Intent intent = new Intent(mContext, RemoveGroupMemberActivity.class);
         intent.putExtra(IntentKeys.GROUP_ID, mSessionId);
-        mContext.startActivityForResult(intent, SessionInfoActivity.REQ_REMOVE_MEMBERS);
+        mContext.startActivityForResult(intent, AppConst.RequestCode.REMOVE_MEMBERS);
     }
 
     private void seeUserInfo(UserInfo userInfo) {
@@ -265,7 +265,7 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
                                     DBManager.getInstance().getUserInfo(UserCache.getId()).getName() :
                                     groups.getDisplayName();
                             getView().getOivNickNameInGroup().setRightText(mDisplayName);
-                            getView().getBtnQuit().setText(groups.getRole().equals("0") ? UIUtils.getString(R.string.dismiss_this_group) :
+                            getView().getBtnQuit().setText(AppConst.ROLE_OWNER.equals(groups.getRole()) ? UIUtils.getString(R.string.dismiss_this_group) :
                                     UIUtils.getString(R.string.delete_and_exit));
                         }, this::loadOtherError));
                 break;
@@ -291,7 +291,7 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
         if (mGroups == null)
             return;
         String tip = "";
-        if (mGroups.getRole().equalsIgnoreCase("0")) {
+        if (AppConst.ROLE_OWNER.equals(mGroups.getRole())) {
             tip = UIUtils.getString(R.string.are_you_sure_to_dismiss_this_group);
             quitGroupResponseObservable = ApiRetrofit.getInstance().dissmissGroup(mSessionId);
         } else {

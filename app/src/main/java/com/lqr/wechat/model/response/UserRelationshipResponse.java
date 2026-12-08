@@ -19,7 +19,7 @@ public class UserRelationshipResponse implements IResponse {
     /**
      * displayName :
      * message : 手机号:18622222222昵称:的用户请求添加你为好友
-     * status : 11
+     * status : 11 (see FriendStatus for the possible values)
      * updatedAt : 2016-01-07T06:22:55.000Z
      * user : {"id":"i3gRfA1ml","nickname":"nihaoa","portraitUri":""}
      */

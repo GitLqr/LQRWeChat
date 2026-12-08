@@ -13,6 +13,37 @@ public class AppConst {
 
     public static final String REGION = "86";
 
+    // Group roles stored on the local Groups model
+    public static final String ROLE_OWNER = "0";
+    public static final String ROLE_MEMBER = "1";
+
+    public static final int MESSAGE_PAGE_SIZE = 5;
+
+    public static final class RequestCode {
+        public static final int PERMISSION = 100;
+        public static final int SCAN_IMAGE = 100;
+        public static final int IMAGE_PICKER = 1000;
+        public static final int TAKE_PHOTO = 1001;
+        public static final int MY_LOCATION = 1002;
+        public static final int ADD_MEMBERS = 1000;
+        public static final int REMOVE_MEMBERS = 1001;
+        public static final int SET_GROUP_NAME = 1002;
+
+        private RequestCode() {
+        }
+    }
+
+    public static final class Delay {
+        public static final int SCROLL_TO_BOTTOM = 50;
+        public static final int ANIMATION = 200;
+        public static final int CAPTURE = 500;
+        public static final int BROADCAST = 1000;
+        public static final int SPLASH = 1000;
+
+        private Delay() {
+        }
+    }
+
     /*================== 广播Action begin ==================*/
     //全局数据获取
     public static final String FETCH_COMPLETE = "fetch_complete";

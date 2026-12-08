@@ -1,4 +1,5 @@
 package com.lqr.wechat.db;
+import com.lqr.wechat.app.FriendStatus;
 
 import android.content.ContentValues;
 import android.net.Uri;
@@ -192,7 +193,7 @@ public class DBManager {
                         if (getGroupInfoResponse != null && getGroupInfoResponse.getCode() == 200) {
                             GetGroupInfoResponse.ResultEntity groupInfo = getGroupInfoResponse.getResult();
                             if (groupInfo != null) {
-                                String role = groupInfo.getCreatorId().equalsIgnoreCase(UserCache.getId()) ? "0" : "1";
+                                String role = groupInfo.getCreatorId().equalsIgnoreCase(UserCache.getId()) ? AppConst.ROLE_OWNER : AppConst.ROLE_MEMBER;
                                 saveOrUpdateGroup(new Groups(groupId, groupInfo.getName(), groupInfo.getPortraitUri(), role));
                             }
                         }
@@ -352,7 +353,7 @@ public class DBManager {
     public synchronized void saveFriends(List<UserRelationshipResponse.ResultEntity> list) {
         List<Friend> friends = new ArrayList<>();
         for (UserRelationshipResponse.ResultEntity entity : list) {
-            if (entity.getStatus() == 20) {//已经是好友
+            if (entity.getStatus() == FriendStatus.FRIEND) {//已经是好友
                 Friend friend = new Friend(
                         entity.getUser().getId(),
                         entity.getUser().getNickname(),
@@ -423,7 +424,8 @@ public class DBManager {
                 if (TextUtils.isEmpty(portrait)) {
                     portrait = RongGenerate.generateDefaultAvatar(groups.getGroup().getName(), groups.getGroup().getId());
                 }
-                groupsList.add(new Groups(groups.getGroup().getId(), groups.getGroup().getName(), portrait, String.valueOf(groups.getRole())));
+                String role = groups.getRole() == 0 ? AppConst.ROLE_OWNER : AppConst.ROLE_MEMBER;
+                groupsList.add(new Groups(groups.getGroup().getId(), groups.getGroup().getName(), portrait, role));
             }
         }
         if (groupsList.size() > 0)

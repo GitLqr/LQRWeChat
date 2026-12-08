@@ -51,7 +51,6 @@ import rx.schedulers.Schedulers;
  */
 public class ScanActivity extends BaseActivity<IScanAtView, ScanAtPresenter> implements IScanAtView, QRCodeView.Delegate {
 
-    public static final int IMAGE_PICKER = 100;
 
     @Bind(R.id.ibToolbarMore)
     ImageButton mIbToolbarMore;
@@ -124,7 +123,7 @@ public class ScanActivity extends BaseActivity<IScanAtView, ScanAtPresenter> imp
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode != IMAGE_PICKER || resultCode != ImagePicker.RESULT_CODE_ITEMS || data == null) {
+        if (requestCode != AppConst.RequestCode.SCAN_IMAGE || resultCode != ImagePicker.RESULT_CODE_ITEMS || data == null) {
             return;
         }
         ArrayList<ImageItem> images = (ArrayList<ImageItem>) data.getSerializableExtra(ImagePicker.EXTRA_RESULT_ITEMS);
@@ -212,7 +211,7 @@ public class ScanActivity extends BaseActivity<IScanAtView, ScanAtPresenter> imp
             tv.setOnClickListener(v -> {
                 mPopupWindow.dismiss();
                 Intent intent = new Intent(ScanActivity.this, ImageGridActivity.class);
-                startActivityForResult(intent, IMAGE_PICKER);
+                startActivityForResult(intent, AppConst.RequestCode.SCAN_IMAGE);
             });
         }
         mPopupWindow = PopupWindowUtils.getPopupWindowAtLocation(mView, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, getWindow().getDecorView().getRootView(), Gravity.BOTTOM, 0, 0);
@@ -265,7 +264,7 @@ public class ScanActivity extends BaseActivity<IScanAtView, ScanAtPresenter> imp
                                 UIUtils.showToast(UIUtils.getString(R.string.select_group_info_fail_please_restart_app));
                                 return;
                             }
-                            DBManager.getInstance().saveOrUpdateGroup(new Groups(resultEntity.getId(), resultEntity.getName(), null, String.valueOf(0)));
+                            DBManager.getInstance().saveOrUpdateGroup(new Groups(resultEntity.getId(), resultEntity.getName(), null, AppConst.ROLE_OWNER));
                             SessionActivity.start(ScanActivity.this, resultEntity.getId(), SessionActivity.SESSION_TYPE_GROUP);
                             finish();
                         }));

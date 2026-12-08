@@ -9,6 +9,7 @@ import com.bumptech.glide.Glide;
 import com.lqr.adapter.LQRAdapterForRecyclerView;
 import com.lqr.adapter.LQRViewHolderForRecyclerView;
 import com.lqr.wechat.R;
+import com.lqr.wechat.app.FriendStatus;
 import com.lqr.wechat.api.ApiRetrofit;
 import com.lqr.wechat.api.BaseSubscriber;
 import com.lqr.wechat.api.RxSchedulers;
@@ -65,7 +66,7 @@ public class NewFriendAtPresenter extends BasePresenter<INewFriendAtView> {
                     mData.clear();
                     if (result != null) {
                         for (UserRelationshipResponse.ResultEntity relationship : result) {
-                            if (relationship.getStatus() != 10) {
+                            if (relationship.getStatus() != FriendStatus.APPLIED) {
                                 mData.add(relationship);
                             }
                         }
@@ -94,15 +95,15 @@ public class NewFriendAtPresenter extends BasePresenter<INewFriendAtView> {
                     helper.setText(R.id.tvName, item.getUser().getNickname())
                             .setText(R.id.tvMsg, item.getMessage());
 
-                    if (item.getStatus() == 20) {//已经是好友
+                    if (item.getStatus() == FriendStatus.FRIEND) {//已经是好友
                         helper.setViewVisibility(R.id.tvAdded, View.VISIBLE)
                                 .setViewVisibility(R.id.tvWait, View.GONE)
                                 .setViewVisibility(R.id.btnAck, View.GONE);
-                    } else if (item.getStatus() == 11) {//别人发来的添加好友请求
+                    } else if (item.getStatus() == FriendStatus.RECEIVED) {//别人发来的添加好友请求
                         helper.setViewVisibility(R.id.tvAdded, View.GONE)
                                 .setViewVisibility(R.id.tvWait, View.GONE)
                                 .setViewVisibility(R.id.btnAck, View.VISIBLE);
-                    } else if (item.getStatus() == 10) {//我发起的添加好友请求
+                    } else if (item.getStatus() == FriendStatus.APPLIED) {//我发起的添加好友请求
                         helper.setViewVisibility(R.id.tvAdded, View.GONE)
                                 .setViewVisibility(R.id.tvWait, View.VISIBLE)
                                 .setViewVisibility(R.id.btnAck, View.GONE);
@@ -155,7 +156,7 @@ public class NewFriendAtPresenter extends BasePresenter<INewFriendAtView> {
                         UIUtils.postTaskDelay(() -> {
                             BroadcastManager.getInstance(UIUtils.getContext()).sendBroadcast(AppConst.UPDATE_FRIEND);
                             BroadcastManager.getInstance(UIUtils.getContext()).sendBroadcast(AppConst.UPDATE_CONVERSATIONS);
-                        }, 1000);
+                        }, AppConst.Delay.BROADCAST);
                     }
                 }) {
                     @Override

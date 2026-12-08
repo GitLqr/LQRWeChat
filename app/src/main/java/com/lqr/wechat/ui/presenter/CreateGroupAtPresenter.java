@@ -12,6 +12,7 @@ import com.lqr.adapter.LQRAdapterForRecyclerView;
 import com.lqr.adapter.LQRHeaderAndFooterAdapter;
 import com.lqr.adapter.LQRViewHolderForRecyclerView;
 import com.lqr.wechat.R;
+import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.api.ApiRetrofit;
 import com.lqr.wechat.api.BaseSubscriber;
@@ -203,7 +204,7 @@ public class CreateGroupAtPresenter extends BasePresenter<ICreateGroupAtView> {
                         UIUtils.showToast(UIUtils.getString(R.string.create_group_fail));
                         return;
                     }
-                    DBManager.getInstance().saveOrUpdateGroup(new Groups(resultEntity.getId(), groupName, null, String.valueOf(0)));
+                    DBManager.getInstance().saveOrUpdateGroup(new Groups(resultEntity.getId(), groupName, null, AppConst.ROLE_OWNER));
                     if (!isViewAttached()) {
                         return;
                     }
