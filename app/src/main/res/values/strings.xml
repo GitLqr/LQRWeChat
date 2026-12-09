@@ -2,6 +2,7 @@
     <string name="app_name">LQRWeChat</string>
 
     <string name="error_code">异常码：</string>
+    <string name="message_summary_bracket">[%s]</string>
     <string name="please_check_net">请检查网络</string>
     <string name="load_error">加载失败</string>
     <string name="server_error_bad_request">请求参数有误，请稍后重试</string>

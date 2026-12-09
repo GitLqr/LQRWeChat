@@ -8,7 +8,6 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 
-import com.alibaba.fastjson.JSONException;
 import com.bumptech.glide.Glide;
 import com.lqr.adapter.LQRAdapterForRecyclerView;
 import com.lqr.adapter.LQRViewHolderForRecyclerView;
@@ -16,13 +15,12 @@ import com.lqr.emoji.MoonUtils;
 import com.lqr.wechat.R;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.db.DBManager;
-import com.lqr.wechat.manager.JsonManager;
 import com.lqr.wechat.model.cache.UserCache;
-import com.lqr.wechat.model.data.GroupNotificationMessageData;
 import com.lqr.wechat.model.message.RedPacketMessage;
 import com.lqr.wechat.ui.activity.UserInfoActivity;
 import com.lqr.wechat.ui.presenter.SessionAtPresenter;
 import com.lqr.wechat.util.MediaFileUtils;
+import com.lqr.wechat.util.MessageSummaryUtils;
 import com.lqr.wechat.util.TimeUtils;
 import com.lqr.wechat.util.UIUtils;
 import com.lqr.wechat.util.VideoThumbLoader;
@@ -121,47 +119,7 @@ public class SessionAdapter extends LQRAdapterForRecyclerView<Message> {
             ImageView ivLocation = helper.getView(R.id.ivLocation);
             Glide.with(mContext).load(locationMessage.getImgUri()).placeholder(R.mipmap.default_location).centerCrop().into(ivLocation);
         } else if (msgContent instanceof GroupNotificationMessage) {
-            GroupNotificationMessage groupNotificationMessage = (GroupNotificationMessage) msgContent;
-            try {
-                GroupNotificationMessageData data = JsonManager.jsonToBean(groupNotificationMessage.getData(), GroupNotificationMessageData.class);
-                String operation = groupNotificationMessage.getOperation();
-                String notification = "";
-                String currentUserId = UserCache.getId();
-                boolean isOperatorSelf = currentUserId != null && currentUserId.equals(groupNotificationMessage.getOperatorUserId());
-                String operatorName = isOperatorSelf ? UIUtils.getString(R.string.you) : data.getOperatorNickname();
-                List<String> targetNames = new ArrayList<>();
-                List<String> targetUserDisplayNameList = data.getTargetUserDisplayNames();
-                List<String> targetUserIds = data.getTargetUserIds();
-                if (targetUserDisplayNameList != null) {
-                    for (int i = 0; i < targetUserDisplayNameList.size(); i++) {
-                        boolean isTargetSelf = currentUserId != null && targetUserIds != null
-                                && i < targetUserIds.size() && currentUserId.equals(targetUserIds.get(i));
-                        String name = targetUserDisplayNameList.get(i);
-                        targetNames.add(isTargetSelf ? UIUtils.getString(R.string.you) : name == null ? "" : name);
-                    }
-                }
-                String targetUserDisplayNames = TextUtils.join("、", targetNames);
-                if (operation.equalsIgnoreCase(GroupNotificationMessage.GROUP_OPERATION_CREATE)) {
-                    notification = UIUtils.getString(R.string.created_group, operatorName);
-                } else if (operation.equalsIgnoreCase(GroupNotificationMessage.GROUP_OPERATION_DISMISS)) {
-                    notification = operatorName + UIUtils.getString(R.string.dismiss_groups);
-                } else if (operation.equalsIgnoreCase(GroupNotificationMessage.GROUP_OPERATION_KICKED)) {
-                    if (isOperatorSelf) {
-                        notification = UIUtils.getString(R.string.remove_group_member, operatorName, targetUserDisplayNames);
-                    } else {
-                        notification = UIUtils.getString(R.string.remove_self, targetUserDisplayNames, operatorName);
-                    }
-                } else if (operation.equalsIgnoreCase(GroupNotificationMessage.GROUP_OPERATION_ADD)) {
-                    notification = UIUtils.getString(R.string.invitation, operatorName, targetUserDisplayNames);
-                } else if (operation.equalsIgnoreCase(GroupNotificationMessage.GROUP_OPERATION_QUIT)) {
-                    notification = operatorName + UIUtils.getString(R.string.quit_groups);
-                } else if (operation.equalsIgnoreCase(GroupNotificationMessage.GROUP_OPERATION_RENAME)) {
-                    notification = UIUtils.getString(R.string.change_group_name, operatorName, data.getTargetGroupName());
-                }
-                helper.setText(R.id.tvNotification, notification);
-            } catch (JSONException e) {
-                e.printStackTrace();
-            }
+            helper.setText(R.id.tvNotification, MessageSummaryUtils.getGroupNotificationSummary((GroupNotificationMessage) msgContent));
         } else if (msgContent instanceof VoiceMessage) {
             VoiceMessage voiceMessage = (VoiceMessage) msgContent;
             int increment = (int) (UIUtils.getDisplayWidth() / 2 / AppConst.DEFAULT_MAX_AUDIO_RECORD_TIME_SECOND * voiceMessage.getDuration());

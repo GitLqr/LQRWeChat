@@ -6,7 +6,6 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.alibaba.fastjson.JSONException;
 import com.bumptech.glide.Glide;
 import com.lqr.adapter.LQRAdapterForRecyclerView;
 import com.lqr.adapter.LQRViewHolderForRecyclerView;
@@ -16,10 +15,6 @@ import com.lqr.wechat.R;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.GroupMember;
 import com.lqr.wechat.db.model.Groups;
-import com.lqr.wechat.manager.JsonManager;
-import com.lqr.wechat.model.cache.UserCache;
-import com.lqr.wechat.model.data.GroupNotificationMessageData;
-import com.lqr.wechat.model.message.RedPacketMessage;
 import com.lqr.wechat.ui.adapter.GroupPortraitAdapter;
 import com.lqr.wechat.ui.activity.MainActivity;
 import com.lqr.wechat.ui.activity.SessionActivity;
@@ -27,7 +22,7 @@ import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
 import com.lqr.wechat.ui.view.IRecentMessageFgView;
 import com.lqr.wechat.util.LogUtils;
-import com.lqr.wechat.util.MediaFileUtils;
+import com.lqr.wechat.util.MessageSummaryUtils;
 import com.lqr.wechat.util.TimeUtils;
 import com.lqr.wechat.util.UIUtils;
 import com.lqr.wechat.widget.CustomDialog;
@@ -37,13 +32,9 @@ import java.util.List;
 
 import io.rong.imlib.RongIMClient;
 import io.rong.imlib.model.Conversation;
+import io.rong.imlib.model.MessageContent;
 import io.rong.imlib.model.UserInfo;
-import io.rong.message.FileMessage;
-import io.rong.message.GroupNotificationMessage;
-import io.rong.message.ImageMessage;
-import io.rong.message.LocationMessage;
 import io.rong.message.TextMessage;
-import io.rong.message.VoiceMessage;
 
 public class RecentMessageFgPresenter extends BasePresenter<IRecentMessageFgView> {
 
@@ -163,68 +154,12 @@ public class RecentMessageFgPresenter extends BasePresenter<IRecentMessageFgView
                         helper.setViewVisibility(R.id.tvDraft, View.GONE);
                     }
 
-                    if (item.getLatestMessage() instanceof TextMessage) {
-                        MoonUtils.identifyFaceExpression(mContext, tvContent, ((TextMessage) item.getLatestMessage()).getContent(), ImageSpan.ALIGN_BOTTOM);
-                    } else if (item.getLatestMessage() instanceof ImageMessage) {
-                        tvContent.setText("[" + UIUtils.getString(R.string.picture) + "]");
-                    } else if (item.getLatestMessage() instanceof VoiceMessage) {
-                        tvContent.setText("[" + UIUtils.getString(R.string.voice) + "]");
-                    } else if (item.getLatestMessage() instanceof FileMessage) {
-                        FileMessage fileMessage = (FileMessage) item.getLatestMessage();
-                        if (MediaFileUtils.isImageFileType(fileMessage.getName())) {
-                            tvContent.setText("[" + UIUtils.getString(R.string.sticker) + "]");
-                        } else if (MediaFileUtils.isVideoFileType(fileMessage.getName())) {
-                            tvContent.setText("[" + UIUtils.getString(R.string.video) + "]");
-                        } else {
-                            tvContent.setText("[" + UIUtils.getString(R.string.no_support_msg_type) + "]");
-                        }
-                    } else if (item.getLatestMessage() instanceof LocationMessage) {
-                        tvContent.setText("[" + UIUtils.getString(R.string.location) + "]");
-                    } else if (item.getLatestMessage() instanceof GroupNotificationMessage) {
-                        GroupNotificationMessage groupNotificationMessage = (GroupNotificationMessage) item.getLatestMessage();
-                        try {
-                            GroupNotificationMessageData data = JsonManager.jsonToBean(groupNotificationMessage.getData(), GroupNotificationMessageData.class);
-                            String operation = groupNotificationMessage.getOperation();
-                            String notification = "";
-                            String currentUserId = UserCache.getId();
-                            boolean isOperatorSelf = currentUserId != null && currentUserId.equals(groupNotificationMessage.getOperatorUserId());
-                            String operatorName = isOperatorSelf ? UIUtils.getString(R.string.you) : data.getOperatorNickname();
-                            List<String> targetNames = new ArrayList<>();
-                            List<String> targetUserDisplayNameList = data.getTargetUserDisplayNames();
-                            List<String> targetUserIds = data.getTargetUserIds();
-                            if (targetUserDisplayNameList != null) {
-                                for (int i = 0; i < targetUserDisplayNameList.size(); i++) {
-                                    boolean isTargetSelf = currentUserId != null && targetUserIds != null
-                                            && i < targetUserIds.size() && currentUserId.equals(targetUserIds.get(i));
-                                    String name = targetUserDisplayNameList.get(i);
-                                    targetNames.add(isTargetSelf ? UIUtils.getString(R.string.you) : name == null ? "" : name);
-                                }
-                            }
-                            String targetUserDisplayNames = TextUtils.join("、", targetNames);
-                            if (operation.equalsIgnoreCase(GroupNotificationMessage.GROUP_OPERATION_CREATE)) {
-                                notification = UIUtils.getString(R.string.created_group, operatorName);
-                            } else if (operation.equalsIgnoreCase(GroupNotificationMessage.GROUP_OPERATION_DISMISS)) {
-                                notification = operatorName + UIUtils.getString(R.string.dismiss_groups);
-                            } else if (operation.equalsIgnoreCase(GroupNotificationMessage.GROUP_OPERATION_KICKED)) {
-                                if (isOperatorSelf) {
-                                    notification = UIUtils.getString(R.string.remove_group_member, operatorName, targetUserDisplayNames);
-                                } else {
-                                    notification = UIUtils.getString(R.string.remove_self, targetUserDisplayNames, operatorName);
-                                }
-                            } else if (operation.equalsIgnoreCase(GroupNotificationMessage.GROUP_OPERATION_ADD)) {
-                                notification = UIUtils.getString(R.string.invitation, operatorName, targetUserDisplayNames);
-                            } else if (operation.equalsIgnoreCase(GroupNotificationMessage.GROUP_OPERATION_QUIT)) {
-                                notification = operatorName + UIUtils.getString(R.string.quit_groups);
-                            } else if (operation.equalsIgnoreCase(GroupNotificationMessage.GROUP_OPERATION_RENAME)) {
-                                notification = UIUtils.getString(R.string.change_group_name, operatorName, data.getTargetGroupName());
-                            }
-                            tvContent.setText(notification);
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
-                    } else if (item.getLatestMessage() instanceof RedPacketMessage) {
-                        RedPacketMessage redPacketMessage = (RedPacketMessage) item.getLatestMessage();
-                        tvContent.setText("[" + UIUtils.getString(R.string.wx_red_pack) + "]" + redPacketMessage.getContent());
+                    MessageContent latest = item.getLatestMessage();
+                    String summary = MessageSummaryUtils.getSummary(latest);
+                    if (latest instanceof TextMessage) {
+                        MoonUtils.identifyFaceExpression(mContext, tvContent, summary, ImageSpan.ALIGN_BOTTOM);
+                    } else {
+                        tvContent.setText(summary);
                     }
                 }
             };
