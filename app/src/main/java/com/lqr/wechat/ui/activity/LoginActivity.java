@@ -1,7 +1,6 @@
 package com.lqr.wechat.ui.activity;
 
 
-import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Button;
@@ -13,7 +12,8 @@ import com.lqr.wechat.R;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.presenter.LoginAtPresenter;
 import com.lqr.wechat.ui.view.ILoginAtView;
-import com.lqr.wechat.util.UIUtils;
+import com.lqr.wechat.util.InputFocusHelper;
+import com.lqr.wechat.util.SimpleTextWatcher;
 
 import butterknife.Bind;
 
@@ -43,19 +43,13 @@ public class LoginActivity extends BaseActivity<ILoginAtView, LoginAtPresenter> 
     @Bind(R.id.tvOtherLogin)
     TextView mTvOtherLogin;
 
-    TextWatcher watcher = new TextWatcher() {
-        @Override
-        public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-        }
+    TextWatcher watcher = new SimpleTextWatcher() {
 
         @Override
         public void onTextChanged(CharSequence s, int start, int before, int count) {
             mBtnLogin.setEnabled(canLogin());
         }
 
-        @Override
-        public void afterTextChanged(Editable s) {
-        }
     };
 
     @Override
@@ -67,20 +61,8 @@ public class LoginActivity extends BaseActivity<ILoginAtView, LoginAtPresenter> 
     public void initListener() {
         mEtPwd.addTextChangedListener(watcher);
         mEtPhone.addTextChangedListener(watcher);
-        mEtPwd.setOnFocusChangeListener((v, hasFocus) -> {
-            if (hasFocus) {
-                mVLinePwd.setBackgroundColor(UIUtils.getColor(R.color.green0));
-            } else {
-                mVLinePwd.setBackgroundColor(UIUtils.getColor(R.color.line));
-            }
-        });
-        mEtPhone.setOnFocusChangeListener((v, hasFocus) -> {
-            if (hasFocus) {
-                mVLinePhone.setBackgroundColor(UIUtils.getColor(R.color.green0));
-            } else {
-                mVLinePhone.setBackgroundColor(UIUtils.getColor(R.color.line));
-            }
-        });
+        InputFocusHelper.bindUnderline(mEtPwd, mVLinePwd);
+        InputFocusHelper.bindUnderline(mEtPhone, mVLinePhone);
 
         mBtnLogin.setOnClickListener(v -> mPresenter.login());
     }

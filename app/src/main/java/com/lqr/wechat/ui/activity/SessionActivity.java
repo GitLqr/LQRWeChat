@@ -4,9 +4,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
-import android.text.Editable;
 import android.text.TextUtils;
-import android.text.TextWatcher;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.Button;
@@ -42,6 +40,7 @@ import com.lqr.wechat.ui.presenter.SessionAtPresenter;
 import com.lqr.wechat.ui.view.ISessionAtView;
 import com.lqr.wechat.util.ImageUtils;
 import com.lqr.wechat.util.LogUtils;
+import com.lqr.wechat.util.SimpleTextWatcher;
 import com.lqr.wechat.util.UIUtils;
 
 import java.io.File;
@@ -223,11 +222,7 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
             }
             UIUtils.postTaskDelay(() -> mRvMsg.smoothMoveToPosition(mRvMsg.getAdapter().getItemCount() - 1), AppConst.Delay.SCROLL_TO_BOTTOM);
         });
-        mEtContent.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
-            }
+        mEtContent.addTextChangedListener(new SimpleTextWatcher() {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -241,10 +236,6 @@ public class SessionActivity extends BaseFragmentActivity<ISessionAtView, Sessio
                 }
             }
 
-            @Override
-            public void afterTextChanged(Editable s) {
-
-            }
         });
         mEtContent.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus) {

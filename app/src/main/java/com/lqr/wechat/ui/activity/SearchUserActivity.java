@@ -1,13 +1,12 @@
 package com.lqr.wechat.ui.activity;
 
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import com.lqr.wechat.util.SimpleTextWatcher;
 import com.lqr.wechat.R;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.presenter.SearchUserAtPresenter;
@@ -41,11 +40,7 @@ public class SearchUserActivity extends BaseActivity<ISearchUserAtView, SearchUs
 
     @Override
     public void initListener() {
-        mEtSearchContent.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
-            }
+        mEtSearchContent.addTextChangedListener(new SimpleTextWatcher() {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -59,10 +54,6 @@ public class SearchUserActivity extends BaseActivity<ISearchUserAtView, SearchUs
                 }
             }
 
-            @Override
-            public void afterTextChanged(Editable s) {
-
-            }
         });
 
         mLlSearch.setOnClickListener(v -> mPresenter.searchUser());

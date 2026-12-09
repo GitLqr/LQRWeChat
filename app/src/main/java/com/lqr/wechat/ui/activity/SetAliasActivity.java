@@ -1,8 +1,6 @@
 package com.lqr.wechat.ui.activity;
 
-import android.text.Editable;
 import android.text.TextUtils;
-import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -20,6 +18,7 @@ import com.lqr.wechat.model.response.BaseResponse;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
 import com.lqr.wechat.util.PinyinUtils;
+import com.lqr.wechat.util.SimpleTextWatcher;
 import com.lqr.wechat.util.UIUtils;
 
 import butterknife.Bind;
@@ -65,21 +64,13 @@ public class SetAliasActivity extends BaseActivity {
 
     @Override
     public void initListener() {
-        mEtAlias.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
-            }
+        mEtAlias.addTextChangedListener(new SimpleTextWatcher() {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 mBtnToolbarSend.setEnabled(mEtAlias.getText().toString().trim().length() > 0 ? true : false);
             }
 
-            @Override
-            public void afterTextChanged(Editable s) {
-
-            }
         });
 
         mBtnToolbarSend.setOnClickListener(v -> {

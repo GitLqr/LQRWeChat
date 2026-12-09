@@ -1,6 +1,5 @@
 package com.lqr.wechat.ui.activity;
 
-import android.text.Editable;
 import android.text.TextWatcher;
 import android.text.method.HideReturnsTransformationMethod;
 import android.text.method.PasswordTransformationMethod;
@@ -13,7 +12,8 @@ import com.lqr.wechat.R;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.presenter.RegisterAtPresenter;
 import com.lqr.wechat.ui.view.IRegisterAtView;
-import com.lqr.wechat.util.UIUtils;
+import com.lqr.wechat.util.InputFocusHelper;
+import com.lqr.wechat.util.SimpleTextWatcher;
 
 import butterknife.Bind;
 
@@ -46,19 +46,13 @@ public class RegisterActivity extends BaseActivity<IRegisterAtView, RegisterAtPr
     @Bind(R.id.btnRegister)
     Button mBtnRegister;
 
-    TextWatcher watcher = new TextWatcher() {
-        @Override
-        public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-        }
+    TextWatcher watcher = new SimpleTextWatcher() {
 
         @Override
         public void onTextChanged(CharSequence s, int start, int before, int count) {
             mBtnRegister.setEnabled(canRegister());
         }
 
-        @Override
-        public void afterTextChanged(Editable s) {
-        }
     };
 
     @Override
@@ -68,34 +62,10 @@ public class RegisterActivity extends BaseActivity<IRegisterAtView, RegisterAtPr
         mEtPhone.addTextChangedListener(watcher);
         mEtVerifyCode.addTextChangedListener(watcher);
 
-        mEtNick.setOnFocusChangeListener((v, hasFocus) -> {
-            if (hasFocus) {
-                mVLineNick.setBackgroundColor(UIUtils.getColor(R.color.green0));
-            } else {
-                mVLineNick.setBackgroundColor(UIUtils.getColor(R.color.line));
-            }
-        });
-        mEtPwd.setOnFocusChangeListener((v, hasFocus) -> {
-            if (hasFocus) {
-                mVLinePwd.setBackgroundColor(UIUtils.getColor(R.color.green0));
-            } else {
-                mVLinePwd.setBackgroundColor(UIUtils.getColor(R.color.line));
-            }
-        });
-        mEtPhone.setOnFocusChangeListener((v, hasFocus) -> {
-            if (hasFocus) {
-                mVLinePhone.setBackgroundColor(UIUtils.getColor(R.color.green0));
-            } else {
-                mVLinePhone.setBackgroundColor(UIUtils.getColor(R.color.line));
-            }
-        });
-        mEtVerifyCode.setOnFocusChangeListener((v, hasFocus) -> {
-            if (hasFocus) {
-                mVLineVertifyCode.setBackgroundColor(UIUtils.getColor(R.color.green0));
-            } else {
-                mVLineVertifyCode.setBackgroundColor(UIUtils.getColor(R.color.line));
-            }
-        });
+        InputFocusHelper.bindUnderline(mEtNick, mVLineNick);
+        InputFocusHelper.bindUnderline(mEtPwd, mVLinePwd);
+        InputFocusHelper.bindUnderline(mEtPhone, mVLinePhone);
+        InputFocusHelper.bindUnderline(mEtVerifyCode, mVLineVertifyCode);
 
         mIvSeePwd.setOnClickListener(v -> {
 
