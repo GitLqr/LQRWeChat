@@ -20,16 +20,12 @@ import com.lqr.wechat.ui.activity.SettingActivity;
 import com.lqr.wechat.ui.base.BaseFragment;
 import com.lqr.wechat.ui.presenter.MeFgPresenter;
 import com.lqr.wechat.ui.view.IMeFgView;
-import com.lqr.wechat.util.LogUtils;
+import com.lqr.wechat.util.QrCodeHelper;
 import com.lqr.wechat.util.UIUtils;
 import com.lqr.wechat.widget.CustomDialog;
 
 import butterknife.Bind;
-import cn.bingoogolapple.qrcode.zxing.QRCodeEncoder;
 import io.rong.imlib.model.UserInfo;
-import rx.Observable;
-import rx.android.schedulers.AndroidSchedulers;
-import rx.schedulers.Schedulers;
 
 /**
  * @创建者 GitLqr
@@ -106,19 +102,12 @@ public class MeFragment extends BaseFragment<IMeFgView, MeFgPresenter> implement
             if (userInfo != null) {
                 Glide.with(getActivity()).load(userInfo.getPortraitUri()).centerCrop().into(ivHeader);
                 tvName.setText(userInfo.getName());
-                Observable.fromCallable(() -> QRCodeEncoder.syncEncodeQRCode(AppConst.QrCodeCommon.ADD + userInfo.getUserId(), UIUtils.dip2Px(100)))
-                        .subscribeOn(Schedulers.io())
-                        .observeOn(AndroidSchedulers.mainThread())
-                        .subscribe(bitmap -> ivCard.setImageBitmap(bitmap), this::loadQRCardError);
+                QrCodeHelper.setQRCode(ivCard, AppConst.QrCodeCommon.ADD + userInfo.getUserId());
             }
 
             mQrCardDialog = new CustomDialog(getActivity(), 300, 400, qrCardView, R.style.MyDialog);
         }
         mQrCardDialog.show();
-    }
-
-    private void loadQRCardError(Throwable throwable) {
-        LogUtils.sf(throwable.getLocalizedMessage());
     }
 
     private void registerBR() {

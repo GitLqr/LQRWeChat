@@ -16,17 +16,13 @@ import com.lqr.wechat.model.cache.UserCache;
 import com.lqr.wechat.ui.adapter.GroupPortraitAdapter;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
-import com.lqr.wechat.util.LogUtils;
+import com.lqr.wechat.util.QrCodeHelper;
 import com.lqr.wechat.util.UIUtils;
 
 import java.util.List;
 
 import butterknife.Bind;
-import cn.bingoogolapple.qrcode.zxing.QRCodeEncoder;
 import io.rong.imlib.model.UserInfo;
-import rx.Observable;
-import rx.android.schedulers.AndroidSchedulers;
-import rx.schedulers.Schedulers;
 
 import static com.lqr.wechat.R.id.ivCard;
 
@@ -84,14 +80,7 @@ public class QRCodeCardActivity extends BaseActivity {
     }
 
     private void setQRCode(String content) {
-        Observable.fromCallable(() -> QRCodeEncoder.syncEncodeQRCode(content, UIUtils.dip2Px(100)))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(bitmap -> mIvCard.setImageBitmap(bitmap), this::loadQRCardError);
-    }
-
-    private void loadQRCardError(Throwable throwable) {
-        LogUtils.sf(throwable.getLocalizedMessage());
+        QrCodeHelper.setQRCode(mIvCard, content);
     }
 
     @Override

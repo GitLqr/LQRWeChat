@@ -2,14 +2,9 @@ package com.lqr.wechat.ui.activity;
 
 import android.net.Uri;
 import android.text.TextUtils;
-import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import android.widget.ImageButton;
-import android.widget.PopupWindow;
 import android.widget.ProgressBar;
-import android.widget.TextView;
 
 import com.bm.library.PhotoView;
 import com.bumptech.glide.Glide;
@@ -24,8 +19,8 @@ import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
 import com.lqr.wechat.util.IOUtils;
 import com.lqr.wechat.util.LogUtils;
-import com.lqr.wechat.util.PopupWindowUtils;
 import com.lqr.wechat.util.UIUtils;
+import com.lqr.wechat.widget.BottomMenuPopup;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -52,8 +47,6 @@ public class ShowBigImageActivity extends BaseActivity {
     PhotoView mPv;
     @Bind(R.id.pb)
     ProgressBar mPb;
-    private FrameLayout mView;
-    private PopupWindow mPopupWindow;
 
     @Override
     public void init() {
@@ -105,34 +98,12 @@ public class ShowBigImageActivity extends BaseActivity {
     }
 
     private void showPopupMenu() {
-        if (mView == null) {
-            mView = new FrameLayout(this);
-            mView.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            mView.setBackgroundColor(UIUtils.getColor(R.color.white));
-
-            TextView tv = new TextView(this);
-            FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, UIUtils.dip2Px(45));
-            tv.setLayoutParams(params);
-            tv.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
-            tv.setPadding(UIUtils.dip2Px(20), 0, 0, 0);
-            tv.setTextColor(UIUtils.getColor(R.color.gray0));
-            tv.setTextSize(14);
-            tv.setText(UIUtils.getString(R.string.save_to_phone));
-            mView.addView(tv);
-
-            tv.setOnClickListener(v -> savePic());
-        }
-        mPopupWindow = PopupWindowUtils.getPopupWindowAtLocation(mView, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, getWindow().getDecorView().getRootView(), Gravity.BOTTOM, 0, 0);
-        mPopupWindow.setOnDismissListener(() -> PopupWindowUtils.makeWindowLight(ShowBigImageActivity.this));
-        PopupWindowUtils.makeWindowDark(ShowBigImageActivity.this);
+        new BottomMenuPopup(this)
+                .addItem(R.string.save_to_phone, this::savePic)
+                .show();
     }
 
     private void savePic() {
-        //Dismiss right away so the menu cannot trigger a second save while this one runs
-        if (mPopupWindow != null) {
-            mPopupWindow.dismiss();
-            mPopupWindow = null;
-        }
         Observable<Boolean> save;
         if (mUrl.startsWith("file")) {
             File file = new File(Uri.parse(mUrl).getPath());

@@ -4,15 +4,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Vibrator;
 import android.text.TextUtils;
-import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.PopupWindow;
-import android.widget.TextView;
 
 import com.lqr.imagepicker.ImagePicker;
 import com.lqr.imagepicker.bean.ImageItem;
@@ -31,8 +26,8 @@ import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.presenter.ScanAtPresenter;
 import com.lqr.wechat.ui.view.IScanAtView;
 import com.lqr.wechat.util.LogUtils;
-import com.lqr.wechat.util.PopupWindowUtils;
 import com.lqr.wechat.util.UIUtils;
+import com.lqr.wechat.widget.BottomMenuPopup;
 
 import java.util.ArrayList;
 
@@ -82,8 +77,6 @@ public class ScanActivity extends BaseActivity<IScanAtView, ScanAtPresenter> imp
     ImageView mIvFanyiNormal;
     @Bind(R.id.ivFanyiPress)
     ImageView mIvFanyiPress;
-    private FrameLayout mView;
-    private PopupWindow mPopupWindow;
 
     @Override
     public void initView() {
@@ -193,30 +186,12 @@ public class ScanActivity extends BaseActivity<IScanAtView, ScanAtPresenter> imp
     }
 
     private void showPopupMenu() {
-        if (mView == null) {
-            mView = new FrameLayout(this);
-            mView.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            mView.setBackgroundColor(UIUtils.getColor(R.color.white));
-
-            TextView tv = new TextView(this);
-            FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, UIUtils.dip2Px(45));
-            tv.setLayoutParams(params);
-            tv.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
-            tv.setPadding(UIUtils.dip2Px(20), 0, 0, 0);
-            tv.setTextColor(UIUtils.getColor(R.color.gray0));
-            tv.setTextSize(14);
-            tv.setText(UIUtils.getString(R.string.select_qr_code_from_ablum));
-            mView.addView(tv);
-
-            tv.setOnClickListener(v -> {
-                mPopupWindow.dismiss();
-                Intent intent = new Intent(ScanActivity.this, ImageGridActivity.class);
-                startActivityForResult(intent, AppConst.RequestCode.SCAN_IMAGE);
-            });
-        }
-        mPopupWindow = PopupWindowUtils.getPopupWindowAtLocation(mView, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, getWindow().getDecorView().getRootView(), Gravity.BOTTOM, 0, 0);
-        mPopupWindow.setOnDismissListener(() -> PopupWindowUtils.makeWindowLight(ScanActivity.this));
-        PopupWindowUtils.makeWindowDark(this);
+        new BottomMenuPopup(this)
+                .addItem(R.string.select_qr_code_from_ablum, () -> {
+                    Intent intent = new Intent(ScanActivity.this, ImageGridActivity.class);
+                    startActivityForResult(intent, AppConst.RequestCode.SCAN_IMAGE);
+                })
+                .show();
     }
 
     private void vibrate() {
