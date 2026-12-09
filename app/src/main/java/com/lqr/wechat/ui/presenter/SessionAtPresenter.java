@@ -154,21 +154,12 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
 
                         @Override
                         public void onStop(Uri var1) {
-                            if (ivAudio != null && ivAudio.getBackground() instanceof AnimationDrawable) {
-                                AnimationDrawable animation = (AnimationDrawable) ivAudio.getBackground();
-                                animation.stop();
-                                animation.selectDrawable(0);
-                            }
-
+                            stopAudioAnimation(ivAudio);
                         }
 
                         @Override
                         public void onComplete(Uri var1) {
-                            if (ivAudio != null && ivAudio.getBackground() instanceof AnimationDrawable) {
-                                AnimationDrawable animation = (AnimationDrawable) ivAudio.getBackground();
-                                animation.stop();
-                                animation.selectDrawable(0);
-                            }
+                            stopAudioAnimation(ivAudio);
                         }
                     });
                 } else if (content instanceof RedPacketMessage) {
@@ -279,7 +270,7 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
         });
     }
 
-    private void updateMessageStatus(int messageId) {
+    private void updateMessageStatusById(int messageId) {
         RongIMClient.getInstance().getMessage(messageId, new RongIMClient.ResultCallback<Message>() {
             @Override
             public void onSuccess(Message message) {
@@ -293,6 +284,47 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
         });
     }
 
+    private void appendMessage(Message message) {
+        if (message == null) {
+            return;
+        }
+        mAdapter.addLastItem(message);
+        rvMoveToBottom();
+    }
+
+    private void updateProgress(Message message, int progress) {
+        if (message == null) {
+            return;
+        }
+        message.setExtra(progress + "");
+        updateMessageStatus(message);
+    }
+
+    private void stopAudioAnimation(ImageView ivAudio) {
+        if (ivAudio != null && ivAudio.getBackground() instanceof AnimationDrawable) {
+            AnimationDrawable animation = (AnimationDrawable) ivAudio.getBackground();
+            animation.stop();
+            animation.selectDrawable(0);
+        }
+    }
+
+    private final IRongCallback.ISendMessageCallback mSendMessageCallback = new IRongCallback.ISendMessageCallback() {
+        @Override
+        public void onAttached(Message message) {
+            appendMessage(message);
+        }
+
+        @Override
+        public void onSuccess(Message message) {
+            updateMessageStatus(message);
+        }
+
+        @Override
+        public void onError(Message message, RongIMClient.ErrorCode errorCode) {
+            updateMessageStatus(message);
+        }
+    };
+
     public void sendTextMsg() {
         sendTextMsg(getView().getEtContent().getText().toString());
         getView().getEtContent().setText("");
@@ -303,18 +335,17 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
                 new RongIMClient.SendMessageCallback() {// 发送消息的回调
                     @Override
                     public void onError(Integer integer, RongIMClient.ErrorCode errorCode) {
-                        updateMessageStatus(integer);
+                        updateMessageStatusById(integer);
                     }
 
                     @Override
                     public void onSuccess(Integer integer) {
-                        updateMessageStatus(integer);
+                        updateMessageStatusById(integer);
                     }
                 }, new RongIMClient.ResultCallback<Message>() {//消息存库的回调，可用于获取消息实体
                     @Override
                     public void onSuccess(Message message) {
-                        mAdapter.addLastItem(message);
-                        rvMoveToBottom();
+                        appendMessage(message);
                     }
 
                     @Override
@@ -331,8 +362,7 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
                     @Override
                     public void onAttached(Message message) {
                         //保存数据库成功
-                        mAdapter.addLastItem(message);
-                        rvMoveToBottom();
+                        appendMessage(message);
                     }
 
                     @Override
@@ -350,8 +380,7 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
                     @Override
                     public void onProgress(Message message, int progress) {
                         //发送进度
-                        message.setExtra(progress + "");
-                        updateMessageStatus(message);
+                        updateProgress(message, progress);
                     }
                 });
     }
@@ -368,8 +397,7 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
             @Override
             public void onProgress(Message message, int progress) {
                 //发送进度
-                message.setExtra(progress + "");
-                updateMessageStatus(message);
+                updateProgress(message, progress);
             }
 
             @Override
@@ -380,8 +408,7 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
             @Override
             public void onAttached(Message message) {
                 //保存数据库成功
-                mAdapter.addLastItem(message);
-                rvMoveToBottom();
+                appendMessage(message);
             }
 
             @Override
@@ -400,26 +427,7 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
 
     public void sendLocationMessage(LocationData locationData) {
         LocationMessage message = LocationMessage.obtain(locationData.getLat(), locationData.getLng(), locationData.getPoi(), Uri.parse(locationData.getImgUrl()));
-        RongIMClient.getInstance().sendLocationMessage(Message.obtain(mSessionId, mConversationType, message), mPushCotent, mPushData, new IRongCallback.ISendMessageCallback() {
-            @Override
-            public void onAttached(Message message) {
-                //保存数据库成功
-                mAdapter.addLastItem(message);
-                rvMoveToBottom();
-            }
-
-            @Override
-            public void onSuccess(Message message) {
-                //发送成功
-                updateMessageStatus(message);
-            }
-
-            @Override
-            public void onError(Message message, RongIMClient.ErrorCode errorCode) {
-                //发送失败
-                updateMessageStatus(message);
-            }
-        });
+        RongIMClient.getInstance().sendLocationMessage(Message.obtain(mSessionId, mConversationType, message), mPushCotent, mPushData, mSendMessageCallback);
     }
 
     public void sendAudioFile(Uri audioPath, int duration) {
@@ -430,26 +438,7 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
                 return;
             }
             VoiceMessage voiceMessage = VoiceMessage.obtain(audioPath, duration);
-            RongIMClient.getInstance().sendMessage(Message.obtain(mSessionId, mConversationType, voiceMessage), mPushCotent, mPushData, new IRongCallback.ISendMessageCallback() {
-                @Override
-                public void onAttached(Message message) {
-                    //保存数据库成功
-                    mAdapter.addLastItem(message);
-                    rvMoveToBottom();
-                }
-
-                @Override
-                public void onSuccess(Message message) {
-                    //发送成功
-                    updateMessageStatus(message);
-                }
-
-                @Override
-                public void onError(Message message, RongIMClient.ErrorCode errorCode) {
-                    //发送失败
-                    updateMessageStatus(message);
-                }
-            });
+            RongIMClient.getInstance().sendMessage(Message.obtain(mSessionId, mConversationType, voiceMessage), mPushCotent, mPushData, mSendMessageCallback);
         }
     }
 
@@ -474,26 +463,7 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
         @Override
         public void onSendPacketSuccess(RedPacketInfo redPacketInfo) {
             RedPacketMessage rpMsg = RedPacketMessage.obtain(redPacketInfo.redPacketId, redPacketInfo.fromNickName, redPacketInfo.redPacketType, redPacketInfo.redPacketGreeting);
-            RongIMClient.getInstance().sendMessage(Message.obtain(mSessionId, mConversationType, rpMsg), mPushCotent, mPushData, new IRongCallback.ISendMessageCallback() {
-                @Override
-                public void onAttached(Message message) {
-                    //保存数据库成功
-                    mAdapter.addLastItem(message);
-                    rvMoveToBottom();
-                }
-
-                @Override
-                public void onSuccess(Message message) {
-                    //发送成功
-                    updateMessageStatus(message);
-                }
-
-                @Override
-                public void onError(Message message, RongIMClient.ErrorCode errorCode) {
-                    //发送失败
-                    updateMessageStatus(message);
-                }
-            });
+            RongIMClient.getInstance().sendMessage(Message.obtain(mSessionId, mConversationType, rpMsg), mPushCotent, mPushData, mSendMessageCallback);
         }
     };
 
@@ -508,8 +478,7 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
             @Override
             public void onProgress(Message message, int progress) {
                 //发送进度
-                message.setExtra(progress + "");
-                updateMessageStatus(message);
+                updateProgress(message, progress);
             }
 
             @Override
