@@ -8,9 +8,7 @@ import rx.subscriptions.CompositeSubscription;
 
 public class BasePresenter<V> {
 
-    /*================== 以下是网络请求接口 ==================*/
-
-    public BaseActivity mContext;
+    protected final BaseActivity mContext;
 
     public BasePresenter(BaseActivity context) {
         mContext = context;

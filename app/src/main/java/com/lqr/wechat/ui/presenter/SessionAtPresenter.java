@@ -21,8 +21,8 @@ import com.lqr.wechat.model.message.RedPacketMessage;
 import com.lqr.wechat.ui.activity.SessionActivity;
 import com.lqr.wechat.ui.activity.ShowBigImageActivity;
 import com.lqr.wechat.ui.adapter.SessionAdapter;
-import com.lqr.wechat.ui.base.BaseFragmentActivity;
-import com.lqr.wechat.ui.base.BaseFragmentPresenter;
+import com.lqr.wechat.ui.base.BaseActivity;
+import com.lqr.wechat.ui.base.BasePresenter;
 import com.lqr.wechat.ui.view.ISessionAtView;
 import com.lqr.wechat.util.FileOpenUtils;
 import com.lqr.wechat.util.LogUtils;
@@ -57,7 +57,7 @@ import rx.android.schedulers.AndroidSchedulers;
 import rx.schedulers.Schedulers;
 
 
-public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
+public class SessionAtPresenter extends BasePresenter<ISessionAtView> {
 
     public Conversation.ConversationType mConversationType;
     private String mSessionId;
@@ -69,7 +69,7 @@ public class SessionAtPresenter extends BaseFragmentPresenter<ISessionAtView> {
     private SessionAdapter mAdapter;
     private CustomDialog mSessionMenuDialog;
 
-    public SessionAtPresenter(BaseFragmentActivity context, String sessionId, Conversation.ConversationType conversationType) {
+    public SessionAtPresenter(BaseActivity context, String sessionId, Conversation.ConversationType conversationType) {
         super(context);
         mSessionId = sessionId;
         mConversationType = conversationType;
