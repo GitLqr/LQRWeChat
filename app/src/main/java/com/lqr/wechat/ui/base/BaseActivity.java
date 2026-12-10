@@ -36,20 +36,18 @@ public abstract class BaseActivity<V, T extends BasePresenter<V>> extends AppCom
     //以下是所有Activity中可能会出现的控件
     @Bind(R.id.appBar)
     protected AppBarLayout mAppBar;
-    //    @Bind(R.id.toolbar)
-    //    protected Toolbar mToolbar;
     @Bind(R.id.flToolbar)
-    public FrameLayout mToolbar;
+    protected FrameLayout mToolbar;
     @Bind(R.id.ivToolbarNavigation)
-    public ImageView mToolbarNavigation;
+    protected ImageView mToolbarNavigation;
     @Bind(R.id.vToolbarDivision)
-    public View mToolbarDivision;
+    protected View mToolbarDivision;
     @Bind(R.id.llToolbarTitle)
-    public AutoLinearLayout mLlToolbarTitle;
+    protected AutoLinearLayout mLlToolbarTitle;
     @Bind(R.id.tvToolbarTitle)
-    public TextView mToolbarTitle;
+    protected TextView mToolbarTitle;
     @Bind(R.id.tvToolbarSubTitle)
-    public TextView mToolbarSubTitle;
+    protected TextView mToolbarSubTitle;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -92,18 +90,6 @@ public abstract class BaseActivity<V, T extends BasePresenter<V>> extends AppCom
         if (mAppBar != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             mAppBar.setElevation(getResources().getDimension(R.dimen.toolbar_elevation));
         }
-
-        //如果界面中有使用toolbar，则使用toolbar替代actionbar
-        //默认不是使用NoActionBar主题，所以如果需要使用Toolbar，需要自定义NoActionBar主题后，在AndroidManifest.xml中对指定Activity设置theme
-//        if (mToolbar != null) {
-//            setSupportActionBar(mToolbar);
-//            if (isToolbarCanBack()) {
-//                ActionBar actionBar = getSupportActionBar();
-//                if (actionBar != null) {
-//                    actionBar.setDisplayHomeAsUpEnabled(true);
-//                }
-//            }
-//        }
 
         mToolbarNavigation.setVisibility(isToolbarCanBack() ? View.VISIBLE : View.GONE);
         mToolbarDivision.setVisibility(isToolbarCanBack() ? View.VISIBLE : View.GONE);
@@ -262,6 +248,10 @@ public abstract class BaseActivity<V, T extends BasePresenter<V>> extends AppCom
     public void setToolbarSubTitle(String subTitle) {
         mToolbarSubTitle.setText(subTitle);
         mToolbarSubTitle.setVisibility(subTitle.length() > 0 ? View.VISIBLE : View.GONE);
+    }
+
+    public void setToolbarTitleVisible(boolean visible) {
+        mToolbarTitle.setVisibility(visible ? View.VISIBLE : View.GONE);
     }
 
 }

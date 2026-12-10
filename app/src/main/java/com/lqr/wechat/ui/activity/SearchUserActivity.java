@@ -34,7 +34,7 @@ public class SearchUserActivity extends BaseActivity<ISearchUserAtView, SearchUs
 
     @Override
     public void initView() {
-        mToolbarTitle.setVisibility(View.GONE);
+        setToolbarTitleVisible(false);
         mLlToolbarSearch.setVisibility(View.VISIBLE);
     }
 

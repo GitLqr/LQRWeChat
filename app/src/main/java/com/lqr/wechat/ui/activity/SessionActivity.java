@@ -35,7 +35,7 @@ import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Groups;
 import com.lqr.wechat.manager.BroadcastManager;
 import com.lqr.wechat.model.data.LocationData;
-import com.lqr.wechat.ui.base.BaseFragmentActivity;
+import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.presenter.SessionAtPresenter;
 import com.lqr.wechat.ui.view.ISessionAtView;
 import com.lqr.wechat.util.ImageUtils;
@@ -63,7 +63,7 @@ import io.rong.message.VoiceMessage;
  * @创建者 GitLqr
  * @描述 会话界面（单聊、群聊）
  */
-public class SessionActivity extends BaseFragmentActivity<ISessionAtView, SessionAtPresenter> implements ISessionAtView, IEmotionSelectedListener, BGARefreshLayout.BGARefreshLayoutDelegate {
+public class SessionActivity extends BaseActivity<ISessionAtView, SessionAtPresenter> implements ISessionAtView, IEmotionSelectedListener, BGARefreshLayout.BGARefreshLayoutDelegate {
 
     public final static int SESSION_TYPE_PRIVATE = 1;
     public final static int SESSION_TYPE_GROUP = 2;
