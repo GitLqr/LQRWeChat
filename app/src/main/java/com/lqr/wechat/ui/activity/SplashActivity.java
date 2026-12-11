@@ -10,8 +10,7 @@ import com.jaeger.library.StatusBarUtil;
 import com.lqr.wechat.R;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.model.cache.UserCache;
-import com.lqr.wechat.ui.base.BaseActivity;
-import com.lqr.wechat.ui.base.BasePresenter;
+import com.lqr.wechat.ui.base.SimpleActivity;
 import com.lqr.wechat.util.UIUtils;
 
 import butterknife.Bind;
@@ -21,7 +20,7 @@ import kr.co.namee.permissiongen.PermissionGen;
  * @创建者 GitLqr
  * @描述 微信闪屏页
  */
-public class SplashActivity extends BaseActivity {
+public class SplashActivity extends SimpleActivity {
 
     @Bind(R.id.rlButton)
     RelativeLayout mRlButton;
@@ -72,11 +71,6 @@ public class SplashActivity extends BaseActivity {
             jumpToActivity(RegisterActivity.class);
             finish();
         });
-    }
-
-    @Override
-    protected BasePresenter createPresenter() {
-        return null;
     }
 
     @Override

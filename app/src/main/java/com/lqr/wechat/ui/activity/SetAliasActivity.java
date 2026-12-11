@@ -15,8 +15,7 @@ import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Friend;
 import com.lqr.wechat.manager.BroadcastManager;
 import com.lqr.wechat.model.response.BaseResponse;
-import com.lqr.wechat.ui.base.BaseActivity;
-import com.lqr.wechat.ui.base.BasePresenter;
+import com.lqr.wechat.ui.base.SimpleActivity;
 import com.lqr.wechat.util.PinyinUtils;
 import com.lqr.wechat.util.SimpleTextWatcher;
 import com.lqr.wechat.util.UIUtils;
@@ -28,7 +27,7 @@ import butterknife.Bind;
  * @描述 设备备注界面
  */
 
-public class SetAliasActivity extends BaseActivity {
+public class SetAliasActivity extends SimpleActivity {
 
     private String mFriendId;
     private Friend mFriend;
@@ -102,11 +101,6 @@ public class SetAliasActivity extends BaseActivity {
                         }
                     });
         });
-    }
-
-    @Override
-    protected BasePresenter createPresenter() {
-        return null;
     }
 
     @Override

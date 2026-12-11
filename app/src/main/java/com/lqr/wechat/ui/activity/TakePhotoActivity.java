@@ -11,8 +11,7 @@ import com.cjt2325.cameralibrary.JCameraView;
 import com.lqr.wechat.R;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.app.IntentKeys;
-import com.lqr.wechat.ui.base.BaseActivity;
-import com.lqr.wechat.ui.base.BasePresenter;
+import com.lqr.wechat.ui.base.SimpleActivity;
 import com.lqr.wechat.util.IOUtils;
 import com.lqr.wechat.util.LogUtils;
 import com.lqr.wechat.util.UIUtils;
@@ -30,7 +29,7 @@ import kr.co.namee.permissiongen.PermissionSuccess;
  * @创建者 GitLqr
  * @描述 拍照界面
  */
-public class TakePhotoActivity extends BaseActivity {
+public class TakePhotoActivity extends SimpleActivity {
 
 
     private JCameraView mJCameraView;
@@ -120,11 +119,6 @@ public class TakePhotoActivity extends BaseActivity {
         super.onPause();
         if (mJCameraView != null)
             mJCameraView.onPause();
-    }
-
-    @Override
-    protected BasePresenter createPresenter() {
-        return null;
     }
 
     @Override

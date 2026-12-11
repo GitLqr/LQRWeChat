@@ -17,8 +17,7 @@ import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.GroupMember;
 import com.lqr.wechat.model.cache.UserCache;
-import com.lqr.wechat.ui.base.BaseActivity;
-import com.lqr.wechat.ui.base.BasePresenter;
+import com.lqr.wechat.ui.base.SimpleActivity;
 import com.lqr.wechat.util.UIUtils;
 
 import java.util.ArrayList;
@@ -32,7 +31,7 @@ import io.rong.imlib.model.UserInfo;
  * @描述 移出群成员界面(该界面简单就不使用mvp了)
  */
 
-public class RemoveGroupMemberActivity extends BaseActivity {
+public class RemoveGroupMemberActivity extends SimpleActivity {
 
     private String mGroupId;
     private List<GroupMember> mData = new ArrayList<>();
@@ -132,11 +131,6 @@ public class RemoveGroupMemberActivity extends BaseActivity {
         } else {
             mAdapter.notifyDataSetChangedWrapper();
         }
-    }
-
-    @Override
-    protected BasePresenter createPresenter() {
-        return null;
     }
 
     @Override

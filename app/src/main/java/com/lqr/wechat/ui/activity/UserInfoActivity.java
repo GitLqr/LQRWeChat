@@ -26,8 +26,7 @@ import com.lqr.wechat.db.model.Friend;
 import com.lqr.wechat.manager.BroadcastManager;
 import com.lqr.wechat.model.cache.UserCache;
 import com.lqr.wechat.model.message.DeleteContactMessage;
-import com.lqr.wechat.ui.base.BaseActivity;
-import com.lqr.wechat.ui.base.BasePresenter;
+import com.lqr.wechat.ui.base.SimpleActivity;
 import com.lqr.wechat.util.LogUtils;
 import com.lqr.wechat.util.UIUtils;
 
@@ -43,7 +42,7 @@ import rx.schedulers.Schedulers;
  * @创建者 GitLqr
  * @描述 用户信息界面
  */
-public class UserInfoActivity extends BaseActivity {
+public class UserInfoActivity extends SimpleActivity {
 
     public static void start(Context context, UserInfo userInfo) {
         Intent intent = new Intent(context, UserInfoActivity.class);
@@ -287,11 +286,6 @@ public class UserInfoActivity extends BaseActivity {
 
     private void unRegisterBR() {
         BroadcastManager.getInstance(this).unregister(AppConst.CHANGE_INFO_FOR_USER_INFO);
-    }
-
-    @Override
-    protected BasePresenter createPresenter() {
-        return null;
     }
 
     @Override

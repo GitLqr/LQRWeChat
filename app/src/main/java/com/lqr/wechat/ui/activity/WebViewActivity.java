@@ -15,8 +15,7 @@ import android.widget.ImageButton;
 
 import com.lqr.wechat.R;
 import com.lqr.wechat.app.IntentKeys;
-import com.lqr.wechat.ui.base.BaseActivity;
-import com.lqr.wechat.ui.base.BasePresenter;
+import com.lqr.wechat.ui.base.SimpleActivity;
 import com.lqr.wechat.widget.ProgressWebView;
 
 import butterknife.Bind;
@@ -27,7 +26,7 @@ import cn.sharesdk.onekeyshare.OnekeyShare;
  * @创建者 GitLqr
  * @描述 内置浏览器界面
  */
-public class WebViewActivity extends BaseActivity {
+public class WebViewActivity extends SimpleActivity {
 
     public static void start(Context context, String url) {
         Intent intent = new Intent(context, WebViewActivity.class);
@@ -98,11 +97,6 @@ public class WebViewActivity extends BaseActivity {
     @Override
     public void initListener() {
         mIbToolbarMore.setOnClickListener(v -> showShare());
-    }
-
-    @Override
-    protected BasePresenter createPresenter() {
-        return null;
     }
 
     @Override

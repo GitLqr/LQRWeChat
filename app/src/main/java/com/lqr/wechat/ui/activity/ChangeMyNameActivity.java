@@ -14,8 +14,7 @@ import com.lqr.wechat.db.model.Friend;
 import com.lqr.wechat.manager.BroadcastManager;
 import com.lqr.wechat.model.cache.UserCache;
 import com.lqr.wechat.model.response.BaseResponse;
-import com.lqr.wechat.ui.base.BaseActivity;
-import com.lqr.wechat.ui.base.BasePresenter;
+import com.lqr.wechat.ui.base.SimpleActivity;
 import com.lqr.wechat.util.SimpleTextWatcher;
 import com.lqr.wechat.util.UIUtils;
 
@@ -26,7 +25,7 @@ import io.rong.imlib.model.UserInfo;
  * @创建者 GitLqr
  * @描述 更改名字界面
  */
-public class ChangeMyNameActivity extends BaseActivity {
+public class ChangeMyNameActivity extends SimpleActivity {
 
     @Bind(R.id.btnToolbarSend)
     Button mBtnToolbarSend;
@@ -82,11 +81,6 @@ public class ChangeMyNameActivity extends BaseActivity {
                         return UIUtils.getString(R.string.change_fail);
                     }
                 });
-    }
-
-    @Override
-    protected BasePresenter createPresenter() {
-        return null;
     }
 
     @Override

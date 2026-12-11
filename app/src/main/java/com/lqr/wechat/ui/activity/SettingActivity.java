@@ -8,8 +8,7 @@ import com.lqr.wechat.api.ApiRetrofit;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.app.MyApp;
 import com.lqr.wechat.model.cache.UserCache;
-import com.lqr.wechat.ui.base.BaseActivity;
-import com.lqr.wechat.ui.base.BasePresenter;
+import com.lqr.wechat.ui.base.SimpleActivity;
 import com.lqr.wechat.widget.CustomDialog;
 
 import butterknife.Bind;
@@ -19,7 +18,7 @@ import io.rong.imlib.RongIMClient;
  * @创建者 GitLqr
  * @描述 设置界面
  */
-public class SettingActivity extends BaseActivity {
+public class SettingActivity extends SimpleActivity {
 
     private View mExitView;
 
@@ -55,11 +54,6 @@ public class SettingActivity extends BaseActivity {
             }
             mExitDialog.show();
         });
-    }
-
-    @Override
-    protected BasePresenter createPresenter() {
-        return null;
     }
 
     @Override

@@ -15,8 +15,7 @@ import com.lqr.wechat.R;
 import com.lqr.wechat.api.ApiRetrofit;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.app.IntentKeys;
-import com.lqr.wechat.ui.base.BaseActivity;
-import com.lqr.wechat.ui.base.BasePresenter;
+import com.lqr.wechat.ui.base.SimpleActivity;
 import com.lqr.wechat.util.IOUtils;
 import com.lqr.wechat.util.LogUtils;
 import com.lqr.wechat.util.UIUtils;
@@ -37,7 +36,7 @@ import rx.schedulers.Schedulers;
  * @创建者 GitLqr
  * @描述 查看头像
  */
-public class ShowBigImageActivity extends BaseActivity {
+public class ShowBigImageActivity extends SimpleActivity {
 
     private String mUrl;
 
@@ -85,11 +84,6 @@ public class ShowBigImageActivity extends BaseActivity {
     @Override
     public void initListener() {
         mIbToolbarMore.setOnClickListener(v -> showPopupMenu());
-    }
-
-    @Override
-    protected BasePresenter createPresenter() {
-        return null;
     }
 
     @Override

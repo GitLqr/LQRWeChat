@@ -14,8 +14,7 @@ import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.GroupMember;
 import com.lqr.wechat.model.cache.UserCache;
 import com.lqr.wechat.ui.adapter.GroupPortraitAdapter;
-import com.lqr.wechat.ui.base.BaseActivity;
-import com.lqr.wechat.ui.base.BasePresenter;
+import com.lqr.wechat.ui.base.SimpleActivity;
 import com.lqr.wechat.util.QrCodeHelper;
 import com.lqr.wechat.util.UIUtils;
 
@@ -26,7 +25,7 @@ import io.rong.imlib.model.UserInfo;
 
 import static com.lqr.wechat.R.id.ivCard;
 
-public class QRCodeCardActivity extends BaseActivity {
+public class QRCodeCardActivity extends SimpleActivity {
 
     private UserInfo mUserInfo;
     private String mGroupId;
@@ -81,11 +80,6 @@ public class QRCodeCardActivity extends BaseActivity {
 
     private void setQRCode(String content) {
         QrCodeHelper.setQRCode(mIvCard, content);
-    }
-
-    @Override
-    protected BasePresenter createPresenter() {
-        return null;
     }
 
     @Override

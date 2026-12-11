@@ -16,8 +16,7 @@ import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Groups;
 import com.lqr.wechat.manager.BroadcastManager;
 import com.lqr.wechat.model.response.BaseResponse;
-import com.lqr.wechat.ui.base.BaseActivity;
-import com.lqr.wechat.ui.base.BasePresenter;
+import com.lqr.wechat.ui.base.SimpleActivity;
 import com.lqr.wechat.util.SimpleTextWatcher;
 import com.lqr.wechat.util.UIUtils;
 
@@ -30,7 +29,7 @@ import rx.schedulers.Schedulers;
  * @创建者 GitLqr
  * @描述 设置群名称界面
  */
-public class SetGroupNameActivity extends BaseActivity {
+public class SetGroupNameActivity extends SimpleActivity {
 
     private String mGroupId;
 
@@ -106,11 +105,6 @@ public class SetGroupNameActivity extends BaseActivity {
                         });
             }
         });
-    }
-
-    @Override
-    protected BasePresenter createPresenter() {
-        return null;
     }
 
     @Override
