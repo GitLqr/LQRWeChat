@@ -6,17 +6,12 @@ import android.widget.Button;
 import android.widget.EditText;
 
 import com.lqr.wechat.R;
-import com.lqr.wechat.api.ApiRetrofit;
-import com.lqr.wechat.api.BaseSubscriber;
-import com.lqr.wechat.api.RxSchedulers;
-import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Friend;
-import com.lqr.wechat.manager.BroadcastManager;
-import com.lqr.wechat.model.response.BaseResponse;
-import com.lqr.wechat.ui.base.SimpleActivity;
-import com.lqr.wechat.util.PinyinUtils;
+import com.lqr.wechat.ui.base.BaseActivity;
+import com.lqr.wechat.ui.presenter.SetAliasAtPresenter;
+import com.lqr.wechat.ui.view.ISetAliasAtView;
 import com.lqr.wechat.util.SimpleTextWatcher;
 import com.lqr.wechat.util.UIUtils;
 
@@ -27,7 +22,7 @@ import butterknife.Bind;
  * @描述 设备备注界面
  */
 
-public class SetAliasActivity extends SimpleActivity {
+public class SetAliasActivity extends BaseActivity<ISetAliasAtView, SetAliasAtPresenter> implements ISetAliasAtView {
 
     private String mFriendId;
     private Friend mFriend;
@@ -72,35 +67,17 @@ public class SetAliasActivity extends SimpleActivity {
 
         });
 
-        mBtnToolbarSend.setOnClickListener(v -> {
-            String displayName = mEtAlias.getText().toString().trim();
-            if (TextUtils.isEmpty(displayName)) {
-                UIUtils.showToast(UIUtils.getString(R.string.alias_no_empty));
-                return;
-            }
+        mBtnToolbarSend.setOnClickListener(v -> mPresenter.setAlias());
+    }
 
-            showWaitingDialog(UIUtils.getString(R.string.please_wait));
-            ApiRetrofit.getInstance().setFriendDisplayName(mFriendId, displayName)
-                    .compose(RxSchedulers.<BaseResponse<Void>>checkCode())
-                    .compose(RxSchedulers.<BaseResponse<Void>>io_main())
-                    .subscribe(new BaseSubscriber<BaseResponse<Void>>(response -> {
-                        UIUtils.showToast(UIUtils.getString(R.string.change_success));
+    @Override
+    public String getAlias() {
+        return mEtAlias.getText().toString().trim();
+    }
 
-                        //更新本地好友数据库
-                        mFriend.setDisplayName(displayName);
-                        mFriend.setDisplayNameSpelling(PinyinUtils.getPinyin(displayName));
-                        DBManager.getInstance().saveOrUpdateFriend(mFriend);
-                        BroadcastManager.getInstance(SetAliasActivity.this).sendBroadcast(AppConst.UPDATE_FRIEND);
-                        BroadcastManager.getInstance(SetAliasActivity.this).sendBroadcast(AppConst.CHANGE_INFO_FOR_USER_INFO);
-
-                        finish();
-                    }, this::hideWaitingDialog) {
-                        @Override
-                        protected String resolveMessage(Throwable e) {
-                            return UIUtils.getString(R.string.change_fail);
-                        }
-                    });
-        });
+    @Override
+    protected SetAliasAtPresenter createPresenter() {
+        return new SetAliasAtPresenter(this, mFriendId);
     }
 
     @Override

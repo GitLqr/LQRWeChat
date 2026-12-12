@@ -5,16 +5,11 @@ import android.widget.Button;
 import android.widget.EditText;
 
 import com.lqr.wechat.R;
-import com.lqr.wechat.api.ApiRetrofit;
-import com.lqr.wechat.api.BaseSubscriber;
-import com.lqr.wechat.api.RxSchedulers;
-import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.db.DBManager;
-import com.lqr.wechat.db.model.Friend;
-import com.lqr.wechat.manager.BroadcastManager;
 import com.lqr.wechat.model.cache.UserCache;
-import com.lqr.wechat.model.response.BaseResponse;
-import com.lqr.wechat.ui.base.SimpleActivity;
+import com.lqr.wechat.ui.base.BaseActivity;
+import com.lqr.wechat.ui.presenter.ChangeMyNameAtPresenter;
+import com.lqr.wechat.ui.view.IChangeMyNameAtView;
 import com.lqr.wechat.util.SimpleTextWatcher;
 import com.lqr.wechat.util.UIUtils;
 
@@ -25,7 +20,7 @@ import io.rong.imlib.model.UserInfo;
  * @创建者 GitLqr
  * @描述 更改名字界面
  */
-public class ChangeMyNameActivity extends SimpleActivity {
+public class ChangeMyNameActivity extends BaseActivity<IChangeMyNameAtView, ChangeMyNameAtPresenter> implements IChangeMyNameAtView {
 
     @Bind(R.id.btnToolbarSend)
     Button mBtnToolbarSend;
@@ -44,7 +39,7 @@ public class ChangeMyNameActivity extends SimpleActivity {
 
     @Override
     public void initListener() {
-        mBtnToolbarSend.setOnClickListener(v -> changeMyName());
+        mBtnToolbarSend.setOnClickListener(v -> mPresenter.changeMyName());
         mEtName.addTextChangedListener(new SimpleTextWatcher() {
 
             @Override
@@ -59,28 +54,14 @@ public class ChangeMyNameActivity extends SimpleActivity {
         });
     }
 
-    private void changeMyName() {
-        showWaitingDialog(UIUtils.getString(R.string.please_wait));
-        String nickName = mEtName.getText().toString().trim();
-        ApiRetrofit.getInstance().setName(nickName)
-                .compose(RxSchedulers.<BaseResponse<Void>>checkCode())
-                .compose(RxSchedulers.<BaseResponse<Void>>io_main())
-                .subscribe(new BaseSubscriber<BaseResponse<Void>>(response -> {
-                    Friend friend = DBManager.getInstance().getFriendById(UserCache.getId());
-                    if (friend != null) {
-                        friend.setName(nickName);
-                        friend.setDisplayName(nickName);
-                        DBManager.getInstance().saveOrUpdateFriend(friend);
-                        BroadcastManager.getInstance(ChangeMyNameActivity.this).sendBroadcast(AppConst.CHANGE_INFO_FOR_ME);
-                        BroadcastManager.getInstance(ChangeMyNameActivity.this).sendBroadcast(AppConst.CHANGE_INFO_FOR_CHANGE_NAME);
-                    }
-                    finish();
-                }, this::hideWaitingDialog) {
-                    @Override
-                    protected String resolveMessage(Throwable e) {
-                        return UIUtils.getString(R.string.change_fail);
-                    }
-                });
+    @Override
+    public String getName() {
+        return mEtName.getText().toString().trim();
+    }
+
+    @Override
+    protected ChangeMyNameAtPresenter createPresenter() {
+        return new ChangeMyNameAtPresenter(this);
     }
 
     @Override

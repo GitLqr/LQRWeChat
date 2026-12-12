@@ -1,22 +1,17 @@
 package com.lqr.wechat.ui.activity;
 
-import android.content.Intent;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 
 import com.lqr.wechat.R;
-import com.lqr.wechat.api.ApiRetrofit;
-import com.lqr.wechat.api.BaseSubscriber;
-import com.lqr.wechat.api.RxSchedulers;
-import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Groups;
-import com.lqr.wechat.manager.BroadcastManager;
-import com.lqr.wechat.model.response.BaseResponse;
-import com.lqr.wechat.ui.base.SimpleActivity;
+import com.lqr.wechat.ui.base.BaseActivity;
+import com.lqr.wechat.ui.presenter.SetGroupNameAtPresenter;
+import com.lqr.wechat.ui.view.ISetGroupNameAtView;
 import com.lqr.wechat.util.SimpleTextWatcher;
 import com.lqr.wechat.util.UIUtils;
 
@@ -29,7 +24,7 @@ import rx.schedulers.Schedulers;
  * @创建者 GitLqr
  * @描述 设置群名称界面
  */
-public class SetGroupNameActivity extends SimpleActivity {
+public class SetGroupNameActivity extends BaseActivity<ISetGroupNameAtView, SetGroupNameAtPresenter> implements ISetGroupNameAtView {
 
     private String mGroupId;
 
@@ -77,34 +72,17 @@ public class SetGroupNameActivity extends SimpleActivity {
             }
 
         });
-        mBtnToolbarSend.setOnClickListener(v -> {
-            String groupName = mEtName.getText().toString().trim();
-            if (!TextUtils.isEmpty(groupName)) {
-                showWaitingDialog(UIUtils.getString(R.string.please_wait));
-                ApiRetrofit.getInstance().setGroupName(mGroupId, groupName)
-                        .compose(RxSchedulers.<BaseResponse<Void>>checkCode())
-                        .compose(RxSchedulers.<BaseResponse<Void>>io_main())
-                        .subscribe(new BaseSubscriber<BaseResponse<Void>>(response -> {
-                            Groups groups = DBManager.getInstance().getGroupsById(mGroupId);
-                            if (groups != null) {
-                                groups.setName(groupName);
-                                groups.saveOrUpdate("groupid=?", groups.getGroupId());
-                            }
-                            BroadcastManager.getInstance(SetGroupNameActivity.this).sendBroadcast(AppConst.UPDATE_CONVERSATIONS);
-                            BroadcastManager.getInstance(SetGroupNameActivity.this).sendBroadcast(AppConst.UPDATE_CURRENT_SESSION_NAME);
-                            UIUtils.showToast(UIUtils.getString(R.string.set_success));
-                            Intent data = new Intent();
-                            data.putExtra(IntentKeys.GROUP_NAME, groupName);
-                            setResult(RESULT_OK, data);
-                            finish();
-                        }, this::hideWaitingDialog) {
-                            @Override
-                            protected String resolveMessage(Throwable e) {
-                                return UIUtils.getString(R.string.set_fail);
-                            }
-                        });
-            }
-        });
+        mBtnToolbarSend.setOnClickListener(v -> mPresenter.setGroupName());
+    }
+
+    @Override
+    public String getGroupName() {
+        return mEtName.getText().toString().trim();
+    }
+
+    @Override
+    protected SetGroupNameAtPresenter createPresenter() {
+        return new SetGroupNameAtPresenter(this, mGroupId);
     }
 
     @Override
