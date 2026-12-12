@@ -18,31 +18,24 @@ import android.widget.TextView;
 import com.bumptech.glide.Glide;
 import com.lqr.optionitemview.OptionItemView;
 import com.lqr.wechat.R;
-import com.lqr.wechat.api.ApiRetrofit;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.app.IntentKeys;
 import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.Friend;
 import com.lqr.wechat.manager.BroadcastManager;
-import com.lqr.wechat.model.cache.UserCache;
-import com.lqr.wechat.model.message.DeleteContactMessage;
-import com.lqr.wechat.ui.base.SimpleActivity;
-import com.lqr.wechat.util.LogUtils;
+import com.lqr.wechat.ui.base.BaseActivity;
+import com.lqr.wechat.ui.presenter.UserInfoAtPresenter;
+import com.lqr.wechat.ui.view.IUserInfoAtView;
 import com.lqr.wechat.util.UIUtils;
 
 import butterknife.Bind;
-import io.rong.imlib.RongIMClient;
-import io.rong.imlib.model.Conversation;
-import io.rong.imlib.model.Message;
 import io.rong.imlib.model.UserInfo;
-import rx.android.schedulers.AndroidSchedulers;
-import rx.schedulers.Schedulers;
 
 /**
  * @创建者 GitLqr
  * @描述 用户信息界面
  */
-public class UserInfoActivity extends SimpleActivity {
+public class UserInfoActivity extends BaseActivity<IUserInfoAtView, UserInfoAtPresenter> implements IUserInfoAtView {
 
     public static void start(Context context, UserInfo userInfo) {
         Intent intent = new Intent(context, UserInfoActivity.class);
@@ -182,46 +175,7 @@ public class UserInfoActivity extends SimpleActivity {
                     UIUtils.getString(R.string.delete_contact_content, mUserInfo.getName()),
                     UIUtils.getString(R.string.delete),
                     UIUtils.getString(R.string.cancel),
-                    v1 -> ApiRetrofit.getInstance()
-                            .deleteFriend(mUserInfo.getUserId())
-                            .subscribeOn(Schedulers.io())
-                            .observeOn(AndroidSchedulers.mainThread())
-                            .subscribe(deleteFriendResponse -> {
-                                hideMaterialDialog();
-                                if (deleteFriendResponse != null && deleteFriendResponse.isSuccess()) {
-                                    RongIMClient.getInstance().getConversation(Conversation.ConversationType.PRIVATE, mUserInfo.getUserId(), new RongIMClient.ResultCallback<Conversation>() {
-                                        @Override
-                                        public void onSuccess(Conversation conversation) {
-                                            RongIMClient.getInstance().clearMessages(Conversation.ConversationType.PRIVATE, mUserInfo.getUserId(), new RongIMClient.ResultCallback<Boolean>() {
-                                                @Override
-                                                public void onSuccess(Boolean aBoolean) {
-                                                    RongIMClient.getInstance().removeConversation(Conversation.ConversationType.PRIVATE, mUserInfo.getUserId(), null);
-                                                }
-
-                                                @Override
-                                                public void onError(RongIMClient.ErrorCode errorCode) {
-
-                                                }
-                                            });
-                                        }
-
-                                        @Override
-                                        public void onError(RongIMClient.ErrorCode errorCode) {
-
-                                        }
-                                    });
-                                    //通知对方被删除(把我的id发给对方)
-                                    DeleteContactMessage deleteContactMessage = DeleteContactMessage.obtain(UserCache.getId());
-                                    RongIMClient.getInstance().sendMessage(Message.obtain(mUserInfo.getUserId(), Conversation.ConversationType.PRIVATE, deleteContactMessage), "", "", null, null);
-                                    DBManager.getInstance().deleteFriendById(mUserInfo.getUserId());
-                                    UIUtils.showToast(UIUtils.getString(R.string.delete_success));
-                                    BroadcastManager.getInstance(UserInfoActivity.this).sendBroadcast(AppConst.UPDATE_FRIEND);
-                                    finish();
-                                } else {
-                                    UIUtils.showToast(UIUtils.getString(R.string.delete_fail));
-                                }
-                            }, this::loadError)
-                    , v2 -> hideMaterialDialog());
+                    v1 -> mPresenter.deleteFriend(), v2 -> hideMaterialDialog());
         });
     }
 
@@ -229,11 +183,6 @@ public class UserInfoActivity extends SimpleActivity {
     protected void onDestroy() {
         super.onDestroy();
         unRegisterBR();
-    }
-
-    private void loadError(Throwable throwable) {
-        hideMaterialDialog();
-        LogUtils.sf(throwable.getLocalizedMessage());
     }
 
     private void jumpToSetAlias() {
@@ -286,6 +235,16 @@ public class UserInfoActivity extends SimpleActivity {
 
     private void unRegisterBR() {
         BroadcastManager.getInstance(this).unregister(AppConst.CHANGE_INFO_FOR_USER_INFO);
+    }
+
+    @Override
+    public void setDeleteEnabled(boolean enabled) {
+        mOivDelete.setEnabled(enabled);
+    }
+
+    @Override
+    protected UserInfoAtPresenter createPresenter() {
+        return new UserInfoAtPresenter(this, mUserInfo.getUserId());
     }
 
     @Override
