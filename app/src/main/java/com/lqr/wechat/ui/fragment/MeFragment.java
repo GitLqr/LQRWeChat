@@ -13,7 +13,7 @@ import com.lqr.optionitemview.OptionItemView;
 import com.lqr.wechat.R;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.manager.BroadcastManager;
-import com.lqr.wechat.ui.activity.MainActivity;
+import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.activity.WebViewActivity;
 import com.lqr.wechat.ui.activity.MyInfoActivity;
 import com.lqr.wechat.ui.activity.SettingActivity;
@@ -79,8 +79,8 @@ public class MeFragment extends BaseFragment<IMeFgView, MeFgPresenter> implement
 
     @Override
     public void initListener() {
-        mLlMyInfo.setOnClickListener(v -> ((MainActivity) getActivity()).jumpToActivityAndClearTop(MyInfoActivity.class));
-        mOivSetting.setOnClickListener(v -> ((MainActivity) getActivity()).jumpToActivityAndClearTop(SettingActivity.class));
+        mLlMyInfo.setOnClickListener(v -> mHost.jumpToActivityAndClearTop(MyInfoActivity.class));
+        mOivSetting.setOnClickListener(v -> mHost.jumpToActivityAndClearTop(SettingActivity.class));
     }
 
     @Override
@@ -125,7 +125,7 @@ public class MeFragment extends BaseFragment<IMeFgView, MeFgPresenter> implement
 
     @Override
     protected MeFgPresenter createPresenter() {
-        return new MeFgPresenter((MainActivity) getActivity());
+        return new MeFgPresenter((BaseActivity) getActivity());
     }
 
     @Override

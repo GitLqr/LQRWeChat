@@ -14,7 +14,7 @@ import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.db.model.Friend;
 import com.lqr.wechat.manager.BroadcastManager;
 import com.lqr.wechat.ui.activity.GroupListActivity;
-import com.lqr.wechat.ui.activity.MainActivity;
+import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.activity.NewFriendActivity;
 import com.lqr.wechat.ui.adapter.QuickIndexBarHelper;
 import com.lqr.wechat.ui.base.BaseFragment;
@@ -63,11 +63,11 @@ public class ContactsFragment extends BaseFragment<IContactsFgView, ContactsFgPr
     @Override
     public void initListener() {
         mHeaderView.findViewById(R.id.llNewFriend).setOnClickListener(v -> {
-            ((MainActivity) getActivity()).jumpToActivity(NewFriendActivity.class);
-            ((MainActivity) getActivity()).mTvContactRedDot.setVisibility(View.GONE);
+            mHost.jumpToActivity(NewFriendActivity.class);
+            mHost.setContactsRedDotVisible(false);
             mTvNewFriendUnread.setVisibility(View.GONE);
         });
-        mHeaderView.findViewById(R.id.llGroup).setOnClickListener(v -> ((MainActivity) getActivity()).jumpToActivity(GroupListActivity.class));
+        mHeaderView.findViewById(R.id.llGroup).setOnClickListener(v -> mHost.jumpToActivity(GroupListActivity.class));
         QuickIndexBarHelper.bind(mQib, mRvContacts, mTvLetter);
     }
 
@@ -83,7 +83,7 @@ public class ContactsFragment extends BaseFragment<IContactsFgView, ContactsFgPr
         BroadcastManager.getInstance(getActivity()).register(AppConst.UPDATE_RED_DOT, new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
-                ((MainActivity) getActivity()).mTvContactRedDot.setVisibility(View.VISIBLE);
+                mHost.setContactsRedDotVisible(true);
                 mTvNewFriendUnread.setVisibility(View.VISIBLE);
             }
         });
@@ -114,7 +114,7 @@ public class ContactsFragment extends BaseFragment<IContactsFgView, ContactsFgPr
 
     @Override
     protected ContactsFgPresenter createPresenter() {
-        return new ContactsFgPresenter((MainActivity) getActivity());
+        return new ContactsFgPresenter((BaseActivity) getActivity());
     }
 
     @Override

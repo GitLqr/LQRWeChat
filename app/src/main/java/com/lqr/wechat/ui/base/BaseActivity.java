@@ -221,12 +221,12 @@ public abstract class BaseActivity<V, T extends BasePresenter<V>> extends AppCom
         startActivity(intent);
     }
 
-    public void jumpToActivity(Class activity) {
+    public void jumpToActivity(Class<?> activity) {
         Intent intent = new Intent(this, activity);
         startActivity(intent);
     }
 
-    public void jumpToActivityAndClearTask(Class activity) {
+    public void jumpToActivityAndClearTask(Class<?> activity) {
         Intent intent = new Intent(this, activity);
         //CLEAR_TASK only clears the task when combined with NEW_TASK
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -234,7 +234,7 @@ public abstract class BaseActivity<V, T extends BasePresenter<V>> extends AppCom
         finish();
     }
 
-    public void jumpToActivityAndClearTop(Class activity) {
+    public void jumpToActivityAndClearTop(Class<?> activity) {
         Intent intent = new Intent(this, activity);
         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         startActivity(intent);

@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
+import android.support.v4.app.Fragment;
 import android.support.v4.view.ViewPager;
 import android.view.Gravity;
 import android.view.View;
@@ -18,8 +19,12 @@ import com.lqr.wechat.manager.BroadcastManager;
 import com.lqr.wechat.ui.adapter.CommonFragmentPagerAdapter;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BaseFragment;
-import com.lqr.wechat.ui.fragment.FragmentFactory;
+import com.lqr.wechat.ui.fragment.ContactsFragment;
+import com.lqr.wechat.ui.fragment.DiscoveryFragment;
+import com.lqr.wechat.ui.fragment.MeFragment;
+import com.lqr.wechat.ui.fragment.RecentMessageFragment;
 import com.lqr.wechat.ui.presenter.MainAtPresenter;
+import com.lqr.wechat.ui.view.IFragmentHost;
 import com.lqr.wechat.ui.view.IMainAtView;
 import com.lqr.wechat.util.PopupWindowUtils;
 import com.lqr.wechat.util.UIUtils;
@@ -29,9 +34,11 @@ import java.util.List;
 
 import butterknife.Bind;
 
-public class MainActivity extends BaseActivity<IMainAtView, MainAtPresenter> implements ViewPager.OnPageChangeListener, IMainAtView {
+public class MainActivity extends BaseActivity<IMainAtView, MainAtPresenter> implements ViewPager.OnPageChangeListener, IMainAtView, IFragmentHost {
 
-    private List<BaseFragment> mFragmentList = new ArrayList<>(4);
+    private static final String FRAGMENT_TAG_PREFIX = "android:switcher:" + R.id.vpContent + ":";
+
+    private final List<BaseFragment> mFragmentList = new ArrayList<>(4);
     private int mPageScrollState = ViewPager.SCROLL_STATE_IDLE;
 
     @Bind(R.id.ibAddMenu)
@@ -115,10 +122,9 @@ public class MainActivity extends BaseActivity<IMainAtView, MainAtPresenter> imp
         //设置ViewPager的最大缓存页面
         mVpContent.setOffscreenPageLimit(3);
 
-        mFragmentList.add(FragmentFactory.getInstance().getRecentMessageFragment());
-        mFragmentList.add(FragmentFactory.getInstance().getContactsFragment());
-        mFragmentList.add(FragmentFactory.getInstance().getDiscoveryFragment());
-        mFragmentList.add(FragmentFactory.getInstance().getMeFragment());
+        for (int i = 0; i < 4; i++) {
+            mFragmentList.add(findOrCreateFragment(i));
+        }
         mVpContent.setAdapter(new CommonFragmentPagerAdapter(getSupportFragmentManager(), mFragmentList));
     }
 
@@ -294,8 +300,30 @@ public class MainActivity extends BaseActivity<IMainAtView, MainAtPresenter> imp
     }
 
     private void updateQuickIndexBar() {
-        FragmentFactory.getInstance().getContactsFragment().showQuickIndexBar(
-                mPageScrollState == ViewPager.SCROLL_STATE_IDLE && mVpContent.getCurrentItem() == 1);
+        BaseFragment contacts = mFragmentList.get(1);
+        if (contacts instanceof ContactsFragment) {
+            ((ContactsFragment) contacts).showQuickIndexBar(
+                    mPageScrollState == ViewPager.SCROLL_STATE_IDLE && mVpContent.getCurrentItem() == 1);
+        }
+    }
+
+    private BaseFragment findOrCreateFragment(int position) {
+        Fragment restored = getSupportFragmentManager().findFragmentByTag(FRAGMENT_TAG_PREFIX + position);
+        if (restored != null) {
+            return (BaseFragment) restored;
+        }
+        switch (position) {
+            case 0:
+                return new RecentMessageFragment();
+            case 1:
+                return new ContactsFragment();
+            case 2:
+                return new DiscoveryFragment();
+            case 3:
+                return new MeFragment();
+            default:
+                throw new IllegalArgumentException("Unknown main fragment position: " + position);
+        }
     }
 
     private void registerBR() {
@@ -312,6 +340,32 @@ public class MainActivity extends BaseActivity<IMainAtView, MainAtPresenter> imp
 
     private void unRegisterBR() {
         BroadcastManager.getInstance(this).unregister(AppConst.FETCH_COMPLETE);
+    }
+
+    @Override
+    public void jumpToActivity(Class<?> activity) {
+        super.jumpToActivity(activity);
+    }
+
+    @Override
+    public void jumpToActivityAndClearTop(Class<?> activity) {
+        super.jumpToActivityAndClearTop(activity);
+    }
+
+    @Override
+    public void setContactsRedDotVisible(boolean visible) {
+        mTvContactRedDot.setVisibility(visible ? View.VISIBLE : View.GONE);
+    }
+
+    @Override
+    public void setUnreadCount(int count) {
+        mTvMessageCount.setText(String.valueOf(count));
+        mTvMessageCount.setVisibility(count > 0 ? View.VISIBLE : View.GONE);
+    }
+
+    @Override
+    public void setMainTitle(String title) {
+        setToolbarTitle(title);
     }
 
     @Override

@@ -8,7 +8,7 @@ import com.lqr.recyclerview.LQRRecyclerView;
 import com.lqr.wechat.R;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.manager.BroadcastManager;
-import com.lqr.wechat.ui.activity.MainActivity;
+import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BaseFragment;
 import com.lqr.wechat.ui.presenter.RecentMessageFgPresenter;
 import com.lqr.wechat.ui.view.IRecentMessageFgView;
@@ -68,7 +68,7 @@ public class RecentMessageFragment extends BaseFragment<IRecentMessageFgView, Re
 
     @Override
     protected RecentMessageFgPresenter createPresenter() {
-        return new RecentMessageFgPresenter((MainActivity) getActivity());
+        return new RecentMessageFgPresenter((BaseActivity) getActivity());
     }
 
     @Override

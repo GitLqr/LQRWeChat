@@ -1,5 +1,7 @@
 package com.lqr.wechat.ui.base;
 
+import android.app.Activity;
+import android.content.Context;
 import android.os.Bundle;
 import android.support.annotation.Nullable;
 import android.support.v4.app.Fragment;
@@ -7,11 +9,38 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import com.lqr.wechat.ui.view.IFragmentHost;
+
 import butterknife.ButterKnife;
 
 public abstract class BaseFragment<V, T extends BasePresenter<V>> extends Fragment {
 
     protected T mPresenter;
+    protected IFragmentHost mHost;
+
+    @Override
+    public void onAttach(Context context) {
+        super.onAttach(context);
+        attachHost(context);
+    }
+
+    @Override
+    public void onAttach(Activity activity) {
+        super.onAttach(activity);
+        attachHost(activity);
+    }
+
+    private void attachHost(Object context) {
+        if (context instanceof IFragmentHost) {
+            mHost = (IFragmentHost) context;
+        }
+    }
+
+    @Override
+    public void onDetach() {
+        mHost = null;
+        super.onDetach();
+    }
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -46,7 +75,7 @@ public abstract class BaseFragment<V, T extends BasePresenter<V>> extends Fragme
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        //FragmentFactory keeps the Fragment alive beyond its view, so drop the view references
+        //Views are recreated while the Fragment instance stays alive, so drop the view references
         ButterKnife.unbind(this);
     }
 

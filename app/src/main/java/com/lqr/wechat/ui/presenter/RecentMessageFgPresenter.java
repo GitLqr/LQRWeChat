@@ -16,7 +16,7 @@ import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.db.model.GroupMember;
 import com.lqr.wechat.db.model.Groups;
 import com.lqr.wechat.ui.adapter.GroupPortraitAdapter;
-import com.lqr.wechat.ui.activity.MainActivity;
+import com.lqr.wechat.ui.view.IFragmentHost;
 import com.lqr.wechat.ui.activity.SessionActivity;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
@@ -104,14 +104,14 @@ public class RecentMessageFgPresenter extends BasePresenter<IRecentMessageFgView
     }
 
     private void updateTotalUnreadView() {
-        if (mUnreadCountTotal > 0) {
-            ((MainActivity) mContext).getTvMessageCount().setText(mUnreadCountTotal + "");
-            ((MainActivity) mContext).getTvMessageCount().setVisibility(View.VISIBLE);
-            ((MainActivity) mContext).setToolbarTitle(UIUtils.getString(R.string.app_name) + "(" + mUnreadCountTotal + ")");
-        } else {
-            ((MainActivity) mContext).getTvMessageCount().setVisibility(View.GONE);
-            ((MainActivity) mContext).setToolbarTitle(UIUtils.getString(R.string.app_name));
+        if (!(mContext instanceof IFragmentHost)) {
+            return;
         }
+        IFragmentHost host = (IFragmentHost) mContext;
+        host.setUnreadCount(mUnreadCountTotal);
+        host.setMainTitle(mUnreadCountTotal > 0
+                ? UIUtils.getString(R.string.app_name) + "(" + mUnreadCountTotal + ")"
+                : UIUtils.getString(R.string.app_name));
     }
 
     private void setAdapter() {
