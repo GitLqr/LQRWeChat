@@ -13,15 +13,7 @@ import com.lqr.imagepicker.ImagePicker;
 import com.lqr.imagepicker.bean.ImageItem;
 import com.lqr.imagepicker.ui.ImageGridActivity;
 import com.lqr.wechat.R;
-import com.lqr.wechat.api.ApiRetrofit;
-import com.lqr.wechat.api.BaseSubscriber;
-import com.lqr.wechat.api.RxSchedulers;
 import com.lqr.wechat.app.AppConst;
-import com.lqr.wechat.app.IntentKeys;
-import com.lqr.wechat.db.DBManager;
-import com.lqr.wechat.db.model.Groups;
-import com.lqr.wechat.model.response.BaseResponse;
-import com.lqr.wechat.model.response.GetGroupInfoResponse;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.presenter.ScanAtPresenter;
 import com.lqr.wechat.ui.view.IScanAtView;
@@ -37,7 +29,6 @@ import cn.bingoogolapple.qrcode.zxing.QRCodeDecoder;
 import cn.bingoogolapple.qrcode.zxing.ZXingView;
 import rx.Observable;
 import rx.android.schedulers.AndroidSchedulers;
-import rx.functions.Func1;
 import rx.schedulers.Schedulers;
 
 /**
@@ -132,7 +123,7 @@ public class ScanActivity extends BaseActivity<IScanAtView, ScanAtPresenter> imp
                     if (TextUtils.isEmpty(result)) {
                         UIUtils.showToast(UIUtils.getString(R.string.scan_fail));
                     } else {
-                        handleResult(result);
+                        mPresenter.handleResult(result);
                     }
                 }, throwable -> {
                     LogUtils.sf(throwable.getLocalizedMessage());
@@ -152,7 +143,7 @@ public class ScanActivity extends BaseActivity<IScanAtView, ScanAtPresenter> imp
 
     @Override
     public void onScanQRCodeSuccess(String result) {
-        handleResult(result);
+        mPresenter.handleResult(result);
     }
 
     @Override
@@ -194,56 +185,14 @@ public class ScanActivity extends BaseActivity<IScanAtView, ScanAtPresenter> imp
                 .show();
     }
 
+    @Override
+    public void resetScanner() {
+        vibrate();
+        mZxingview.startSpot();
+    }
+
     private void vibrate() {
         Vibrator vibrator = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
         vibrator.vibrate(200);
-    }
-
-    private void handleResult(String result) {
-        LogUtils.sf("扫描结果:" + result);
-        vibrate();
-        mZxingview.startSpot();
-        //添加好友
-        if (result.startsWith(AppConst.QrCodeCommon.ADD)) {
-            String account = result.substring(AppConst.QrCodeCommon.ADD.length());
-            if (DBManager.getInstance().isMyFriend(account)) {
-                UIUtils.showToast(UIUtils.getString(R.string.this_account_was_your_friend));
-                return;
-            }
-            Intent intent = new Intent(ScanActivity.this, PostScriptActivity.class);
-            intent.putExtra(IntentKeys.USER_ID, account);
-            startActivity(intent);
-            finish();
-        }
-        //进群
-        else if (result.startsWith(AppConst.QrCodeCommon.JOIN)) {
-            String groupId = result.substring(AppConst.QrCodeCommon.JOIN.length());
-            if (DBManager.getInstance().isInThisGroup(groupId)) {
-                UIUtils.showToast(UIUtils.getString(R.string.you_already_in_this_group));
-                return;
-            } else {
-                ApiRetrofit.getInstance().JoinGroup(groupId)
-                        .compose(RxSchedulers.<BaseResponse<Void>>checkCode())
-                        .flatMap(new Func1<BaseResponse<Void>, Observable<GetGroupInfoResponse>>() {
-                            @Override
-                            public Observable<GetGroupInfoResponse> call(BaseResponse<Void> joinGroupResponse) {
-                                return ApiRetrofit.getInstance().getGroupInfo(groupId)
-                                        .compose(RxSchedulers.<GetGroupInfoResponse>checkCode());
-                            }
-                        })
-                        //observeOn must come after flatMap, otherwise the inner request runs on the main thread
-                        .compose(RxSchedulers.<GetGroupInfoResponse>io_main())
-                        .subscribe(new BaseSubscriber<GetGroupInfoResponse>(getGroupInfoResponse -> {
-                            GetGroupInfoResponse.ResultEntity resultEntity = getGroupInfoResponse.getResult();
-                            if (resultEntity == null) {
-                                UIUtils.showToast(UIUtils.getString(R.string.select_group_info_fail_please_restart_app));
-                                return;
-                            }
-                            DBManager.getInstance().saveOrUpdateGroup(new Groups(resultEntity.getId(), resultEntity.getName(), null, AppConst.ROLE_OWNER));
-                            SessionActivity.start(ScanActivity.this, resultEntity.getId(), SessionActivity.SESSION_TYPE_GROUP);
-                            finish();
-                        }));
-            }
-        }
     }
 }
