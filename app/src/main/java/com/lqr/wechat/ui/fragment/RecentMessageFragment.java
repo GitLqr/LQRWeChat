@@ -67,6 +67,13 @@ public class RecentMessageFragment extends BaseFragment<IRecentMessageFgView, Re
     }
 
     @Override
+    public void updateUnreadCount(int count) {
+        if (mHost != null) {
+            mHost.setUnreadCount(count);
+        }
+    }
+
+    @Override
     protected RecentMessageFgPresenter createPresenter() {
         return new RecentMessageFgPresenter((BaseActivity) getActivity());
     }

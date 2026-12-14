@@ -25,7 +25,6 @@ import com.lqr.wechat.ui.fragment.MeFragment;
 import com.lqr.wechat.ui.fragment.RecentMessageFragment;
 import com.lqr.wechat.ui.presenter.MainAtPresenter;
 import com.lqr.wechat.ui.view.IFragmentHost;
-import com.lqr.wechat.ui.view.IMainAtView;
 import com.lqr.wechat.util.PopupWindowUtils;
 import com.lqr.wechat.util.UIUtils;
 
@@ -34,7 +33,7 @@ import java.util.List;
 
 import butterknife.Bind;
 
-public class MainActivity extends BaseActivity<IMainAtView, MainAtPresenter> implements ViewPager.OnPageChangeListener, IMainAtView, IFragmentHost {
+public class MainActivity extends BaseActivity<Object, MainAtPresenter> implements ViewPager.OnPageChangeListener, IFragmentHost {
 
     private static final String FRAGMENT_TAG_PREFIX = "android:switcher:" + R.id.vpContent + ":";
 
@@ -368,8 +367,4 @@ public class MainActivity extends BaseActivity<IMainAtView, MainAtPresenter> imp
         setToolbarTitle(title);
     }
 
-    @Override
-    public TextView getTvMessageCount() {
-        return mTvMessageCount;
-    }
 }

@@ -6,4 +6,6 @@ public interface IRecentMessageFgView {
 
     LQRRecyclerView getRvRecentMessage();
 
+    void updateUnreadCount(int count);
+
 }

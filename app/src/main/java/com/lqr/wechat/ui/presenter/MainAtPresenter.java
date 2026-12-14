@@ -8,13 +8,12 @@ import com.lqr.wechat.manager.BroadcastManager;
 import com.lqr.wechat.model.cache.UserCache;
 import com.lqr.wechat.ui.base.BaseActivity;
 import com.lqr.wechat.ui.base.BasePresenter;
-import com.lqr.wechat.ui.view.IMainAtView;
 import com.lqr.wechat.util.LogUtils;
 import com.lqr.wechat.util.UIUtils;
 
 import io.rong.imlib.RongIMClient;
 
-public class MainAtPresenter extends BasePresenter<IMainAtView> {
+public class MainAtPresenter extends BasePresenter<Object> {
 
     public MainAtPresenter(BaseActivity context) {
         super(context);

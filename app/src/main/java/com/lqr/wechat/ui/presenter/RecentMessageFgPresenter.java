@@ -107,8 +107,10 @@ public class RecentMessageFgPresenter extends BasePresenter<IRecentMessageFgView
         if (!(mContext instanceof IFragmentHost)) {
             return;
         }
+        if (isViewAttached()) {
+            getView().updateUnreadCount(mUnreadCountTotal);
+        }
         IFragmentHost host = (IFragmentHost) mContext;
-        host.setUnreadCount(mUnreadCountTotal);
         host.setMainTitle(mUnreadCountTotal > 0
                 ? UIUtils.getString(R.string.app_name) + "(" + mUnreadCountTotal + ")"
                 : UIUtils.getString(R.string.app_name));
