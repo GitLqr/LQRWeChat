@@ -1,7 +1,6 @@
 package com.lqr.wechat.model.cache;
 
 import com.lqr.wechat.app.AppConst;
-import com.lqr.wechat.db.DBManager;
 import com.lqr.wechat.util.SPUtils;
 import com.lqr.wechat.util.UIUtils;
 
@@ -36,13 +35,13 @@ public class UserCache {
                 .apply();
     }
 
+    // DB and network cleanup belong to AccountManager.logout(), not to the credential store
     public static void clear() {
         sp().edit()
                 .remove(AppConst.User.ID)
                 .remove(AppConst.User.PHONE)
                 .remove(AppConst.User.TOKEN)
                 .apply();
-        DBManager.getInstance().deleteAllUserInfo();
     }
 
 }

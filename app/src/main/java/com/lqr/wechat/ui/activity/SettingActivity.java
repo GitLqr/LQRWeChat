@@ -4,10 +4,9 @@ import android.view.View;
 
 import com.lqr.optionitemview.OptionItemView;
 import com.lqr.wechat.R;
-import com.lqr.wechat.api.ApiRetrofit;
 import com.lqr.wechat.app.AppConst;
 import com.lqr.wechat.app.MyApp;
-import com.lqr.wechat.model.cache.UserCache;
+import com.lqr.wechat.manager.AccountManager;
 import com.lqr.wechat.ui.base.SimpleActivity;
 import com.lqr.wechat.widget.CustomDialog;
 
@@ -39,10 +38,7 @@ public class SettingActivity extends SimpleActivity {
                 mExitView = View.inflate(this, R.layout.dialog_exit, null);
                 mExitDialog = new CustomDialog(this, mExitView, R.style.MyDialog);
                 mExitView.findViewById(R.id.tvExitAccount).setOnClickListener(v1 -> {
-                    RongIMClient.getInstance().logout();
-                    UserCache.clear();
-                    ApiRetrofit.getInstance().clearCookies();
-                    ApiRetrofit.getInstance().clearResponseCache();
+                    AccountManager.logout();
                     mExitDialog.dismiss();
                     jumpToActivityAndClearTask(LoginActivity.class);
                 });
