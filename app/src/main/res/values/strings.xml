@@ -45,10 +45,7 @@
     <string name="verification_code">验证码</string>
 
     <string name="phone_not_available">手机号不可用</string>
-    <string name="send_code_error">发送验证码失败</string>
-    <string name="vertify_code_error">验证码有误</string>
     <string name="send_code_btn_normal_tip">发送验证码</string>
-    <string name="register_error">注册出错</string>
 
     <!--主界面-->
     <string name="message">微信</string>
@@ -69,7 +66,6 @@
     <!--联系人-->
     <string name="new_friend">新的朋友</string>
     <string name="group_cheat">群聊</string>
-    <string name="group_tag">标签</string>
     <string name="group_public_number">公众号</string>
     <string name="load_contacts_error">加载联系人失败</string>
     <string name="count_of_contacts">%1$d位联系人</string>
@@ -85,9 +81,6 @@
     <!--我-->
     <string name="my_chat_account">微信号:%1$s</string>
     <string name="album">相册</string>
-    <string name="collection">收藏</string>
-    <string name="wallet">钱包</string>
-    <string name="card_package">卡包</string>
     <string name="jian_shu">简书</string>
     <string name="csdn">CSDN</string>
     <string name="oschina">码云</string>
@@ -142,11 +135,9 @@
     <string name="this_account_was_your_friend">该用户已经是您的好友</string>
     <string name="you_already_in_this_group">您已经在群聊中</string>
     <string name="select_group_info_fail_please_restart_app">已加入群聊，但查询群信息失败，请重启APP</string>
-    <string name="join_group_fail">入群失败</string>
 
     <!--搜索用户-->
     <string name="user_no_found">该用户不存在</string>
-    <string name="search_colon">搜索:</string>
     <string name="search">搜索</string>
 
     <!--用户信息-->
@@ -197,11 +188,8 @@
     <string name="voice_rec">手指上滑，取消发送</string>
     <string name="voice_cancel">松开手指，取消发送</string>
     <string name="voice_short">录音时间太短</string>
-    <string name="voice_failure">录音失败！</string>
     <string name="send_audio_fail">发送语音失败，文件长度为0或语音权限没有开启</string>
 
-    <string name="remove_group_before_str">将</string>
-    <string name="remove_group_after_str">移出了群组</string>
     <string name="created_group">%1$s创建了群组</string>
     <string name="invitation">%1$s邀请%2$s加入了群组</string>
     <string name="remove_group_member">%1$s将%2$s移出了群组</string>
@@ -209,11 +197,8 @@
     <string name="change_group_name">%1$s修改群名称为%2$s</string>
     <string name="you">你</string>
     <string name="other_party">对方</string>
-    <string name="divided_string">、</string>
-    <string name="group_notification_summary">[群组通知]</string>
     <string name="quit_groups">退出了群组</string>
     <string name="dismiss_groups">解散了群组</string>
-    <string name="join_group">加入了群组</string>
     <string name="no_support_msg_type">不支持的消息类型</string>
 
     <string name="copy">复制</string>
@@ -225,7 +210,6 @@
     <string name="recall_one_message">%1$s撤回了一条消息</string>
 
     <!--地图-->
-    <string name="fetching">获取中......</string>
 
     <!--创建群-->
     <string name="select_one_group">选择一个群</string>
