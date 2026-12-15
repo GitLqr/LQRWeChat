@@ -95,7 +95,7 @@
                 android:layout_width="86px"
                 android:layout_height="70px"
                 android:layout_marginRight="8px"
-                android:background="@drawable/shape_session_btn_send"
+                android:background="@drawable/bg_btn_green_r3"
                 android:text="@string/send"
                 android:textColor="@color/white"
                 android:textSize="13sp"

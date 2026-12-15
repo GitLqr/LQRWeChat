@@ -163,7 +163,7 @@
             android:layout_marginLeft="30px"
             android:layout_marginRight="30px"
             android:layout_marginTop="40px"
-            android:background="@drawable/shape_user_info_send_msg"
+            android:background="@drawable/bg_btn_green_r3"
             android:text="@string/send_message"
             android:textColor="@color/white"
             android:textSize="16sp"/>
@@ -191,7 +191,7 @@
             android:layout_marginLeft="30px"
             android:layout_marginRight="30px"
             android:layout_marginTop="40px"
-            android:background="@drawable/shape_user_info_add_to_contact"
+            android:background="@drawable/bg_btn_green_r3"
             android:text="@string/add_to_contact"
             android:textColor="@color/white"
             android:textSize="16sp"

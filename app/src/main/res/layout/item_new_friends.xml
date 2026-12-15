@@ -85,7 +85,7 @@
             android:layout_width="120px"
             android:layout_height="60px"
             android:layout_marginLeft="20px"
-            android:background="@drawable/shape_new_friend_agree"
+            android:background="@drawable/bg_btn_green_r3"
             android:text="接受"
             android:textColor="@color/white"
             android:textSize="13sp"

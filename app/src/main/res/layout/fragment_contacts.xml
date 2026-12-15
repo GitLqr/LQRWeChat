@@ -24,7 +24,7 @@
         android:layout_width="150px"
         android:layout_height="150px"
         android:layout_centerInParent="true"
-        android:background="@drawable/shape_contact_letter_bg"
+        android:background="@drawable/shape_corner_rect_solid_gray"
         android:gravity="center"
         android:text="A"
         android:textColor="@color/white"

@@ -24,7 +24,7 @@
             android:layout_alignParentLeft="true"
             android:layout_marginBottom="40px"
             android:layout_marginLeft="40px"
-            android:background="@drawable/shape_splash_login"
+            android:background="@drawable/bg_btn_green_r3"
             android:text="@string/login"
             android:textColor="@color/white"
             android:textSize="32px"/>
@@ -37,7 +37,7 @@
             android:layout_alignParentRight="true"
             android:layout_marginBottom="40px"
             android:layout_marginRight="40px"
-            android:background="@drawable/shape_splash_register"
+            android:background="@drawable/shape_corner_rect_solid_white"
             android:text="@string/register"
             android:textSize="32px"/>
     </com.zhy.autolayout.AutoRelativeLayout>
