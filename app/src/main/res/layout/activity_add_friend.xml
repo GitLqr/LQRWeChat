@@ -193,7 +193,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="20px"
                     android:singleLine="true"
-                    android:text="@string/scan_one_scan"
+                    android:text="@string/scan"
                     android:textColor="@color/gray0"
                     android:textSize="14sp"/>
 

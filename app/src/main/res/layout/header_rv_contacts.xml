@@ -219,7 +219,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginLeft="@dimen/item_margin_left_and_right"
-            android:text="@string/group_public_number"
+            android:text="@string/public_number"
             android:textColor="@color/black0"
             android:textSize="35px"/>
 

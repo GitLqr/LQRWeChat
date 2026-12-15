@@ -52,7 +52,7 @@
             android:drawablePadding="40px"
             android:gravity="center_vertical"
             android:paddingLeft="20px"
-            android:text="@string/scan_one_scan"
+            android:text="@string/scan"
             android:textColor="@color/white"
             android:textSize="15sp"/>
 

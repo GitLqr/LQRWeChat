@@ -15,6 +15,6 @@ public final class InputFocusHelper {
 
     public static void bindUnderline(EditText editText, View underline) {
         editText.setOnFocusChangeListener((v, hasFocus) ->
-                underline.setBackgroundColor(UIUtils.getColor(hasFocus ? R.color.green0 : R.color.line)));
+                underline.setBackgroundColor(UIUtils.getColor(hasFocus ? R.color.green1 : R.color.line)));
     }
 }

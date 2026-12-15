@@ -14,7 +14,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/my_display_name_in_group"
+            android:text="@string/my_nickname_in_this_group"
             android:textColor="@color/black0"
             android:textSize="18sp"/>
 

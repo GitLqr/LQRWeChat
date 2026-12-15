@@ -68,7 +68,7 @@
                         android:background="@mipmap/message_press"
                         android:button="@null"
                         android:gravity="center"
-                        android:textColor="@color/green0"
+                        android:textColor="@color/green1"
                         android:textSize="12sp"/>
                 </com.zhy.autolayout.AutoRelativeLayout>
 
@@ -106,7 +106,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/message"
-                    android:textColor="@color/green0"
+                    android:textColor="@color/green1"
                     android:textSize="24px"/>
             </com.zhy.autolayout.AutoRelativeLayout>
         </com.zhy.autolayout.AutoLinearLayout>
@@ -150,7 +150,7 @@
                         android:background="@mipmap/contacts_press"
                         android:button="@null"
                         android:gravity="center"
-                        android:textColor="@color/green0"
+                        android:textColor="@color/green1"
                         android:textSize="24px"/>
 
 
@@ -204,7 +204,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/contacts"
-                    android:textColor="@color/green0"
+                    android:textColor="@color/green1"
                     android:textSize="24px"/>
             </com.zhy.autolayout.AutoRelativeLayout>
         </com.zhy.autolayout.AutoLinearLayout>
@@ -248,7 +248,7 @@
                         android:background="@mipmap/discovery_press"
                         android:button="@null"
                         android:gravity="center"
-                        android:textColor="@color/green0"
+                        android:textColor="@color/green1"
                         android:textSize="24px"/>
                 </com.zhy.autolayout.AutoRelativeLayout>
 
@@ -287,7 +287,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/discovery"
-                    android:textColor="@color/green0"
+                    android:textColor="@color/green1"
                     android:textSize="24px"/>
             </com.zhy.autolayout.AutoRelativeLayout>
         </com.zhy.autolayout.AutoLinearLayout>
@@ -331,7 +331,7 @@
                         android:background="@mipmap/me_press"
                         android:button="@null"
                         android:gravity="center"
-                        android:textColor="@color/green0"
+                        android:textColor="@color/green1"
                         android:textSize="24px"/>
                 </com.zhy.autolayout.AutoRelativeLayout>
 
@@ -367,7 +367,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/me"
-                    android:textColor="@color/green0"
+                    android:textColor="@color/green1"
                     android:textSize="24px"/>
             </com.zhy.autolayout.AutoRelativeLayout>
         </com.zhy.autolayout.AutoLinearLayout>

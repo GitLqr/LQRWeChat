@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">LQRWeChat</string>
+    <string name="app_name" translatable="false">LQRWeChat</string>
 
     <string name="error_code">异常码：</string>
     <string name="message_summary_bracket">[%s]</string>
@@ -66,7 +66,6 @@
     <!--联系人-->
     <string name="new_friend">新的朋友</string>
     <string name="group_cheat">群聊</string>
-    <string name="group_public_number">公众号</string>
     <string name="load_contacts_error">加载联系人失败</string>
     <string name="count_of_contacts">%1$d位联系人</string>
 
@@ -106,7 +105,6 @@
     <string name="agree_friend_fail">同意添加好友失败</string>
 
     <string name="create_group">发起群聊</string>
-    <string name="scan_one_scan">扫一扫</string>
     <string name="payment_received">收付款</string>
     <string name="help_feedback">帮助与反馈</string>
 
@@ -127,7 +125,7 @@
     <string name="cover">封面</string>
     <string name="street_scape">街景</string>
     <string name="translate">翻译</string>
-    <string name="qr_cord_or_bar_code">二级码/条码</string>
+    <string name="qr_cord_or_bar_code">二维码/条码</string>
     <string name="cover_or_movie_poster">封面/电影海报</string>
     <string name="select_qr_code_from_ablum">从相册选取二维码</string>
     <string name="scan_fail">扫描失败</string>
@@ -149,7 +147,7 @@
     <string name="add_to_black_list">加入黑名单</string>
     <string name="delete">删除</string>
     <string name="add_to_desktop">添加到桌面</string>
-    <string name="change_my_name_tip">好名字可以让你的朋友 更容易记住你。</string>
+    <string name="change_my_name_tip">好名字可以让你的朋友更容易记住你。</string>
     <string name="delete_contact">删除联系人</string>
     <string name="delete_contact_content">将联系人%1$s删除，将同时删除与该联系人的聊天记录</string>
     <string name="delete_success">删除成功</string>
@@ -236,7 +234,6 @@
     <string name="clear">清空</string>
     <string name="you_will_never_receive_any_msg_after_quit">删除并退出后，将不再接收此群聊信息</string>
     <string name="are_you_sure_to_dismiss_this_group">你确定要解散该群吗?</string>
-    <string name="my_display_name_in_group">我在本群中的昵称</string>
     <string name="set_your_display_name_in_group">设置你在群里的昵称，这个昵称只会在这个群内显示</string>
     <string name="exit_group_fail">退出失败</string>
 
