@@ -43,7 +43,7 @@
             android:layout_alignParentRight="true"
             android:layout_marginRight="40px"
             android:background="@null"
-            android:src="@mipmap/ic_delete"
+            android:src="@drawable/ic_delete"
             android:visibility="gone"/>
 
     </com.zhy.autolayout.AutoRelativeLayout>
@@ -85,7 +85,7 @@
             android:layout_alignParentRight="true"
             android:layout_marginRight="40px"
             android:background="@null"
-            android:src="@mipmap/ic_delete"
+            android:src="@drawable/ic_delete"
             android:visibility="gone"/>
 
     </com.zhy.autolayout.AutoRelativeLayout>
@@ -127,7 +127,7 @@
             android:layout_alignParentRight="true"
             android:layout_marginRight="40px"
             android:background="@null"
-            android:src="@mipmap/ic_delete"
+            android:src="@drawable/ic_delete"
             android:visibility="gone"/>
 
     </com.zhy.autolayout.AutoRelativeLayout>
@@ -153,7 +153,7 @@
             android:layout_alignParentRight="true"
             android:layout_marginRight="40px"
             android:background="@null"
-            android:src="@mipmap/ic_delete"
+            android:src="@drawable/ic_delete"
             android:visibility="gone"/>
 
         <EditText
@@ -213,7 +213,7 @@
             android:layout_alignParentRight="true"
             android:layout_marginRight="40px"
             android:background="@null"
-            android:src="@mipmap/ic_delete"
+            android:src="@drawable/ic_delete"
             android:visibility="gone"/>
 
     </com.zhy.autolayout.AutoRelativeLayout>

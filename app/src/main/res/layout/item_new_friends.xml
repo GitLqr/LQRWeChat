@@ -22,7 +22,7 @@
             android:layout_marginBottom="15px"
             android:layout_marginTop="15px"
             android:scaleType="centerCrop"
-            android:src="@mipmap/default_header"/>
+            android:src="@drawable/default_header"/>
 
 
         <com.zhy.autolayout.AutoLinearLayout

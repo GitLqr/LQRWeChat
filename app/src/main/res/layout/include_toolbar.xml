@@ -23,7 +23,7 @@
                 android:layout_height="40px"
                 android:layout_centerVertical="true"
                 android:layout_marginLeft="20px"
-                android:src="@mipmap/ic_back"/>
+                android:src="@drawable/ic_back"/>
 
             <View
                 android:id="@+id/vToolbarDivision"
@@ -69,7 +69,7 @@
                 android:layout_centerVertical="true"
                 android:layout_marginRight="@dimen/item_margin_left_and_right"
                 android:background="@null"
-                android:src="@mipmap/ic_add"
+                android:src="@drawable/ic_add"
                 android:visibility="gone"/>
 
             <!--添加朋友-->
@@ -116,7 +116,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="10px"
                     android:background="@null"
-                    android:drawableLeft="@mipmap/ic_search"
+                    android:drawableLeft="@drawable/ic_search"
                     android:drawablePadding="10dp"
                     android:hint="@string/search"
                     android:maxLines="1"
@@ -151,7 +151,7 @@
                 android:layout_alignParentRight="true"
                 android:layout_margin="20px"
                 android:background="@null"
-                android:src="@mipmap/ic_friend_more"
+                android:src="@drawable/ic_friend_more"
                 android:visibility="gone"/>
 
         </com.zhy.autolayout.AutoRelativeLayout>

@@ -12,7 +12,7 @@
         android:background="@drawable/selector_common_item"
         app:left_image_margin_left="@dimen/option_item_margin_left"
         app:left_image_margin_right="@dimen/option_item_margin_right"
-        app:left_src="@mipmap/ic_friend_circle"
+        app:left_src="@drawable/ic_friend_circle"
         app:left_text="@string/friend_cicle"
         app:left_text_color="@color/black0"
         app:left_text_size="16sp"/>
@@ -25,7 +25,7 @@
         android:background="@drawable/selector_common_item"
         app:left_image_margin_left="@dimen/option_item_margin_left"
         app:left_image_margin_right="@dimen/option_item_margin_right"
-        app:left_src="@mipmap/ic_scan_blue"
+        app:left_src="@drawable/ic_scan_blue"
         app:left_text="@string/scan"
         app:left_text_color="@color/black0"
         app:left_text_size="16sp"/>
@@ -47,7 +47,7 @@
         android:background="@drawable/selector_common_item"
         app:left_image_margin_left="@dimen/option_item_margin_left"
         app:left_image_margin_right="@dimen/option_item_margin_right"
-        app:left_src="@mipmap/ic_shake_blue"
+        app:left_src="@drawable/ic_shake_blue"
         app:left_text="@string/shake"
         app:left_text_color="@color/black0"
         app:left_text_size="16sp"/>
@@ -59,7 +59,7 @@
         android:background="@drawable/selector_common_item"
         app:left_image_margin_left="@dimen/option_item_margin_left"
         app:left_image_margin_right="@dimen/option_item_margin_right"
-        app:left_src="@mipmap/ic_around_blue"
+        app:left_src="@drawable/ic_around_blue"
         app:left_text="@string/people_nearby"
         app:left_text_color="@color/black0"
         app:left_text_size="16sp"/>
@@ -71,7 +71,7 @@
         android:background="@drawable/selector_common_item"
         app:left_image_margin_left="@dimen/option_item_margin_left"
         app:left_image_margin_right="@dimen/option_item_margin_right"
-        app:left_src="@mipmap/ic_shop_red"
+        app:left_src="@drawable/ic_shop_red"
         app:left_text="@string/shopping"
         app:left_text_color="@color/black0"
         app:left_text_size="16sp"/>
@@ -94,11 +94,11 @@
         android:background="@drawable/selector_common_item"
         app:left_image_margin_left="@dimen/option_item_margin_left"
         app:left_image_margin_right="@dimen/option_item_margin_right"
-        app:left_src="@mipmap/ic_game"
+        app:left_src="@drawable/ic_game"
         app:left_text="@string/game"
         app:left_text_color="@color/black0"
         app:left_text_size="16sp"
-        app:right_src="@mipmap/ic_huanlin"
+        app:right_src="@drawable/ic_huanlin"
         app:right_text="玩幻灵，抢现金红包"
         app:right_text_color="@color/gray3"
         app:right_text_size="13sp"/>

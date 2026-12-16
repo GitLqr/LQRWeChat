@@ -25,7 +25,7 @@
             android:layout_height="50px"
             android:layout_marginTop="10px"
             android:background="@null"
-            android:drawableLeft="@mipmap/ic_friend_search_green"
+            android:drawableLeft="@drawable/ic_friend_search_green"
             android:drawablePadding="20px"
             android:gravity="center_vertical"
             android:text="@string/wechat_qq_phone"
@@ -68,7 +68,7 @@
             android:layout_width="40px"
             android:layout_height="40px"
             android:layout_marginLeft="10px"
-            android:src="@mipmap/ic_qr_code"/>
+            android:src="@drawable/ic_qr_code"/>
 
     </com.zhy.autolayout.AutoLinearLayout>
 
@@ -89,7 +89,7 @@
             <ImageView
                 android:layout_width="80px"
                 android:layout_height="80px"
-                android:src="@mipmap/ic_radar"/>
+                android:src="@drawable/ic_radar"/>
 
             <com.zhy.autolayout.AutoLinearLayout
                 android:layout_width="match_parent"
@@ -135,7 +135,7 @@
                 android:id="@+id/imageView"
                 android:layout_width="80px"
                 android:layout_height="80px"
-                android:src="@mipmap/ic_group_cheat"/>
+                android:src="@drawable/ic_group_cheat"/>
 
             <com.zhy.autolayout.AutoLinearLayout
                 android:layout_width="match_parent"
@@ -180,7 +180,7 @@
             <ImageView
                 android:layout_width="80px"
                 android:layout_height="80px"
-                android:src="@mipmap/ic_scan"/>
+                android:src="@drawable/ic_scan"/>
 
             <com.zhy.autolayout.AutoLinearLayout
                 android:layout_width="match_parent"
@@ -225,7 +225,7 @@
             <ImageView
                 android:layout_width="80px"
                 android:layout_height="80px"
-                android:src="@mipmap/ic_new_friend"/>
+                android:src="@drawable/ic_new_friend"/>
 
             <com.zhy.autolayout.AutoLinearLayout
                 android:layout_width="match_parent"
@@ -270,7 +270,7 @@
             <ImageView
                 android:layout_width="80px"
                 android:layout_height="80px"
-                android:src="@mipmap/ic_offical"/>
+                android:src="@drawable/ic_offical"/>
 
             <com.zhy.autolayout.AutoLinearLayout
                 android:layout_width="match_parent"

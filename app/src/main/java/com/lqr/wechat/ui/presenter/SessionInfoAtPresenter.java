@@ -118,13 +118,13 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
                     ImageView ivHeader = helper.getView(R.id.ivHeader);
                     if (mIsManager && position >= mData.size() - 2) {//+和-
                         if (position == mData.size() - 2) {//+
-                            ivHeader.setImageResource(R.mipmap.ic_add_team_member);
+                            ivHeader.setImageResource(R.drawable.ic_add_team_member);
                         } else {//-
-                            ivHeader.setImageResource(R.mipmap.ic_remove_team_member);
+                            ivHeader.setImageResource(R.drawable.ic_remove_team_member);
                         }
                         helper.setText(R.id.tvName, "");
                     } else if (!mIsManager && position >= mData.size() - 1) {//+
-                        ivHeader.setImageResource(R.mipmap.ic_add_team_member);
+                        ivHeader.setImageResource(R.drawable.ic_add_team_member);
                         helper.setText(R.id.tvName, "");
                     } else {
                         Glide.with(mContext).load(item.getPortraitUri()).centerCrop().into(ivHeader);

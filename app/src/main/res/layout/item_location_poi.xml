@@ -35,6 +35,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_vertical"
-        android:src="@mipmap/list_selected"/>
+        android:src="@drawable/list_selected"/>
 
 </com.zhy.autolayout.AutoLinearLayout>

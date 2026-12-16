@@ -66,13 +66,13 @@
                     android:id="@+id/ivSaomaNormal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@mipmap/alh"/>
+                    android:src="@drawable/alh"/>
 
                 <ImageView
                     android:id="@+id/ivSaomaPress"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@mipmap/ali"
+                    android:src="@drawable/ali"
                     android:visibility="gone"/>
 
 
@@ -104,13 +104,13 @@
                     android:id="@+id/ivFengmianNormal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@mipmap/ale"/>
+                    android:src="@drawable/ale"/>
 
                 <ImageView
                     android:id="@+id/ivFengmianPress"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@mipmap/alf"
+                    android:src="@drawable/alf"
                     android:visibility="gone"/>
 
 
@@ -143,13 +143,13 @@
                     android:id="@+id/ivJiejingNormal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@mipmap/alk"/>
+                    android:src="@drawable/alk"/>
 
                 <ImageView
                     android:id="@+id/ivJiejingPress"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@mipmap/all"
+                    android:src="@drawable/all"
                     android:visibility="gone"/>
 
             </com.zhy.autolayout.AutoRelativeLayout>
@@ -181,13 +181,13 @@
                     android:id="@+id/ivFanyiNormal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@mipmap/alm"/>
+                    android:src="@drawable/alm"/>
 
                 <ImageView
                     android:id="@+id/ivFanyiPress"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@mipmap/aln"
+                    android:src="@drawable/aln"
                     android:visibility="gone"/>
 
             </com.zhy.autolayout.AutoRelativeLayout>

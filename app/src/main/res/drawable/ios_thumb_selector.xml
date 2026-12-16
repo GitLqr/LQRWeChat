@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@mipmap/ios_thumb_disable" android:state_enabled="false"/>
-    <item android:drawable="@mipmap/ios_thumb"/>
+    <item android:drawable="@drawable/ios_thumb_disable" android:state_enabled="false"/>
+    <item android:drawable="@drawable/ios_thumb"/>
 </selector>

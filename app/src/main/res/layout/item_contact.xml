@@ -35,7 +35,7 @@
             android:layout_width="72px"
             android:layout_height="72px"
             android:scaleType="centerCrop"
-            android:src="@mipmap/default_header"/>
+            android:src="@drawable/default_header"/>
 
         <!--九宫格头像-->
         <com.lqr.ninegridimageview.LQRNineGridImageView

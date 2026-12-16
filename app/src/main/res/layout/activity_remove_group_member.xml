@@ -24,7 +24,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@null"
-            android:drawableLeft="@mipmap/ic_search1"
+            android:drawableLeft="@drawable/ic_search1"
             android:drawablePadding="10px"
             android:hint="@string/search"
             android:textColorHint="@color/gray2"

@@ -174,7 +174,7 @@
                 android:layout_alignParentRight="true"
                 android:layout_centerVertical="true"
                 android:layout_marginRight="20px"
-                android:src="@mipmap/ic_see_pwd"/>
+                android:src="@drawable/ic_see_pwd"/>
         </com.zhy.autolayout.AutoRelativeLayout>
 
         <View

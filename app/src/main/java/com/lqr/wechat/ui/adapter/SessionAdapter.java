@@ -98,26 +98,26 @@ public class SessionAdapter extends LQRAdapterForRecyclerView<Message> {
         } else if (msgContent instanceof ImageMessage) {
             ImageMessage imageMessage = (ImageMessage) msgContent;
             BubbleImageView bivPic = helper.getView(R.id.bivPic);
-            Glide.with(mContext).load(imageMessage.getLocalUri() == null ? imageMessage.getRemoteUri() : imageMessage.getLocalUri()).error(R.mipmap.default_img_failed).override(UIUtils.dip2Px(80), UIUtils.dip2Px(150)).centerCrop().into(bivPic);
+            Glide.with(mContext).load(imageMessage.getLocalUri() == null ? imageMessage.getRemoteUri() : imageMessage.getLocalUri()).error(R.drawable.default_img_failed).override(UIUtils.dip2Px(80), UIUtils.dip2Px(150)).centerCrop().into(bivPic);
         } else if (msgContent instanceof FileMessage) {
             FileMessage fileMessage = (FileMessage) msgContent;
             if (MediaFileUtils.isImageFileType(fileMessage.getName())) {
                 ImageView ivPic = helper.getView(R.id.ivSticker);
                 Glide.with(mContext).load(fileMessage.getLocalPath() == null ? fileMessage.getMediaUrl() :
-                        fileMessage.getLocalPath()).placeholder(R.mipmap.default_img).error(R.mipmap.default_img_failed).centerCrop().into(ivPic);
+                        fileMessage.getLocalPath()).placeholder(R.drawable.default_img).error(R.drawable.default_img_failed).centerCrop().into(ivPic);
             } else if (MediaFileUtils.isVideoFileType(fileMessage.getName())) {
                 BubbleImageView bivPic = helper.getView(R.id.bivPic);
                 if (fileMessage.getLocalPath() != null && new File(fileMessage.getLocalPath().getPath()).exists()) {
                     VideoThumbLoader.getInstance().showThumb(fileMessage.getLocalPath().getPath(), bivPic, 200, 200);
                 } else {
-                    bivPic.setImageResource(R.mipmap.img_video_default);
+                    bivPic.setImageResource(R.drawable.img_video_default);
                 }
             }
         } else if (msgContent instanceof LocationMessage) {
             LocationMessage locationMessage = (LocationMessage) msgContent;
             helper.setText(R.id.tvTitle, locationMessage.getPoi());
             ImageView ivLocation = helper.getView(R.id.ivLocation);
-            Glide.with(mContext).load(locationMessage.getImgUri()).placeholder(R.mipmap.default_location).centerCrop().into(ivLocation);
+            Glide.with(mContext).load(locationMessage.getImgUri()).placeholder(R.drawable.default_location).centerCrop().into(ivLocation);
         } else if (msgContent instanceof GroupNotificationMessage) {
             helper.setText(R.id.tvNotification, MessageSummaryUtils.getGroupNotificationSummary((GroupNotificationMessage) msgContent));
         } else if (msgContent instanceof VoiceMessage) {
@@ -285,7 +285,7 @@ public class SessionAdapter extends LQRAdapterForRecyclerView<Message> {
         ImageView ivAvatar = helper.getView(R.id.ivAvatar);
         UserInfo userInfo = DBManager.getInstance().getUserInfo(item.getSenderUserId());
         Glide.with(mContext).load(userInfo == null ? null : userInfo.getPortraitUri())
-                .placeholder(R.mipmap.default_header).error(R.mipmap.default_header).centerCrop().into(ivAvatar);
+                .placeholder(R.drawable.default_header).error(R.drawable.default_header).centerCrop().into(ivAvatar);
     }
 
     private void setName(LQRViewHolderForRecyclerView helper, Message item, int position) {

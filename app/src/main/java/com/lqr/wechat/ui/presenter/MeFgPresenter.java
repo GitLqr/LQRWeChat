@@ -73,7 +73,7 @@ public class MeFgPresenter extends BasePresenter<IMeFgView> {
     public void fillView() {
         if (mUserInfo != null && isViewAttached()) {
             Glide.with(mContext).load(mUserInfo.getPortraitUri())
-                    .placeholder(R.mipmap.default_header).error(R.mipmap.default_header).centerCrop().into(getView().getIvHeader());
+                    .placeholder(R.drawable.default_header).error(R.drawable.default_header).centerCrop().into(getView().getIvHeader());
             getView().getTvAccount().setText(UIUtils.getString(R.string.my_chat_account, mUserInfo.getUserId()));
             getView().getTvName().setText(mUserInfo.getName());
         }

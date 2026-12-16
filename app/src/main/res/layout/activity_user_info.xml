@@ -28,7 +28,7 @@
                 android:layout_height="120px"
                 android:layout_marginLeft="10px"
                 android:scaleType="centerCrop"
-                android:src="@mipmap/default_header"/>
+                android:src="@drawable/default_header"/>
 
             <com.zhy.autolayout.AutoLinearLayout
                 android:layout_width="0dp"
@@ -60,7 +60,7 @@
                         android:layout_width="30px"
                         android:layout_height="30px"
                         android:scaleType="centerCrop"
-                        android:src="@mipmap/ic_gender_female"
+                        android:src="@drawable/ic_gender_female"
                         android:visibility="gone"/>
                 </com.zhy.autolayout.AutoLinearLayout>
 
@@ -232,7 +232,7 @@
                     android:background="@drawable/selector_common_item"
                     app:left_image_margin_left="40px"
                     app:left_image_margin_right="36px"
-                    app:left_src="@mipmap/ic_friend_remark"
+                    app:left_src="@drawable/ic_friend_remark"
                     app:left_text="@string/set_alias_and_tag"
                     app:left_text_color="@color/gray1"/>
 
@@ -242,7 +242,7 @@
                     android:visibility="gone"
                     app:left_image_margin_left="40px"
                     app:left_image_margin_right="36px"
-                    app:left_src="@mipmap/ic_friend_share"
+                    app:left_src="@drawable/ic_friend_share"
                     app:left_text="发送该名片"
                     app:left_text_color="@color/gray1"/>
 
@@ -253,7 +253,7 @@
                     android:visibility="gone"
                     app:left_image_margin_left="40px"
                     app:left_image_margin_right="36px"
-                    app:left_src="@mipmap/ic_friend_forbid"
+                    app:left_src="@drawable/ic_friend_forbid"
                     app:left_text="@string/add_to_black_list"
                     app:left_text_color="@color/gray1"/>
 
@@ -263,7 +263,7 @@
                     android:background="@drawable/selector_common_item"
                     app:left_image_margin_left="40px"
                     app:left_image_margin_right="36px"
-                    app:left_src="@mipmap/ic_friend_delete"
+                    app:left_src="@drawable/ic_friend_delete"
                     app:left_text="@string/delete"
                     app:left_text_color="@color/gray1"/>
 
@@ -273,7 +273,7 @@
                     android:visibility="gone"
                     app:left_image_margin_left="40px"
                     app:left_image_margin_right="36px"
-                    app:left_src="@mipmap/ic_friend_to_desktop"
+                    app:left_src="@drawable/ic_friend_to_desktop"
                     app:left_text="@string/add_to_desktop"
                     app:left_text_color="@color/gray1"/>
 

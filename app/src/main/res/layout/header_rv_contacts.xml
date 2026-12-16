@@ -27,7 +27,7 @@
                 android:layout_height="80px"
                 android:layout_marginRight="10px"
                 android:layout_marginTop="10px"
-                android:src="@mipmap/ic_new_friend"/>
+                android:src="@drawable/ic_new_friend"/>
 
             <TextView
                 android:id="@+id/tvNewFriendUnread"
@@ -37,7 +37,7 @@
                 android:layout_alignTop="@id/ivNewFriend"
                 android:layout_marginRight="-8px"
                 android:layout_marginTop="-5px"
-                android:background="@mipmap/bg_unread"
+                android:background="@drawable/bg_unread"
                 android:gravity="center"
                 android:textColor="@color/white"
                 android:textSize="24px"
@@ -84,7 +84,7 @@
                 android:layout_height="80px"
                 android:layout_marginRight="10px"
                 android:layout_marginTop="10px"
-                android:src="@mipmap/ic_group_cheat"/>
+                android:src="@drawable/ic_group_cheat"/>
 
             <TextView
                 android:id="@+id/tvNewGroupUnread"
@@ -94,7 +94,7 @@
                 android:layout_alignTop="@id/ivNewFriend"
                 android:layout_marginRight="-8px"
                 android:layout_marginTop="-5px"
-                android:background="@mipmap/bg_unread"
+                android:background="@drawable/bg_unread"
                 android:gravity="center"
                 android:textColor="@color/white"
                 android:textSize="24px"
@@ -141,7 +141,7 @@
                 android:layout_height="80px"
                 android:layout_marginRight="10px"
                 android:layout_marginTop="10px"
-                android:src="@mipmap/ic_tag"/>
+                android:src="@drawable/ic_tag"/>
 
             <TextView
                 android:layout_width="15px"
@@ -150,7 +150,7 @@
                 android:layout_alignTop="@id/ivNewFriend"
                 android:layout_marginRight="-8px"
                 android:layout_marginTop="-5px"
-                android:background="@mipmap/bg_unread"
+                android:background="@drawable/bg_unread"
                 android:gravity="center"
                 android:textColor="@color/white"
                 android:textSize="24px"
@@ -196,7 +196,7 @@
                 android:layout_height="80px"
                 android:layout_marginRight="10px"
                 android:layout_marginTop="10px"
-                android:src="@mipmap/ic_offical"/>
+                android:src="@drawable/ic_offical"/>
 
             <TextView
                 android:layout_width="15px"
@@ -205,7 +205,7 @@
                 android:layout_alignTop="@id/ivNewFriend"
                 android:layout_marginRight="-8px"
                 android:layout_marginTop="-5px"
-                android:background="@mipmap/bg_unread"
+                android:background="@drawable/bg_unread"
                 android:gravity="center"
                 android:textColor="@color/white"
                 android:textSize="24px"

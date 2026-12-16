@@ -9,5 +9,5 @@
         android:layout_width="60px"
         android:layout_height="60px"
         android:layout_margin="10px"
-        android:src="@mipmap/default_header"/>
+        android:src="@drawable/default_header"/>
 </com.zhy.autolayout.AutoFrameLayout>

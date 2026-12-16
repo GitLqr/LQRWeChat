@@ -22,7 +22,7 @@
                 android:layout_height="120px"
                 android:layout_centerInParent="true"
                 android:background="@drawable/selector_session_func"
-                android:src="@mipmap/ic_func_pic"/>
+                android:src="@drawable/ic_func_pic"/>
 
             <TextView
                 android:layout_width="wrap_content"
@@ -46,7 +46,7 @@
                 android:layout_height="120px"
                 android:layout_centerInParent="true"
                 android:background="@drawable/selector_session_func"
-                android:src="@mipmap/ic_func_shot"/>
+                android:src="@drawable/ic_func_shot"/>
 
             <TextView
                 android:layout_width="wrap_content"
@@ -70,7 +70,7 @@
                 android:layout_height="120px"
                 android:layout_centerInParent="true"
                 android:background="@drawable/selector_session_func"
-                android:src="@mipmap/ic_func_location"/>
+                android:src="@drawable/ic_func_location"/>
 
             <TextView
                 android:layout_width="wrap_content"
@@ -94,7 +94,7 @@
                 android:layout_height="120px"
                 android:layout_centerInParent="true"
                 android:background="@drawable/selector_session_func"
-                android:src="@mipmap/ic_func_red_pack"/>
+                android:src="@drawable/ic_func_red_pack"/>
 
             <TextView
                 android:layout_width="wrap_content"

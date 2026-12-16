@@ -44,7 +44,7 @@
             android:layout_alignParentRight="true"
             android:layout_marginRight="40px"
             android:background="@null"
-            android:src="@mipmap/ic_delete"/>
+            android:src="@drawable/ic_delete"/>
 
     </com.zhy.autolayout.AutoRelativeLayout>
 

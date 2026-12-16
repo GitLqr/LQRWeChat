@@ -46,7 +46,7 @@
                 android:layout_width="70px"
                 android:layout_height="70px"
                 android:layout_margin="10px"
-                android:src="@mipmap/ic_cheat_voice"/>
+                android:src="@drawable/ic_cheat_voice"/>
 
             <com.zhy.autolayout.AutoRelativeLayout
                 android:layout_width="0dp"
@@ -79,7 +79,7 @@
                 android:layout_width="70px"
                 android:layout_height="70px"
                 android:layout_margin="10px"
-                android:src="@mipmap/ic_cheat_emo"/>
+                android:src="@drawable/ic_cheat_emo"/>
 
             <ImageView
                 android:id="@+id/ivMore"
@@ -87,7 +87,7 @@
                 android:layout_height="70px"
                 android:layout_marginLeft="10px"
                 android:layout_marginRight="14px"
-                android:src="@mipmap/ic_cheat_add"/>
+                android:src="@drawable/ic_cheat_add"/>
 
             <Button
                 android:id="@+id/btnSend"

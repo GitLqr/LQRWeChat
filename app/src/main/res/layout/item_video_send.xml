@@ -56,7 +56,7 @@
                 android:layout_height="20dp"
                 android:layout_gravity="center"
                 android:layout_margin="5dp"
-                android:src="@mipmap/img_error"/>
+                android:src="@drawable/img_error"/>
         </LinearLayout>
 
         <LinearLayout
@@ -87,7 +87,7 @@
                     android:adjustViewBounds="true"
                     android:minWidth="80dp"
                     android:scaleType="fitCenter"
-                    android:src="@mipmap/dialog_toast_bg"
+                    android:src="@drawable/dialog_toast_bg"
                     app:bubble_angle="10dp"
                     app:bubble_arrowHeight="10dp"
                     app:bubble_arrowLocation="right"
@@ -113,7 +113,7 @@
                     android:layout_height="30dp"
                     android:layout_centerInParent="true"
                     android:layout_marginLeft="41dp"
-                    android:src="@mipmap/img_video_play_session"
+                    android:src="@drawable/img_video_play_session"
                     android:visibility="gone"
                     />
 
@@ -127,7 +127,7 @@
             android:layout_height="40dp"
             android:focusable="false"
             android:focusableInTouchMode="false"
-            android:src="@mipmap/default_header"/>
+            android:src="@drawable/default_header"/>
     </LinearLayout>
 
 </LinearLayout>

@@ -17,7 +17,7 @@
             android:layout_height="48dp"
             android:layout_centerVertical="true"
             android:scaleType="centerCrop"
-            android:src="@mipmap/ic_add_team_member"/>
+            android:src="@drawable/ic_add_team_member"/>
 
         <TextView
             android:id="@+id/tvName"

@@ -125,7 +125,7 @@ public class RecentMessageFgPresenter extends BasePresenter<IRecentMessageFgView
                         ImageView ivHeader = helper.getView(R.id.ivHeader);
                         UserInfo userInfo = DBManager.getInstance().getUserInfo(item.getTargetId());
                         Glide.with(mContext).load(userInfo == null ? null : userInfo.getPortraitUri())
-                                .placeholder(R.mipmap.default_header).error(R.mipmap.default_header).centerCrop().into(ivHeader);
+                                .placeholder(R.drawable.default_header).error(R.drawable.default_header).centerCrop().into(ivHeader);
                         helper.setText(R.id.tvDisplayName, userInfo == null ? "" : userInfo.getName())
                                 .setText(R.id.tvTime, TimeUtils.getMsgFormatTime(item.getReceivedTime()))
                                 .setViewVisibility(R.id.ngiv, View.GONE)

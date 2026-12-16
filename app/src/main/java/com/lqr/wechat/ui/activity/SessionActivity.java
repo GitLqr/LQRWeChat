@@ -148,7 +148,7 @@ public class SessionActivity extends BaseActivity<ISessionAtView, SessionAtPrese
 
     @Override
     public void initView() {
-        mIbToolbarMore.setImageResource(R.mipmap.ic_session_info);
+        mIbToolbarMore.setImageResource(R.drawable.ic_session_info);
         mIbToolbarMore.setVisibility(View.VISIBLE);
         mElEmotion.attachEditText(mEtContent);
         initEmotionKeyboard();
@@ -324,7 +324,7 @@ public class SessionActivity extends BaseActivity<ISessionAtView, SessionAtPrese
             public void setRecordingTipView() {
                 if (this.mRecordWindow != null) {
                     this.mStateIV.setVisibility(View.VISIBLE);
-                    this.mStateIV.setImageResource(R.mipmap.ic_volume_1);
+                    this.mStateIV.setImageResource(R.drawable.ic_volume_1);
                     this.mStateTV.setVisibility(View.VISIBLE);
                     this.mStateTV.setText(R.string.voice_rec);
                     this.mStateTV.setBackgroundResource(R.drawable.bg_voice_popup);
@@ -335,7 +335,7 @@ public class SessionActivity extends BaseActivity<ISessionAtView, SessionAtPrese
             @Override
             public void setAudioShortTipView() {
                 if (this.mRecordWindow != null) {
-                    mStateIV.setImageResource(R.mipmap.ic_volume_wraning);
+                    mStateIV.setImageResource(R.drawable.ic_volume_wraning);
                     mStateTV.setText(R.string.voice_short);
                 }
             }
@@ -345,7 +345,7 @@ public class SessionActivity extends BaseActivity<ISessionAtView, SessionAtPrese
                 if (this.mRecordWindow != null) {
                     this.mTimerTV.setVisibility(View.GONE);
                     this.mStateIV.setVisibility(View.VISIBLE);
-                    this.mStateIV.setImageResource(R.mipmap.ic_volume_cancel);
+                    this.mStateIV.setImageResource(R.drawable.ic_volume_cancel);
                     this.mStateTV.setVisibility(View.VISIBLE);
                     this.mStateTV.setText(R.string.voice_cancel);
                     this.mStateTV.setBackgroundResource(R.drawable.corner_voice_style);
@@ -384,28 +384,28 @@ public class SessionActivity extends BaseActivity<ISessionAtView, SessionAtPrese
                 }
                 switch (db / 5) {
                     case 0:
-                        this.mStateIV.setImageResource(R.mipmap.ic_volume_1);
+                        this.mStateIV.setImageResource(R.drawable.ic_volume_1);
                         break;
                     case 1:
-                        this.mStateIV.setImageResource(R.mipmap.ic_volume_2);
+                        this.mStateIV.setImageResource(R.drawable.ic_volume_2);
                         break;
                     case 2:
-                        this.mStateIV.setImageResource(R.mipmap.ic_volume_3);
+                        this.mStateIV.setImageResource(R.drawable.ic_volume_3);
                         break;
                     case 3:
-                        this.mStateIV.setImageResource(R.mipmap.ic_volume_4);
+                        this.mStateIV.setImageResource(R.drawable.ic_volume_4);
                         break;
                     case 4:
-                        this.mStateIV.setImageResource(R.mipmap.ic_volume_5);
+                        this.mStateIV.setImageResource(R.drawable.ic_volume_5);
                         break;
                     case 5:
-                        this.mStateIV.setImageResource(R.mipmap.ic_volume_6);
+                        this.mStateIV.setImageResource(R.drawable.ic_volume_6);
                         break;
                     case 6:
-                        this.mStateIV.setImageResource(R.mipmap.ic_volume_7);
+                        this.mStateIV.setImageResource(R.drawable.ic_volume_7);
                         break;
                     default:
-                        this.mStateIV.setImageResource(R.mipmap.ic_volume_8);
+                        this.mStateIV.setImageResource(R.drawable.ic_volume_8);
                 }
             }
         });
@@ -624,7 +624,7 @@ public class SessionActivity extends BaseActivity<ISessionAtView, SessionAtPrese
                             return true;
                         }
                     } else if (mElEmotion.isShown() && !mLlMore.isShown()) {
-                        mIvEmo.setImageResource(R.mipmap.ic_cheat_emo);
+                        mIvEmo.setImageResource(R.drawable.ic_cheat_emo);
                         return false;
                     }
                     showEmotionLayout();
@@ -654,7 +654,7 @@ public class SessionActivity extends BaseActivity<ISessionAtView, SessionAtPrese
     private void showAudioButton() {
         mBtnAudio.setVisibility(View.VISIBLE);
         mEtContent.setVisibility(View.GONE);
-        mIvAudio.setImageResource(R.mipmap.ic_cheat_keyboard);
+        mIvAudio.setImageResource(R.drawable.ic_cheat_keyboard);
 
         if (mFlEmotionView.isShown()) {
             if (mEmotionKeyboard != null) {
@@ -670,17 +670,17 @@ public class SessionActivity extends BaseActivity<ISessionAtView, SessionAtPrese
     private void hideAudioButton() {
         mBtnAudio.setVisibility(View.GONE);
         mEtContent.setVisibility(View.VISIBLE);
-        mIvAudio.setImageResource(R.mipmap.ic_cheat_voice);
+        mIvAudio.setImageResource(R.drawable.ic_cheat_voice);
     }
 
     private void showEmotionLayout() {
         mElEmotion.setVisibility(View.VISIBLE);
-        mIvEmo.setImageResource(R.mipmap.ic_cheat_keyboard);
+        mIvEmo.setImageResource(R.drawable.ic_cheat_keyboard);
     }
 
     private void hideEmotionLayout() {
         mElEmotion.setVisibility(View.GONE);
-        mIvEmo.setImageResource(R.mipmap.ic_cheat_emo);
+        mIvEmo.setImageResource(R.drawable.ic_cheat_emo);
     }
 
     private void showMoreLayout() {
@@ -696,7 +696,7 @@ public class SessionActivity extends BaseActivity<ISessionAtView, SessionAtPrese
         mLlMore.setVisibility(View.GONE);
         if (mEmotionKeyboard != null) {
             mEmotionKeyboard.interceptBackPress();
-            mIvEmo.setImageResource(R.mipmap.ic_cheat_emo);
+            mIvEmo.setImageResource(R.drawable.ic_cheat_emo);
         }
     }
 
@@ -704,7 +704,7 @@ public class SessionActivity extends BaseActivity<ISessionAtView, SessionAtPrese
     public void onBackPressed() {
         if (mElEmotion.isShown() || mLlMore.isShown()) {
             mEmotionKeyboard.interceptBackPress();
-            mIvEmo.setImageResource(R.mipmap.ic_cheat_emo);
+            mIvEmo.setImageResource(R.drawable.ic_cheat_emo);
         } else {
             super.onBackPressed();
         }

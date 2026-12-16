@@ -23,7 +23,7 @@
             android:layout_marginLeft="30px"
             android:layout_marginRight="@dimen/option_item_margin_right"
             android:scaleType="centerCrop"
-            android:src="@mipmap/default_header"/>
+            android:src="@drawable/default_header"/>
 
         <com.zhy.autolayout.AutoLinearLayout
             android:layout_width="0dp"
@@ -60,7 +60,7 @@
             android:layout_height="40px"
             android:layout_gravity="center_vertical"
             android:layout_marginRight="@dimen/option_item_margin_right"
-            android:src="@mipmap/ic_qr_code"/>
+            android:src="@drawable/ic_qr_code"/>
 
     </com.zhy.autolayout.AutoLinearLayout>
 
@@ -71,7 +71,7 @@
         android:background="@drawable/selector_common_item"
         app:left_image_margin_left="@dimen/option_item_margin_left"
         app:left_image_margin_right="@dimen/option_item_margin_right"
-        app:left_src="@mipmap/ic_photo_blue"
+        app:left_src="@drawable/ic_photo_blue"
         app:left_text="@string/jian_shu"
         app:left_text_color="@color/black0"
         app:left_text_size="16sp"/>
@@ -94,7 +94,7 @@
         android:background="@drawable/selector_common_item"
         app:left_image_margin_left="@dimen/option_item_margin_left"
         app:left_image_margin_right="@dimen/option_item_margin_right"
-        app:left_src="@mipmap/ic_sellection"
+        app:left_src="@drawable/ic_sellection"
         app:left_text="@string/csdn"
         app:left_text_color="@color/black0"
         app:left_text_size="16sp"/>
@@ -106,7 +106,7 @@
         android:background="@drawable/selector_common_item"
         app:left_image_margin_left="@dimen/option_item_margin_left"
         app:left_image_margin_right="@dimen/option_item_margin_right"
-        app:left_src="@mipmap/ic_wallet_blue"
+        app:left_src="@drawable/ic_wallet_blue"
         app:left_text="@string/oschina"
         app:left_text_color="@color/black0"
         app:left_text_size="16sp"/>
@@ -129,7 +129,7 @@
         android:background="@drawable/selector_common_item"
         app:left_image_margin_left="@dimen/option_item_margin_left"
         app:left_image_margin_right="@dimen/option_item_margin_right"
-        app:left_src="@mipmap/ic_card_pack"
+        app:left_src="@drawable/ic_card_pack"
         app:left_text="@string/github"
         app:left_text_color="@color/black0"
         app:left_text_size="16sp"/>
@@ -142,7 +142,7 @@
         android:visibility="gone"
         app:left_image_margin_left="@dimen/option_item_margin_left"
         app:left_image_margin_right="@dimen/option_item_margin_right"
-        app:left_src="@mipmap/ic_emo_yellow"
+        app:left_src="@drawable/ic_emo_yellow"
         app:left_text="@string/emotion"
         app:left_text_color="@color/black0"
         app:left_text_size="16sp"/>
@@ -155,7 +155,7 @@
         android:clickable="true"
         app:left_image_margin_left="@dimen/option_item_margin_left"
         app:left_image_margin_right="@dimen/option_item_margin_right"
-        app:left_src="@mipmap/ic_setting_blue"
+        app:left_src="@drawable/ic_setting_blue"
         app:left_text="@string/setting"
         app:left_text_color="@color/black0"
         app:left_text_size="16sp"/>

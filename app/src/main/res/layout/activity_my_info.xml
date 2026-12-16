@@ -41,7 +41,7 @@
                 android:layout_marginLeft="30px"
                 android:layout_marginRight="30px"
                 android:scaleType="centerCrop"
-                android:src="@mipmap/default_header"/>
+                android:src="@drawable/default_header"/>
         </com.zhy.autolayout.AutoLinearLayout>
 
         <View
@@ -97,7 +97,7 @@
             app:left_text_margin_left="30px"
             app:left_text_size="16sp"
             app:right_image_margin_right="40px"
-            app:right_src="@mipmap/ic_qr_code"/>
+            app:right_src="@drawable/ic_qr_code"/>
 
         <View
             style="@style/Line"

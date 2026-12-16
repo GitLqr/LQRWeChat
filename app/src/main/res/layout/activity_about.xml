@@ -23,7 +23,7 @@
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@mipmap/img_weixin"/>
+                android:src="@drawable/img_weixin"/>
 
             <TextView
                 android:layout_width="wrap_content"

@@ -3,13 +3,13 @@
                 android:oneshot="false"
     >
     <item
-        android:drawable="@mipmap/audio_animation_list_right_3"
+        android:drawable="@drawable/audio_animation_list_right_3"
         android:duration="300"></item>
     <item
-        android:drawable="@mipmap/audio_animation_list_right_1"
+        android:drawable="@drawable/audio_animation_list_right_1"
         android:duration="300"></item>
     <item
-        android:drawable="@mipmap/audio_animation_list_right_2"
+        android:drawable="@drawable/audio_animation_list_right_2"
         android:duration="300"></item>
 
 

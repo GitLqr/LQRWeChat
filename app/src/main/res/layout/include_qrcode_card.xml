@@ -22,7 +22,7 @@
                 android:layout_width="130px"
                 android:layout_height="130px"
                 android:scaleType="centerCrop"
-                android:src="@mipmap/default_header"/>
+                android:src="@drawable/default_header"/>
 
             <!--九宫格头像-->
             <com.lqr.ninegridimageview.LQRNineGridImageView
@@ -50,7 +50,7 @@
                 android:layout_height="30px"
                 android:layout_marginTop="22px"
                 android:scaleType="fitXY"
-                android:src="@mipmap/ic_gender_female"
+                android:src="@drawable/ic_gender_female"
                 android:visibility="gone"/>
 
         </com.zhy.autolayout.AutoLinearLayout>

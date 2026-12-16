@@ -42,7 +42,7 @@
             android:background="@drawable/selector_common_item"
             app:left_image_margin_left="@dimen/option_item_margin_left"
             app:left_image_margin_right="@dimen/option_item_margin_right"
-            app:left_src="@mipmap/ic_phone"
+            app:left_src="@drawable/ic_phone"
             app:left_text="@string/add_phone_contact"
             app:left_text_color="@color/black0"
             app:left_text_size="16sp"/>
@@ -73,7 +73,7 @@
                 android:layout_marginRight="30px"
                 android:background="@null"
                 android:drawableBottom="@drawable/shape_bottom_gray"
-                android:drawableLeft="@mipmap/ic_friend_search_gray"
+                android:drawableLeft="@drawable/ic_friend_search_gray"
                 android:drawablePadding="20px"
                 android:focusable="false"
                 android:gravity="bottom"
