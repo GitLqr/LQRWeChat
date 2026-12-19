@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.zhy.autolayout.AutoLinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="horizontal"
@@ -16,7 +17,7 @@
             android:id="@+id/tvTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="万科广场"
+            tools:text="万科广场"
             android:textColor="@color/gray0"
             android:textSize="16sp"/>
 
@@ -25,7 +26,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10px"
-            android:text="广东省深圳市龙岗区龙翔大道7188号"
+            tools:text="广东省深圳市龙岗区龙翔大道7188号"
             android:textColor="@color/gray1"
             android:textSize="12sp"/>
     </com.zhy.autolayout.AutoLinearLayout>

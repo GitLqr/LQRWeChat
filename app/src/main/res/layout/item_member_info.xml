@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"
              android:id="@+id/root"
              android:layout_width="match_parent"
              android:layout_height="wrap_content">
@@ -26,7 +26,7 @@
             android:layout_marginTop="3dp"
             android:gravity="center"
             android:singleLine="true"
-            android:text="1231"
+            tools:text="1231"
             android:textColor="@color/gray1"
             android:textSize="12sp"/>
     </LinearLayout>

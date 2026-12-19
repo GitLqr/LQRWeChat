@@ -82,7 +82,7 @@
                     android:background="@drawable/bg_unread"
                     android:gravity="center|bottom"
                     android:paddingBottom="3px"
-                    android:text="1"
+                    tools:text="1"
                     android:textColor="@color/white"
                     android:textSize="24px"
                     android:visibility="gone"/>
@@ -166,7 +166,7 @@
                     android:background="@drawable/bg_unread"
                     android:gravity="center|bottom"
                     android:paddingBottom="3px"
-                    android:text="1"
+                    tools:text="1"
                     android:textColor="@color/white"
                     android:textSize="24px"
                     android:visibility="gone"/>
@@ -262,7 +262,7 @@
                     android:background="@drawable/bg_unread"
                     android:gravity="center|bottom"
                     android:paddingBottom="3px"
-                    android:text="1"
+                    tools:text="1"
                     android:textColor="@color/white"
                     android:textSize="24px"
                     android:visibility="gone"/>

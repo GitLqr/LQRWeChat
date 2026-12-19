@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.zhy.autolayout.AutoFrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/flRoot"
     android:layout_width="match_parent"
@@ -55,7 +56,7 @@
                 android:layout_toRightOf="@id/rlHeader"
                 android:background="@drawable/shape_red_dot"
                 android:gravity="center"
-                android:text="99"
+                tools:text="99"
                 android:textColor="@color/white"
                 android:textSize="22px"
                 android:visibility="gone"/>
