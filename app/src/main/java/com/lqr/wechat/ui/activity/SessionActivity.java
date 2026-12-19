@@ -335,7 +335,7 @@ public class SessionActivity extends BaseActivity<ISessionAtView, SessionAtPrese
             @Override
             public void setAudioShortTipView() {
                 if (this.mRecordWindow != null) {
-                    mStateIV.setImageResource(R.drawable.ic_volume_wraning);
+                    mStateIV.setImageResource(R.drawable.ic_volume_warning);
                     mStateTV.setText(R.string.voice_short);
                 }
             }
@@ -624,7 +624,7 @@ public class SessionActivity extends BaseActivity<ISessionAtView, SessionAtPrese
                             return true;
                         }
                     } else if (mElEmotion.isShown() && !mLlMore.isShown()) {
-                        mIvEmo.setImageResource(R.drawable.ic_cheat_emo);
+                        mIvEmo.setImageResource(R.drawable.ic_chat_emo);
                         return false;
                     }
                     showEmotionLayout();
@@ -654,7 +654,7 @@ public class SessionActivity extends BaseActivity<ISessionAtView, SessionAtPrese
     private void showAudioButton() {
         mBtnAudio.setVisibility(View.VISIBLE);
         mEtContent.setVisibility(View.GONE);
-        mIvAudio.setImageResource(R.drawable.ic_cheat_keyboard);
+        mIvAudio.setImageResource(R.drawable.ic_chat_keyboard);
 
         if (mFlEmotionView.isShown()) {
             if (mEmotionKeyboard != null) {
@@ -670,17 +670,17 @@ public class SessionActivity extends BaseActivity<ISessionAtView, SessionAtPrese
     private void hideAudioButton() {
         mBtnAudio.setVisibility(View.GONE);
         mEtContent.setVisibility(View.VISIBLE);
-        mIvAudio.setImageResource(R.drawable.ic_cheat_voice);
+        mIvAudio.setImageResource(R.drawable.ic_chat_voice);
     }
 
     private void showEmotionLayout() {
         mElEmotion.setVisibility(View.VISIBLE);
-        mIvEmo.setImageResource(R.drawable.ic_cheat_keyboard);
+        mIvEmo.setImageResource(R.drawable.ic_chat_keyboard);
     }
 
     private void hideEmotionLayout() {
         mElEmotion.setVisibility(View.GONE);
-        mIvEmo.setImageResource(R.drawable.ic_cheat_emo);
+        mIvEmo.setImageResource(R.drawable.ic_chat_emo);
     }
 
     private void showMoreLayout() {
@@ -696,7 +696,7 @@ public class SessionActivity extends BaseActivity<ISessionAtView, SessionAtPrese
         mLlMore.setVisibility(View.GONE);
         if (mEmotionKeyboard != null) {
             mEmotionKeyboard.interceptBackPress();
-            mIvEmo.setImageResource(R.drawable.ic_cheat_emo);
+            mIvEmo.setImageResource(R.drawable.ic_chat_emo);
         }
     }
 
@@ -704,7 +704,7 @@ public class SessionActivity extends BaseActivity<ISessionAtView, SessionAtPrese
     public void onBackPressed() {
         if (mElEmotion.isShown() || mLlMore.isShown()) {
             mEmotionKeyboard.interceptBackPress();
-            mIvEmo.setImageResource(R.drawable.ic_cheat_emo);
+            mIvEmo.setImageResource(R.drawable.ic_chat_emo);
         } else {
             super.onBackPressed();
         }

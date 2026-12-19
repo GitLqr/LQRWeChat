@@ -135,7 +135,7 @@
                 android:id="@+id/imageView"
                 android:layout_width="80px"
                 android:layout_height="80px"
-                android:src="@drawable/ic_group_cheat"/>
+                android:src="@drawable/ic_group_chat"/>
 
             <com.zhy.autolayout.AutoLinearLayout
                 android:layout_width="match_parent"
@@ -270,7 +270,7 @@
             <ImageView
                 android:layout_width="80px"
                 android:layout_height="80px"
-                android:src="@drawable/ic_offical"/>
+                android:src="@drawable/ic_official"/>
 
             <com.zhy.autolayout.AutoLinearLayout
                 android:layout_width="match_parent"

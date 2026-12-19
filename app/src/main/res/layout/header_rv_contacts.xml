@@ -84,7 +84,7 @@
                 android:layout_height="80px"
                 android:layout_marginRight="10px"
                 android:layout_marginTop="10px"
-                android:src="@drawable/ic_group_cheat"/>
+                android:src="@drawable/ic_group_chat"/>
 
             <TextView
                 android:id="@+id/tvNewGroupUnread"
@@ -196,7 +196,7 @@
                 android:layout_height="80px"
                 android:layout_marginRight="10px"
                 android:layout_marginTop="10px"
-                android:src="@drawable/ic_offical"/>
+                android:src="@drawable/ic_official"/>
 
             <TextView
                 android:layout_width="15px"

@@ -51,7 +51,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:background="@null"
-                    android:drawableLeft="@drawable/ic_search1"
+                    android:drawableLeft="@drawable/ic_search_gray"
                     android:drawablePadding="10px"
                     android:hint="@string/search"
                     android:textColorHint="@color/gray2"

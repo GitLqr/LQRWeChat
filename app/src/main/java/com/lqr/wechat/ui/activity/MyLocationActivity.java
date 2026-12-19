@@ -230,7 +230,7 @@ public class MyLocationActivity extends BaseActivity<IMyLocationAtView, MyLocati
         if (i == TencentLocation.ERROR_OK && tencentLocation != null) {
             LatLng latLng = new LatLng(tencentLocation.getLatitude(), tencentLocation.getLongitude());
             if (myLocation == null) {
-                myLocation = mTencentMap.addMarker(new MarkerOptions().position(latLng).icon(BitmapDescriptorFactory.fromResource(R.drawable.arm)).anchor(0.5f, 0.8f));
+                myLocation = mTencentMap.addMarker(new MarkerOptions().position(latLng).icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_location_marker)).anchor(0.5f, 0.8f));
             }
             if (accuracy == null) {
                 accuracy = mTencentMap.addCircle(new CircleOptions().center(latLng).radius(tencentLocation.getAccuracy()).fillColor(0x440000ff).strokeWidth(0f));

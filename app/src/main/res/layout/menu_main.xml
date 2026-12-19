@@ -20,7 +20,7 @@
             android:layout_height="100px"
             android:layout_margin="0.5px"
             android:background="@color/colorPrimary"
-            android:drawableLeft="@drawable/ic_create_group_cheat"
+            android:drawableLeft="@drawable/ic_create_group_chat"
             android:drawablePadding="40px"
             android:gravity="center_vertical"
             android:paddingLeft="20px"

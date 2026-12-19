@@ -53,7 +53,7 @@
                 android:layout_marginBottom="15px"
                 android:layout_marginTop="15px"
                 android:scaleType="centerCrop"
-                android:src="@drawable/ic_search3"/>
+                android:src="@drawable/ic_search_green"/>
 
             <com.zhy.autolayout.AutoLinearLayout
                 android:layout_width="0dp"

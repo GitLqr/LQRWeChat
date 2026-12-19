@@ -94,7 +94,7 @@
         android:background="@drawable/selector_common_item"
         app:left_image_margin_left="@dimen/option_item_margin_left"
         app:left_image_margin_right="@dimen/option_item_margin_right"
-        app:left_src="@drawable/ic_sellection"
+        app:left_src="@drawable/ic_selection"
         app:left_text="@string/csdn"
         app:left_text_color="@color/black0"
         app:left_text_size="16sp"/>

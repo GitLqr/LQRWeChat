@@ -66,13 +66,13 @@
                     android:id="@+id/ivSaomaNormal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@drawable/alh"/>
+                    android:src="@drawable/ic_scan_tab_normal"/>
 
                 <ImageView
                     android:id="@+id/ivSaomaPress"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@drawable/ali"
+                    android:src="@drawable/ic_scan_tab_pressed"
                     android:visibility="gone"/>
 
 
@@ -104,13 +104,13 @@
                     android:id="@+id/ivFengmianNormal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@drawable/ale"/>
+                    android:src="@drawable/ic_cover_tab_normal"/>
 
                 <ImageView
                     android:id="@+id/ivFengmianPress"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@drawable/alf"
+                    android:src="@drawable/ic_cover_tab_pressed"
                     android:visibility="gone"/>
 
 
@@ -143,13 +143,13 @@
                     android:id="@+id/ivJiejingNormal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@drawable/alk"/>
+                    android:src="@drawable/ic_street_tab_normal"/>
 
                 <ImageView
                     android:id="@+id/ivJiejingPress"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@drawable/all"
+                    android:src="@drawable/ic_street_tab_pressed"
                     android:visibility="gone"/>
 
             </com.zhy.autolayout.AutoRelativeLayout>
@@ -181,13 +181,13 @@
                     android:id="@+id/ivFanyiNormal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@drawable/alm"/>
+                    android:src="@drawable/ic_translate_tab_normal"/>
 
                 <ImageView
                     android:id="@+id/ivFanyiPress"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@drawable/aln"
+                    android:src="@drawable/ic_translate_tab_pressed"
                     android:visibility="gone"/>
 
             </com.zhy.autolayout.AutoRelativeLayout>

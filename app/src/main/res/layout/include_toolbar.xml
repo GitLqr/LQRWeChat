@@ -116,7 +116,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="10px"
                     android:background="@null"
-                    android:drawableLeft="@drawable/ic_search"
+                    android:drawableLeft="@drawable/ic_search_white"
                     android:drawablePadding="10dp"
                     android:hint="@string/search"
                     android:maxLines="1"
