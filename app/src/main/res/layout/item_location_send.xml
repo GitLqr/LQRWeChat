@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
               xmlns:app="http://schemas.android.com/apk/res-auto"
+              xmlns:tools="http://schemas.android.com/tools"
               android:layout_width="match_parent"
               android:layout_height="match_parent"
               android:orientation="vertical">
@@ -19,7 +20,7 @@
         android:paddingLeft="5dp"
         android:paddingRight="5dp"
         android:paddingTop="2dp"
-        android:text="下午 5点"
+        tools:text="下午 5点"
         android:textColor="#fff"
         android:textSize="12sp"/>
 
@@ -81,7 +82,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="right"
                 android:layout_marginRight="10dp"
-                android:text="GitLqr"
+                tools:text="GitLqr"
                 android:textColor="#666666"
                 android:textSize="12sp"
                 android:visibility="visible"/>
@@ -102,7 +103,7 @@
                     android:minHeight="40dp"
                     android:paddingLeft="10dp"
                     android:paddingRight="10dp"
-                    android:text="嗯嗯嗯嗯嗯嗯嗯"
+                    tools:text="嗯嗯嗯嗯嗯嗯嗯"
                     android:textColor="#444444"
                     android:textColorLink="#666666"
                     android:textSize="12sp"/>
