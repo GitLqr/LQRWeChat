@@ -567,12 +567,12 @@ public class SessionActivity extends BaseActivity<ISessionAtView, SessionAtPrese
                     //匹配对方正在输入的是文本消息还是语音消息
                     if (objectName.equals(textTag.value())) {
                         //显示“对方正在输入”
-//                        setToolbarSubTitle(UIUtils.getString(R.string.SET_TEXT_TYPING_TITLE));
-                        setToolbarTitle(UIUtils.getString(R.string.SET_TEXT_TYPING_TITLE));
+//                        setToolbarSubTitle(UIUtils.getString(R.string.set_text_typing_title));
+                        setToolbarTitle(UIUtils.getString(R.string.set_text_typing_title));
                     } else if (objectName.equals(voiceTag.value())) {
                         //显示“对方正在讲话”
-//                        setToolbarSubTitle(UIUtils.getString(R.string.SET_VOICE_TYPING_TITLE));
-                        setToolbarTitle(UIUtils.getString(R.string.SET_VOICE_TYPING_TITLE));
+//                        setToolbarSubTitle(UIUtils.getString(R.string.set_voice_typing_title));
+                        setToolbarTitle(UIUtils.getString(R.string.set_voice_typing_title));
                     }
                 } else {
                     //当前会话没有用户正在输入，标题栏仍显示原来标题

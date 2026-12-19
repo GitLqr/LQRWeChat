@@ -113,7 +113,7 @@ public class RegisterAtPresenter extends BasePresenter<IRegisterAtView> {
             return;
         }
         if (TextUtils.isEmpty(code)) {
-            UIUtils.showToast(UIUtils.getString(R.string.vertify_code_not_empty));
+            UIUtils.showToast(UIUtils.getString(R.string.verify_code_not_empty));
             return;
         }
 

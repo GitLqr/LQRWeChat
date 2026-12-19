@@ -40,8 +40,8 @@ public class RegisterActivity extends BaseActivity<IRegisterAtView, RegisterAtPr
     EditText mEtVerifyCode;
     @Bind(R.id.btnSendCode)
     Button mBtnSendCode;
-    @Bind(R.id.vLineVertifyCode)
-    View mVLineVertifyCode;
+    @Bind(R.id.vLineVerifyCode)
+    View mVLineVerifyCode;
 
     @Bind(R.id.btnRegister)
     Button mBtnRegister;
@@ -65,7 +65,7 @@ public class RegisterActivity extends BaseActivity<IRegisterAtView, RegisterAtPr
         InputFocusHelper.bindUnderline(mEtNick, mVLineNick);
         InputFocusHelper.bindUnderline(mEtPwd, mVLinePwd);
         InputFocusHelper.bindUnderline(mEtPhone, mVLinePhone);
-        InputFocusHelper.bindUnderline(mEtVerifyCode, mVLineVertifyCode);
+        InputFocusHelper.bindUnderline(mEtVerifyCode, mVLineVerifyCode);
 
         mIvSeePwd.setOnClickListener(v -> {
 

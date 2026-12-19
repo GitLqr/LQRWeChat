@@ -73,7 +73,7 @@
             android:drawablePadding="20px"
             android:focusable="false"
             android:gravity="bottom"
-            android:hint="@string/add_tag_to_classfy_contacts"
+            android:hint="@string/add_tag_to_classify_contacts"
             android:textColorHint="@color/gray3"
             android:textSize="14sp"
             android:visibility="visible"/>

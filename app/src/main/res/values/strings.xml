@@ -35,7 +35,7 @@
     <string name="phone_not_empty">手机号不能为空</string>
     <string name="password_not_empty">密码不能为空</string>
     <string name="nickname_not_empty">昵称不能为空</string>
-    <string name="vertify_code_not_empty">验证码不能为空</string>
+    <string name="verify_code_not_empty">验证码不能为空</string>
     <string name="disconnect_server">与服务器失联</string>
 
     <!--注册-->
@@ -70,7 +70,7 @@
     <string name="count_of_contacts">%1$d位联系人</string>
 
     <!--发现-->
-    <string name="friend_cicle">朋友圈</string>
+    <string name="friend_circle">朋友圈</string>
     <string name="scan">扫一扫</string>
     <string name="shake">摇一摇</string>
     <string name="people_nearby">附近的人</string>
@@ -127,7 +127,7 @@
     <string name="translate">翻译</string>
     <string name="qr_cord_or_bar_code">二维码/条码</string>
     <string name="cover_or_movie_poster">封面/电影海报</string>
-    <string name="select_qr_code_from_ablum">从相册选取二维码</string>
+    <string name="select_qr_code_from_album">从相册选取二维码</string>
     <string name="scan_fail">扫描失败</string>
     <string name="open_camera_error">打开相机出错</string>
     <string name="this_account_was_your_friend">该用户已经是您的好友</string>
@@ -157,7 +157,7 @@
     <!--修改备注-->
     <string name="alias">备注名</string>
     <string name="tag">标签</string>
-    <string name="add_tag_to_classfy_contacts">添加标签对联系人进行分类</string>
+    <string name="add_tag_to_classify_contacts">添加标签对联系人进行分类</string>
     <string name="phone_number">电话号码</string>
     <string name="add_phone_number">添加电话号码</string>
     <string name="describe">描述</string>
@@ -180,8 +180,8 @@
     <string name="wx_red_pack">微信红包</string>
     <string name="file_out_of_date">文件已过期</string>
     <string name="open_file_failed">没有可以打开该文件的程序</string>
-    <string name="SET_TEXT_TYPING_TITLE">对方正在输入</string>
-    <string name="SET_VOICE_TYPING_TITLE">对方正在讲话</string>
+    <string name="set_text_typing_title">对方正在输入</string>
+    <string name="set_voice_typing_title">对方正在讲话</string>
 
     <string name="voice_rec">手指上滑，取消发送</string>
     <string name="voice_cancel">松开手指，取消发送</string>

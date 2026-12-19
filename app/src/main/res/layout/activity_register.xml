@@ -220,7 +220,7 @@
         </com.zhy.autolayout.AutoLinearLayout>
 
         <View
-            android:id="@+id/vLineVertifyCode"
+            android:id="@+id/vLineVerifyCode"
             style="@style/Line"
             />
 

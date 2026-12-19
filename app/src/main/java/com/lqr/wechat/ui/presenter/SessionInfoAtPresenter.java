@@ -365,7 +365,7 @@ public class SessionInfoAtPresenter extends BasePresenter<ISessionInfoAtView> {
         EditText etName = (EditText) view.findViewById(R.id.etName);
         etName.setText(mDisplayName);
         etName.setSelection(mDisplayName.length());
-        view.findViewById(R.id.tvCancle).setOnClickListener(v -> mSetDisplayNameDialog.dismiss());
+        view.findViewById(R.id.tvCancel).setOnClickListener(v -> mSetDisplayNameDialog.dismiss());
         view.findViewById(R.id.tvOk).setOnClickListener(v -> {
             String displayName = etName.getText().toString().trim();
             if (!TextUtils.isEmpty(displayName)) {

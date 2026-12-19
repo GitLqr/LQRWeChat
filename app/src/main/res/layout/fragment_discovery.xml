@@ -13,7 +13,7 @@
         app:left_image_margin_left="@dimen/option_item_margin_left"
         app:left_image_margin_right="@dimen/option_item_margin_right"
         app:left_src="@drawable/ic_friend_circle"
-        app:left_text="@string/friend_cicle"
+        app:left_text="@string/friend_circle"
         app:left_text_color="@color/black0"
         app:left_text_size="16sp"/>
 

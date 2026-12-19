@@ -178,7 +178,7 @@ public class ScanActivity extends BaseActivity<IScanAtView, ScanAtPresenter> imp
 
     private void showPopupMenu() {
         new BottomMenuPopup(this)
-                .addItem(R.string.select_qr_code_from_ablum, () -> {
+                .addItem(R.string.select_qr_code_from_album, () -> {
                     Intent intent = new Intent(ScanActivity.this, ImageGridActivity.class);
                     startActivityForResult(intent, AppConst.RequestCode.SCAN_IMAGE);
                 })
