@@ -169,7 +169,7 @@
             android:drawablePadding="20px"
             android:focusable="false"
             android:gravity="bottom"
-            android:hint="添加更多备注信息"
+            android:hint="@string/add_more_alias_info"
             android:textColorHint="@color/gray3"
             android:textSize="14sp"
             android:visibility="visible"/>

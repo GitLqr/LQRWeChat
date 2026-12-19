@@ -72,7 +72,7 @@ public class CreateGroupActivity extends BaseActivity<ICreateGroupAtView, Create
                 mPresenter.addGroupMembers();
             }
         });
-        mHeaderView.findViewById(R.id.tvSelectOneGroup).setOnClickListener(v -> UIUtils.showToast("选择一个群"));
+        mHeaderView.findViewById(R.id.tvSelectOneGroup).setOnClickListener(v -> UIUtils.showToast(UIUtils.getString(R.string.select_one_group)));
         QuickIndexBarHelper.bind(mQib, mRvContacts, mTvLetter);
     }
 

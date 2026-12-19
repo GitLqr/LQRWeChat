@@ -223,7 +223,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="15dp"
                         android:layout_weight="1"
-                        android:text="保存到通讯录"
+                        android:text="@string/save_to_contacts"
                         android:textColor="@color/black0"
                         android:textSize="16sp"/>
 

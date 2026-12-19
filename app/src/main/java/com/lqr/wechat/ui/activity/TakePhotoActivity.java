@@ -104,7 +104,7 @@ public class TakePhotoActivity extends SimpleActivity {
 
     @PermissionFail(requestCode = AppConst.RequestCode.PERMISSION)
     public void permissionFail() {
-        UIUtils.showToast("获取相机权限失败");
+        UIUtils.showToast(UIUtils.getString(R.string.camera_permission_failed));
     }
 
     @Override

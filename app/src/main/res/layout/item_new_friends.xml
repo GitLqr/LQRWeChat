@@ -62,7 +62,7 @@
             android:layout_marginLeft="20px"
             android:gravity="right"
             android:singleLine="true"
-            android:text="已添加"
+            android:text="@string/added"
             android:textColor="@color/gray3"
             android:textSize="12sp"
             android:visibility="gone"/>
@@ -74,7 +74,7 @@
             android:layout_marginLeft="20px"
             android:gravity="right"
             android:singleLine="true"
-            android:text="等待验证"
+            android:text="@string/waiting_verify"
             android:textColor="@color/gray3"
             android:textSize="12sp"
             android:visibility="gone"/>
@@ -87,7 +87,7 @@
             android:layout_height="60px"
             android:layout_marginLeft="20px"
             android:background="@drawable/bg_btn_green_r3"
-            android:text="接受"
+            android:text="@string/accept"
             android:textColor="@color/white"
             android:textSize="13sp"
             android:visibility="gone"/>

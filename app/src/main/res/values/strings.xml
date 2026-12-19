@@ -266,4 +266,14 @@
     <string name="login_with_sms">用短信验证码登录</string>
     <string name="login_problem">登录遇到问题?</string>
     <string name="login_other_way">使用其他方式登录</string>
+    <string name="retry">重试</string>
+    <string name="added">已添加</string>
+    <string name="waiting_verify">等待验证</string>
+    <string name="accept">接受</string>
+    <string name="receive_red_packet">领取红包</string>
+    <string name="add_more_alias_info">添加更多备注信息</string>
+    <string name="save_to_contacts">保存到通讯录</string>
+    <string name="scan_barcode_tip">将条码放入框内，即可自动扫描</string>
+    <string name="scan_qrcode_tip">将二维码/条码放入框内，即可自动扫描</string>
+    <string name="camera_permission_failed">获取相机权限失败</string>
 </resources>

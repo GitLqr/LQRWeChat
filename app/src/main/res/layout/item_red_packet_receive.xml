@@ -96,7 +96,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
-                        android:text="重试"
+                        android:text="@string/retry"
                         android:visibility="gone"/>
                 </LinearLayout>
 
@@ -124,7 +124,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="领取红包"
+                            android:text="@string/receive_red_packet"
                             android:textColor="@color/white"
                             android:textSize="14sp"/>
 
@@ -137,7 +137,7 @@
                         android:layout_alignParentBottom="true"
                         android:layout_marginBottom="5dp"
                         android:layout_marginLeft="23dp"
-                        android:text="微信红包"
+                        android:text="@string/wx_red_pack"
                         android:textColor="@color/gray0"
                         android:textSize="12sp"/>
                 </RelativeLayout>
