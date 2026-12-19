@@ -26,7 +26,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="20px"
                 android:layout_weight="1"
-                android:text="国家/地区"
+                android:text="@string/area"
                 android:textColor="@color/black0"
                 android:textSize="28px"/>
 
@@ -34,7 +34,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginRight="20px"
-                android:text="中国"
+                android:text="@string/china"
                 android:textColor="@color/green1"
                 android:textSize="28px"/>
 
@@ -55,7 +55,7 @@
             <TextView
                 android:layout_width="120px"
                 android:layout_height="wrap_content"
-                android:text="+86"
+                android:text="@string/area_code_china"
                 android:textColor="@color/black0"
                 android:textSize="28px"/>
 
@@ -64,7 +64,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@null"
-                android:hint="你的手机号码"
+                android:hint="@string/phone_hint"
                 android:inputType="phone"
                 android:text=""
                 android:textColorHint="@color/gray3"
@@ -88,7 +88,7 @@
             <TextView
                 android:layout_width="120px"
                 android:layout_height="wrap_content"
-                android:text="密码"
+                android:text="@string/password"
                 android:textColor="@color/black0"
                 android:textSize="28px"/>
 
@@ -97,7 +97,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@null"
-                android:hint="填写密码"
+                android:hint="@string/password_hint"
                 android:inputType="textPassword"
                 android:text=""
                 android:textColorHint="@color/gray3"
@@ -118,7 +118,7 @@
             android:layout_marginTop="30px"
             android:background="@drawable/selector_login_btn"
             android:enabled="true"
-            android:text="登录"
+            android:text="@string/login"
             android:textColor="@color/selector_login_btn"
             android:textSize="30px"/>
 
@@ -126,7 +126,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="用短信验证码登录"
+            android:text="@string/login_with_sms"
             android:textColor="@color/blue0"
             android:textSize="28px"/>
     </com.zhy.autolayout.AutoLinearLayout>
@@ -151,7 +151,7 @@
                 android:layout_weight="1"
                 android:gravity="center"
                 android:padding="10px"
-                android:text="登录遇到问题?"
+                android:text="@string/login_problem"
                 android:textColor="@color/blue0"
                 android:textSize="28px"/>
 
@@ -167,7 +167,7 @@
                 android:layout_weight="1"
                 android:gravity="center"
                 android:padding="10px"
-                android:text="使用其他方式登录"
+                android:text="@string/login_other_way"
                 android:textColor="@color/blue0"
                 android:textSize="28px"/>
         </com.zhy.autolayout.AutoLinearLayout>

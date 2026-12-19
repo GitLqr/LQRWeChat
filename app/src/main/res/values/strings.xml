@@ -257,4 +257,13 @@
     <string name="terms_of_use_and_privacy_policy">使用条款和隐私政策</string>
     <string name="GitLqr_personal_development">GitLqr个人开发</string>
     <string name="fun_and_enjoy">兴趣使然</string>
+    <string name="china">中国</string>
+    <string name="area_code_china">+86</string>
+    <string name="phone_hint">你的手机号码</string>
+    <string name="password_hint">填写密码</string>
+    <string name="nickname_hint">例如：陈晨</string>
+    <string name="verify_code_hint">请输入验证码</string>
+    <string name="login_with_sms">用短信验证码登录</string>
+    <string name="login_problem">登录遇到问题?</string>
+    <string name="login_other_way">使用其他方式登录</string>
 </resources>

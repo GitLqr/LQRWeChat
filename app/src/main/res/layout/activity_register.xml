@@ -47,7 +47,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@null"
-                        android:hint="例如：陈晨"
+                        android:hint="@string/nickname_hint"
                         android:textColorHint="@color/gray3"
                         android:textSize="28px"/>
 
@@ -90,7 +90,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginRight="20px"
-                android:text="中国"
+                android:text="@string/china"
                 android:textColor="@color/green1"
                 android:textSize="28px"/>
 
@@ -112,7 +112,7 @@
                 android:id="@+id/tvAreaCode"
                 android:layout_width="120px"
                 android:layout_height="wrap_content"
-                android:text="+86"
+                android:text="@string/area_code_china"
                 android:textColor="@color/black0"
                 android:textSize="28px"/>
 
@@ -121,7 +121,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@null"
-                android:hint="你的手机号码"
+                android:hint="@string/phone_hint"
                 android:inputType="phone"
                 android:text=""
                 android:textColorHint="@color/gray3"
@@ -159,7 +159,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginRight="56px"
                     android:background="@null"
-                    android:hint="填写密码"
+                    android:hint="@string/password_hint"
                     android:inputType="textPassword"
                     android:text=""
                     android:textColorHint="@color/gray3"
@@ -203,7 +203,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:background="@null"
-                android:hint="请输入验证码"
+                android:hint="@string/verify_code_hint"
                 android:text=""
                 android:textColorHint="@color/gray3"
                 android:textSize="28px"/>
@@ -213,7 +213,7 @@
                 android:layout_width="200px"
                 android:layout_height="70px"
                 android:background="@drawable/selector_register_send_code"
-                android:text="发送验证码"
+                android:text="@string/send_code_btn_normal_tip"
                 android:textColor="@color/white"
                 android:textSize="28px"/>
 
@@ -232,7 +232,7 @@
             android:layout_marginTop="40px"
             android:background="@drawable/selector_login_btn"
             android:enabled="false"
-            android:text="注册"
+            android:text="@string/register"
             android:textColor="@color/selector_login_btn"
             android:textSize="30px"/>
     </com.zhy.autolayout.AutoLinearLayout>
