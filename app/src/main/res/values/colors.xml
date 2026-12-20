@@ -39,4 +39,9 @@
     <!--快速索引bar颜色-->
     <color name="side_bar">#919091</color>
     <color name="side_bar_pressed">#BFBFBF</color>
+
+    <!--聊天 item 颜色-->
+    <color name="chat_text">#444444</color>
+    <color name="chat_name">#666666</color>
+    <color name="chat_link">#3655bf</color>
 </resources>

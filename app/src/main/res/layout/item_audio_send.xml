@@ -10,19 +10,8 @@
 
     <TextView
         android:id="@+id/tvTime"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:layout_margin="10dp"
-        android:background="@drawable/shape_notification_bg"
-        android:gravity="center"
-        android:paddingBottom="2dp"
-        android:paddingLeft="5dp"
-        android:paddingRight="5dp"
-        android:paddingTop="2dp"
-        tools:text="下午 5点"
-        android:textColor="#fff"
-        android:textSize="12sp"/>
+        style="@style/ChatTime"
+        tools:text="下午 5点"/>
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -79,13 +68,11 @@
 
             <TextView
                 android:id="@+id/tvName"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginRight="10dp"
-                tools:text="GitLqr"
-                android:textColor="#666666"
-                android:textSize="12sp"
-                android:visibility="visible"/>
+                android:layout_gravity="end"
+                android:layout_marginLeft="@dimen/chat_name_margin"
+                android:layout_marginRight="@dimen/chat_name_margin"
+                style="@style/ChatName"
+                tools:text="昵称"/>
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -119,11 +106,7 @@
 
         <de.hdodenhof.circleimageview.CircleImageView
             android:id="@+id/ivAvatar"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:focusable="false"
-            android:focusableInTouchMode="false"
-            android:src="@drawable/default_header"/>
+            style="@style/ChatAvatar"/>
     </LinearLayout>
 
 </LinearLayout>
