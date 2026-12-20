@@ -64,12 +64,8 @@
             android:textSize="16sp"/>
 
         <com.kyleduo.switchbutton.SwitchButton
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            style="@style/OptionSwitch"
             android:layout_marginRight="30px"
-            app:kswBackDrawable="@drawable/ios_back_drawable"
-            app:kswBackMeasureRatio="1.8"
-            app:kswThumbDrawable="@drawable/ios_thumb_selector"
             app:kswThumbMarginBottom="-8px"
             app:kswThumbMarginLeft="-4px"
             app:kswThumbMarginRight="-4px"

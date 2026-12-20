@@ -36,16 +36,12 @@
             android:textSize="30px"/>
 
         <com.lqr.optionitemview.OptionItemView
-            style="@style/OptionItem"
+            style="@style/ClickableOptionItem"
             android:layout_height="130px"
             android:layout_marginTop="85px"
-            android:background="@drawable/selector_common_item"
-            app:left_image_margin_left="@dimen/option_item_margin_left"
-            app:left_image_margin_right="@dimen/option_item_margin_right"
+            android:background="@drawable/selector_option_item"
             app:left_src="@drawable/ic_phone"
-            app:left_text="@string/add_phone_contact"
-            app:left_text_color="@color/black0"
-            app:left_text_size="16sp"/>
+            app:left_text="@string/add_phone_contact"/>
 
     </com.zhy.autolayout.AutoLinearLayout>
 

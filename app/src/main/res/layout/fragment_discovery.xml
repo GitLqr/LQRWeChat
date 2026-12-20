@@ -7,28 +7,20 @@
     android:orientation="vertical">
 
     <com.lqr.optionitemview.OptionItemView
-        style="@style/OptionItem"
+        style="@style/ClickableOptionItem"
         android:layout_marginTop="@dimen/option_item_margin_top"
-        android:background="@drawable/selector_common_item"
-        app:left_image_margin_left="@dimen/option_item_margin_left"
-        app:left_image_margin_right="@dimen/option_item_margin_right"
+        android:background="@drawable/selector_option_item"
         app:left_src="@drawable/ic_friend_circle"
-        app:left_text="@string/friend_circle"
-        app:left_text_color="@color/black0"
-        app:left_text_size="16sp"/>
+        app:left_text="@string/friend_circle"/>
 
 
     <com.lqr.optionitemview.OptionItemView
+        style="@style/ClickableOptionItem"
         android:id="@+id/oivScan"
-        style="@style/OptionItem"
         android:layout_marginTop="@dimen/option_item_margin_top"
-        android:background="@drawable/selector_common_item"
-        app:left_image_margin_left="@dimen/option_item_margin_left"
-        app:left_image_margin_right="@dimen/option_item_margin_right"
+        android:background="@drawable/selector_option_item"
         app:left_src="@drawable/ic_scan_blue"
-        app:left_text="@string/scan"
-        app:left_text_color="@color/black0"
-        app:left_text_size="16sp"/>
+        app:left_text="@string/scan"/>
 
     <com.zhy.autolayout.AutoRelativeLayout
         android:layout_width="match_parent"
@@ -43,38 +35,26 @@
     </com.zhy.autolayout.AutoRelativeLayout>
 
     <com.lqr.optionitemview.OptionItemView
-        style="@style/OptionItem"
-        android:background="@drawable/selector_common_item"
-        app:left_image_margin_left="@dimen/option_item_margin_left"
-        app:left_image_margin_right="@dimen/option_item_margin_right"
+        style="@style/ClickableOptionItem"
+        android:background="@drawable/selector_option_item"
         app:left_src="@drawable/ic_shake_blue"
-        app:left_text="@string/shake"
-        app:left_text_color="@color/black0"
-        app:left_text_size="16sp"/>
+        app:left_text="@string/shake"/>
 
     <com.lqr.optionitemview.OptionItemView
+        style="@style/ClickableOptionItem"
         android:id="@+id/oivNearby"
-        style="@style/OptionItem"
         android:layout_marginTop="@dimen/option_item_margin_top"
-        android:background="@drawable/selector_common_item"
-        app:left_image_margin_left="@dimen/option_item_margin_left"
-        app:left_image_margin_right="@dimen/option_item_margin_right"
+        android:background="@drawable/selector_option_item"
         app:left_src="@drawable/ic_around_blue"
-        app:left_text="@string/people_nearby"
-        app:left_text_color="@color/black0"
-        app:left_text_size="16sp"/>
+        app:left_text="@string/people_nearby"/>
 
     <com.lqr.optionitemview.OptionItemView
+        style="@style/ClickableOptionItem"
         android:id="@+id/oivShop"
-        style="@style/OptionItem"
         android:layout_marginTop="@dimen/option_item_margin_top"
-        android:background="@drawable/selector_common_item"
-        app:left_image_margin_left="@dimen/option_item_margin_left"
-        app:left_image_margin_right="@dimen/option_item_margin_right"
+        android:background="@drawable/selector_option_item"
         app:left_src="@drawable/ic_shop_red"
-        app:left_text="@string/shopping"
-        app:left_text_color="@color/black0"
-        app:left_text_size="16sp"/>
+        app:left_text="@string/shopping"/>
 
     <com.zhy.autolayout.AutoRelativeLayout
         android:layout_width="match_parent"
@@ -91,7 +71,7 @@
     <com.lqr.optionitemview.OptionItemView
         android:id="@+id/oivGame"
         style="@style/OptionItem"
-        android:background="@drawable/selector_common_item"
+        android:background="@drawable/selector_option_item"
         app:left_image_margin_left="@dimen/option_item_margin_left"
         app:left_image_margin_right="@dimen/option_item_margin_right"
         app:left_src="@drawable/ic_game"

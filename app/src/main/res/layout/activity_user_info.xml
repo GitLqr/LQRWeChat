@@ -91,7 +91,7 @@
             android:id="@+id/oivAliasAndTag"
             style="@style/OptionItem"
             android:layout_marginTop="20dp"
-            android:background="@drawable/selector_common_item"
+            android:background="@drawable/selector_option_item"
             app:left_text="@string/set_alias_and_tag"/>
 
         <com.zhy.autolayout.AutoLinearLayout
@@ -230,7 +230,7 @@
                 <com.lqr.optionitemview.OptionItemView
                     android:id="@+id/oivAlias"
                     style="@style/OptionItem"
-                    android:background="@drawable/selector_common_item"
+                    android:background="@drawable/selector_option_item"
                     app:left_image_margin_left="40px"
                     app:left_image_margin_right="36px"
                     app:left_src="@drawable/ic_friend_remark"
@@ -239,7 +239,7 @@
 
                 <com.lqr.optionitemview.OptionItemView
                     style="@style/OptionItem"
-                    android:background="@drawable/selector_common_item"
+                    android:background="@drawable/selector_option_item"
                     android:visibility="gone"
                     app:left_image_margin_left="40px"
                     app:left_image_margin_right="36px"
@@ -250,7 +250,7 @@
                 <com.lqr.optionitemview.OptionItemView
                     android:id="@+id/oivAddToBlackList"
                     style="@style/OptionItem"
-                    android:background="@drawable/selector_common_item"
+                    android:background="@drawable/selector_option_item"
                     android:visibility="gone"
                     app:left_image_margin_left="40px"
                     app:left_image_margin_right="36px"
@@ -261,7 +261,7 @@
                 <com.lqr.optionitemview.OptionItemView
                     android:id="@+id/oivDelete"
                     style="@style/OptionItem"
-                    android:background="@drawable/selector_common_item"
+                    android:background="@drawable/selector_option_item"
                     app:left_image_margin_left="40px"
                     app:left_image_margin_right="36px"
                     app:left_src="@drawable/ic_friend_delete"
@@ -270,7 +270,7 @@
 
                 <com.lqr.optionitemview.OptionItemView
                     style="@style/OptionItem"
-                    android:background="@drawable/selector_common_item"
+                    android:background="@drawable/selector_option_item"
                     android:visibility="gone"
                     app:left_image_margin_left="40px"
                     app:left_image_margin_right="36px"

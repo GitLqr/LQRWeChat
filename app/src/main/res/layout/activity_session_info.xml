@@ -42,17 +42,12 @@
                 android:visibility="visible">
 
                 <com.lqr.optionitemview.OptionItemView
+                    style="@style/TextOptionItem"
                     android:id="@+id/oivGroupName"
-                    style="@style/OptionItem"
-                    android:background="@drawable/selector_option_item"
                     app:left_text="@string/group_name"
-                    app:left_text_color="@color/black0"
                     app:left_text_margin_left="@dimen/option_item_margin_left"
-                    app:left_text_size="16sp"
                     app:right_text="@string/untitled"
-                    app:right_text_color="@color/gray2"
-                    app:right_text_margin_right="@dimen/option_item_margin_right"
-                    app:right_text_size="14sp"/>
+                    app:right_text_style="@style/TextOptionItemRightText"/>
 
                 <View
                     style="@style/Line"
@@ -61,13 +56,10 @@
                     />
 
                 <com.lqr.optionitemview.OptionItemView
+                    style="@style/TextOptionItem"
                     android:id="@+id/oivQRCordCard"
-                    style="@style/OptionItem"
-                    android:background="@drawable/selector_option_item"
                     app:left_text="@string/group_qr_code"
-                    app:left_text_color="@color/black0"
                     app:left_text_margin_left="@dimen/option_item_margin_left"
-                    app:left_text_size="16sp"
                     app:right_image_margin_right="@dimen/option_item_margin_right"
                     app:right_src="@drawable/ic_qr_code"/>
 
@@ -125,14 +117,11 @@
                     />
 
                 <com.lqr.optionitemview.OptionItemView
+                    style="@style/TextOptionItem"
                     android:id="@+id/oivTeamManage"
-                    style="@style/OptionItem"
-                    android:background="@drawable/selector_option_item"
                     android:visibility="gone"
                     app:left_text="群管理"
-                    app:left_text_color="@color/black0"
-                    app:left_text_margin_left="@dimen/option_item_margin_left"
-                    app:left_text_size="16sp"/>
+                    app:left_text_margin_left="@dimen/option_item_margin_left"/>
             </com.zhy.autolayout.AutoLinearLayout>
 
             <com.zhy.autolayout.AutoLinearLayout
@@ -158,12 +147,8 @@
                         android:textSize="16sp"/>
 
                     <com.kyleduo.switchbutton.SwitchButton
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        style="@style/OptionSwitch"
                         android:layout_marginRight="@dimen/option_item_margin_right"
-                        app:kswBackDrawable="@drawable/ios_back_drawable"
-                        app:kswBackMeasureRatio="1.8"
-                        app:kswThumbDrawable="@drawable/ios_thumb_selector"
                         app:kswThumbMarginBottom="-4dp"
                         app:kswThumbMarginLeft="-2dp"
                         app:kswThumbMarginRight="-2dp"
@@ -192,13 +177,9 @@
                         android:textSize="16sp"/>
 
                     <com.kyleduo.switchbutton.SwitchButton
+                        style="@style/OptionSwitch"
                         android:id="@+id/sbToTop"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
                         android:layout_marginRight="@dimen/option_item_margin_right"
-                        app:kswBackDrawable="@drawable/ios_back_drawable"
-                        app:kswBackMeasureRatio="1.8"
-                        app:kswThumbDrawable="@drawable/ios_thumb_selector"
                         app:kswThumbMarginBottom="-4dp"
                         app:kswThumbMarginLeft="-2dp"
                         app:kswThumbMarginRight="-2dp"
@@ -228,12 +209,8 @@
                         android:textSize="16sp"/>
 
                     <com.kyleduo.switchbutton.SwitchButton
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        style="@style/OptionSwitch"
                         android:layout_marginRight="15dp"
-                        app:kswBackDrawable="@drawable/ios_back_drawable"
-                        app:kswBackMeasureRatio="1.8"
-                        app:kswThumbDrawable="@drawable/ios_thumb_selector"
                         app:kswThumbMarginBottom="-4dp"
                         app:kswThumbMarginLeft="-2dp"
                         app:kswThumbMarginRight="-2dp"
@@ -252,17 +229,12 @@
                 android:visibility="visible">
 
                 <com.lqr.optionitemview.OptionItemView
+                    style="@style/TextOptionItem"
                     android:id="@+id/oivNickNameInGroup"
-                    style="@style/OptionItem"
-                    android:background="@drawable/selector_option_item"
                     app:left_text="@string/my_nickname_in_this_group"
-                    app:left_text_color="@color/black0"
                     app:left_text_margin_left="@dimen/option_item_margin_left"
-                    app:left_text_size="16sp"
                     app:right_text="沧晓"
-                    app:right_text_color="@color/gray2"
-                    app:right_text_margin_right="@dimen/option_item_margin_right"
-                    app:right_text_size="14sp"/>
+                    app:right_text_style="@style/TextOptionItemRightText"/>
 
 
                 <View
@@ -289,14 +261,10 @@
                         android:textSize="16sp"/>
 
                     <com.kyleduo.switchbutton.SwitchButton
+                        style="@style/OptionSwitch"
                         android:id="@+id/sbShowNickName"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
                         android:layout_marginRight="@dimen/option_item_margin_right"
                         android:clickable="false"
-                        app:kswBackDrawable="@drawable/ios_back_drawable"
-                        app:kswBackMeasureRatio="1.8"
-                        app:kswThumbDrawable="@drawable/ios_thumb_selector"
                         app:kswThumbMarginBottom="-4dp"
                         app:kswThumbMarginLeft="-2dp"
                         app:kswThumbMarginRight="-2dp"
@@ -307,14 +275,11 @@
             </com.zhy.autolayout.AutoLinearLayout>
 
             <com.lqr.optionitemview.OptionItemView
+                style="@style/TextOptionItem"
                 android:id="@+id/oivClearMsgRecord"
-                style="@style/OptionItem"
                 android:layout_marginTop="@dimen/option_item_margin_top"
-                android:background="@drawable/selector_option_item"
                 app:left_text="@string/clear_chat_log"
-                app:left_text_color="@color/black0"
-                app:left_text_margin_left="@dimen/option_item_margin_left"
-                app:left_text_size="16sp"/>
+                app:left_text_margin_left="@dimen/option_item_margin_left"/>
 
             <Button
                 android:id="@+id/btnQuit"

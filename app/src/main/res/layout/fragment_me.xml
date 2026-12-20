@@ -66,16 +66,12 @@
     </com.zhy.autolayout.AutoLinearLayout>
 
     <com.lqr.optionitemview.OptionItemView
+        style="@style/ClickableOptionItem"
         android:id="@+id/oivAlbum"
-        style="@style/OptionItem"
         android:layout_marginTop="@dimen/option_item_margin_top"
-        android:background="@drawable/selector_common_item"
-        app:left_image_margin_left="@dimen/option_item_margin_left"
-        app:left_image_margin_right="@dimen/option_item_margin_right"
+        android:background="@drawable/selector_option_item"
         app:left_src="@drawable/ic_photo_blue"
-        app:left_text="@string/jian_shu"
-        app:left_text_color="@color/black0"
-        app:left_text_size="16sp"/>
+        app:left_text="@string/jian_shu"/>
 
     <com.zhy.autolayout.AutoRelativeLayout
         android:layout_width="match_parent"
@@ -90,27 +86,19 @@
     </com.zhy.autolayout.AutoRelativeLayout>
 
     <com.lqr.optionitemview.OptionItemView
+        style="@style/ClickableOptionItem"
         android:id="@+id/oivCollection"
-        style="@style/OptionItem"
-        android:background="@drawable/selector_common_item"
-        app:left_image_margin_left="@dimen/option_item_margin_left"
-        app:left_image_margin_right="@dimen/option_item_margin_right"
+        android:background="@drawable/selector_option_item"
         app:left_src="@drawable/ic_selection"
-        app:left_text="@string/csdn"
-        app:left_text_color="@color/black0"
-        app:left_text_size="16sp"/>
+        app:left_text="@string/csdn"/>
 
     <com.lqr.optionitemview.OptionItemView
+        style="@style/ClickableOptionItem"
         android:id="@+id/oivWallet"
-        style="@style/OptionItem"
         android:layout_marginTop="@dimen/option_item_margin_top"
-        android:background="@drawable/selector_common_item"
-        app:left_image_margin_left="@dimen/option_item_margin_left"
-        app:left_image_margin_right="@dimen/option_item_margin_right"
+        android:background="@drawable/selector_option_item"
         app:left_src="@drawable/ic_wallet_blue"
-        app:left_text="@string/oschina"
-        app:left_text_color="@color/black0"
-        app:left_text_size="16sp"/>
+        app:left_text="@string/oschina"/>
 
     <com.zhy.autolayout.AutoRelativeLayout
         android:layout_width="match_parent"
@@ -125,40 +113,28 @@
     </com.zhy.autolayout.AutoRelativeLayout>
 
     <com.lqr.optionitemview.OptionItemView
+        style="@style/ClickableOptionItem"
         android:id="@+id/oivCardPaket"
-        style="@style/OptionItem"
-        android:background="@drawable/selector_common_item"
-        app:left_image_margin_left="@dimen/option_item_margin_left"
-        app:left_image_margin_right="@dimen/option_item_margin_right"
+        android:background="@drawable/selector_option_item"
         app:left_src="@drawable/ic_card_pack"
-        app:left_text="@string/github"
-        app:left_text_color="@color/black0"
-        app:left_text_size="16sp"/>
+        app:left_text="@string/github"/>
 
     <com.lqr.optionitemview.OptionItemView
+        style="@style/ClickableOptionItem"
         android:id="@+id/oivEmoji"
-        style="@style/OptionItem"
         android:layout_marginTop="@dimen/option_item_margin_top"
-        android:background="@drawable/selector_common_item"
+        android:background="@drawable/selector_option_item"
         android:visibility="gone"
-        app:left_image_margin_left="@dimen/option_item_margin_left"
-        app:left_image_margin_right="@dimen/option_item_margin_right"
         app:left_src="@drawable/ic_emo_yellow"
-        app:left_text="@string/emotion"
-        app:left_text_color="@color/black0"
-        app:left_text_size="16sp"/>
+        app:left_text="@string/emotion"/>
 
     <com.lqr.optionitemview.OptionItemView
+        style="@style/ClickableOptionItem"
         android:id="@+id/oivSetting"
-        style="@style/OptionItem"
         android:layout_marginTop="@dimen/option_item_margin_top"
-        android:background="@drawable/selector_common_item"
+        android:background="@drawable/selector_option_item"
         android:clickable="true"
-        app:left_image_margin_left="@dimen/option_item_margin_left"
-        app:left_image_margin_right="@dimen/option_item_margin_right"
         app:left_src="@drawable/ic_setting_blue"
-        app:left_text="@string/setting"
-        app:left_text_color="@color/black0"
-        app:left_text_size="16sp"/>
+        app:left_text="@string/setting"/>
 
 </com.zhy.autolayout.AutoLinearLayout>

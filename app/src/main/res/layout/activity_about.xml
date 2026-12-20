@@ -42,12 +42,9 @@
         android:orientation="vertical">
 
         <com.lqr.optionitemview.OptionItemView
-            style="@style/OptionItem"
-            android:background="@drawable/selector_option_item"
+            style="@style/TextOptionItem"
             app:left_text="@string/function_introduction"
-            app:left_text_color="@color/black0"
-            app:left_text_margin_left="@dimen/option_item_margin_left"
-            app:left_text_size="16sp"/>
+            app:left_text_margin_left="@dimen/option_item_margin_left"/>
 
         <View
             style="@style/Line"
@@ -57,12 +54,9 @@
 
 
         <com.lqr.optionitemview.OptionItemView
-            style="@style/OptionItem"
-            android:background="@drawable/selector_option_item"
+            style="@style/TextOptionItem"
             app:left_text="@string/complaint"
-            app:left_text_color="@color/black0"
-            app:left_text_margin_left="@dimen/option_item_margin_left"
-            app:left_text_size="16sp"/>
+            app:left_text_margin_left="@dimen/option_item_margin_left"/>
 
         <View
             style="@style/Line"
@@ -72,12 +66,9 @@
 
 
         <com.lqr.optionitemview.OptionItemView
-            style="@style/OptionItem"
-            android:background="@drawable/selector_option_item"
+            style="@style/TextOptionItem"
             app:left_text="@string/check_update"
-            app:left_text_color="@color/black0"
-            app:left_text_margin_left="@dimen/option_item_margin_left"
-            app:left_text_size="16sp"/>
+            app:left_text_margin_left="@dimen/option_item_margin_left"/>
 
 
     </com.zhy.autolayout.AutoLinearLayout>

@@ -17,13 +17,10 @@
         android:orientation="vertical">
 
         <com.lqr.optionitemview.OptionItemView
+            style="@style/TextOptionItem"
             android:id="@+id/oivNewMsgNotifySet"
-            style="@style/OptionItem"
-            android:background="@drawable/selector_option_item"
             app:left_text="@string/new_message_remind"
-            app:left_text_color="@color/black0"
-            app:left_text_margin_left="@dimen/option_item_margin_left"
-            app:left_text_size="16sp"/>
+            app:left_text_margin_left="@dimen/option_item_margin_left"/>
 
         <View
             style="@style/Line"
@@ -32,13 +29,10 @@
             />
 
         <com.lqr.optionitemview.OptionItemView
+            style="@style/TextOptionItem"
             android:id="@+id/oivDontDistorbSet"
-            style="@style/OptionItem"
-            android:background="@drawable/selector_option_item"
             app:left_text="@string/do_not_disturb_mode"
-            app:left_text_color="@color/black0"
-            app:left_text_margin_left="@dimen/option_item_margin_left"
-            app:left_text_size="16sp"/>
+            app:left_text_margin_left="@dimen/option_item_margin_left"/>
 
         <View
             style="@style/Line"
@@ -47,13 +41,10 @@
             />
 
         <com.lqr.optionitemview.OptionItemView
+            style="@style/TextOptionItem"
             android:id="@+id/oivCheatSet"
-            style="@style/OptionItem"
-            android:background="@drawable/selector_option_item"
             app:left_text="@string/chat"
-            app:left_text_color="@color/black0"
-            app:left_text_margin_left="@dimen/option_item_margin_left"
-            app:left_text_size="16sp"/>
+            app:left_text_margin_left="@dimen/option_item_margin_left"/>
 
         <View
             style="@style/Line"
@@ -62,13 +53,10 @@
             />
 
         <com.lqr.optionitemview.OptionItemView
+            style="@style/TextOptionItem"
             android:id="@+id/oivPrivacySet"
-            style="@style/OptionItem"
-            android:background="@drawable/selector_option_item"
             app:left_text="@string/privacy"
-            app:left_text_color="@color/black0"
-            app:left_text_margin_left="@dimen/option_item_margin_left"
-            app:left_text_size="16sp"/>
+            app:left_text_margin_left="@dimen/option_item_margin_left"/>
 
         <View
             style="@style/Line"
@@ -77,13 +65,10 @@
             />
 
         <com.lqr.optionitemview.OptionItemView
+            style="@style/TextOptionItem"
             android:id="@+id/oivCommon"
-            style="@style/OptionItem"
-            android:background="@drawable/selector_option_item"
             app:left_text="@string/currency"
-            app:left_text_color="@color/black0"
-            app:left_text_margin_left="@dimen/option_item_margin_left"
-            app:left_text_size="16sp"/>
+            app:left_text_margin_left="@dimen/option_item_margin_left"/>
 
         <View
             style="@style/Line"
@@ -92,13 +77,10 @@
             />
 
         <com.lqr.optionitemview.OptionItemView
+            style="@style/TextOptionItem"
             android:id="@+id/oivAccountAndSafeSet"
-            style="@style/OptionItem"
-            android:background="@drawable/selector_option_item"
             app:left_text="@string/account_and_safe"
-            app:left_text_color="@color/black0"
-            app:left_text_margin_left="@dimen/option_item_margin_left"
-            app:left_text_size="16sp"/>
+            app:left_text_margin_left="@dimen/option_item_margin_left"/>
 
 
     </com.zhy.autolayout.AutoLinearLayout>
@@ -111,13 +93,10 @@
         android:orientation="vertical">
 
         <com.lqr.optionitemview.OptionItemView
+            style="@style/TextOptionItem"
             android:id="@+id/oivAbout"
-            style="@style/OptionItem"
-            android:background="@drawable/selector_option_item"
             app:left_text="@string/about"
-            app:left_text_color="@color/black0"
-            app:left_text_margin_left="@dimen/option_item_margin_left"
-            app:left_text_size="16sp"/>
+            app:left_text_margin_left="@dimen/option_item_margin_left"/>
 
         <View
             style="@style/Line"
@@ -126,13 +105,10 @@
             />
 
         <com.lqr.optionitemview.OptionItemView
+            style="@style/TextOptionItem"
             android:id="@+id/oivHelpFeedback"
-            style="@style/OptionItem"
-            android:background="@drawable/selector_option_item"
             app:left_text="@string/help_feedback"
-            app:left_text_color="@color/black0"
-            app:left_text_margin_left="@dimen/option_item_margin_left"
-            app:left_text_size="16sp"/>
+            app:left_text_margin_left="@dimen/option_item_margin_left"/>
 
         <View
             style="@style/Line"
@@ -141,13 +117,10 @@
             />
 
         <com.lqr.optionitemview.OptionItemView
+            style="@style/TextOptionItem"
             android:id="@+id/oivExit"
-            style="@style/OptionItem"
-            android:background="@drawable/selector_option_item"
             app:left_text="@string/exit"
-            app:left_text_color="@color/black0"
-            app:left_text_margin_left="@dimen/option_item_margin_left"
-            app:left_text_size="16sp"/>
+            app:left_text_margin_left="@dimen/option_item_margin_left"/>
     </com.zhy.autolayout.AutoLinearLayout>
 
 </com.zhy.autolayout.AutoLinearLayout>

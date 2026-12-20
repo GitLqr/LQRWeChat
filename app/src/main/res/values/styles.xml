@@ -54,7 +54,51 @@
     <style name="OptionItem">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">102px</item>
-        <item name="android:background">@color/white</item>
+        <item name="android:background">@drawable/selector_option_item</item>
+    </style>
+
+    <!--带左图标的可点击列表项-->
+    <style name="ClickableOptionItem" parent="OptionItem">
+        <item name="left_image_margin_left">@dimen/option_item_margin_left</item>
+        <item name="left_image_margin_right">@dimen/option_item_margin_right</item>
+        <item name="left_text_color">@color/black0</item>
+        <item name="left_text_size">16sp</item>
+    </style>
+
+    <!--只有文字的列表项-->
+    <style name="TextOptionItem" parent="OptionItem">
+        <item name="android:background">@drawable/selector_option_item</item>
+        <item name="left_text_color">@color/black0</item>
+        <item name="left_text_size">16sp</item>
+    </style>
+
+    <!--文字列表项右侧文字-->
+    <style name="TextOptionItemRightText">
+        <item name="right_text_color">@color/gray2</item>
+        <item name="right_text_margin_right">@dimen/option_item_margin_right</item>
+        <item name="right_text_size">14sp</item>
+    </style>
+
+    <!--开关公共样式，尺寸相关的 ksw 属性按页面 px 基准单独保留-->
+    <style name="OptionSwitch">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="kswBackDrawable">@drawable/ios_back_drawable</item>
+        <item name="kswBackMeasureRatio">1.8</item>
+        <item name="kswThumbDrawable">@drawable/ios_thumb_selector</item>
+    </style>
+
+    <!--主界面弹出菜单项-->
+    <style name="MainMenuItem">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">100px</item>
+        <item name="android:layout_margin">0.5px</item>
+        <item name="android:background">@color/colorPrimary</item>
+        <item name="android:drawablePadding">40px</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingLeft">20px</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">15sp</item>
     </style>
 
     <!--聊天 item 公共样式-->

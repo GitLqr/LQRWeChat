@@ -16,73 +16,33 @@
 
         <TextView
             android:id="@+id/tvCreateGroup"
-            android:layout_width="match_parent"
-            android:layout_height="100px"
-            android:layout_margin="0.5px"
-            android:background="@color/colorPrimary"
             android:drawableLeft="@drawable/ic_create_group_chat"
-            android:drawablePadding="40px"
-            android:gravity="center_vertical"
-            android:paddingLeft="20px"
             android:text="@string/create_group"
-            android:textColor="@color/white"
-            android:textSize="15sp"/>
+            style="@style/MainMenuItem"/>
 
         <TextView
             android:id="@+id/tvAddFriend"
-            android:layout_width="match_parent"
-            android:layout_height="100px"
-            android:layout_margin="0.5px"
-            android:background="@color/colorPrimary"
             android:drawableLeft="@drawable/ic_add_friend"
-            android:drawablePadding="40px"
-            android:gravity="center_vertical"
-            android:paddingLeft="20px"
             android:text="@string/add_friend"
-            android:textColor="@color/white"
-            android:textSize="15sp"/>
+            style="@style/MainMenuItem"/>
 
         <TextView
             android:id="@+id/tvScan"
-            android:layout_width="match_parent"
-            android:layout_height="100px"
-            android:layout_margin="0.5px"
-            android:background="@color/colorPrimary"
             android:drawableLeft="@drawable/ic_scan_white"
-            android:drawablePadding="40px"
-            android:gravity="center_vertical"
-            android:paddingLeft="20px"
             android:text="@string/scan"
-            android:textColor="@color/white"
-            android:textSize="15sp"/>
+            style="@style/MainMenuItem"/>
 
         <TextView
             android:id="@+id/tvPaymentReceived"
-            android:layout_width="match_parent"
-            android:layout_height="100px"
-            android:layout_margin="0.5px"
-            android:background="@color/colorPrimary"
             android:drawableLeft="@drawable/ic_payment_received"
-            android:drawablePadding="40px"
-            android:gravity="center_vertical"
-            android:paddingLeft="20px"
             android:text="@string/payment_received"
-            android:textColor="@color/white"
-            android:textSize="15sp"
-            android:visibility="gone"/>
+            android:visibility="gone"
+            style="@style/MainMenuItem"/>
 
         <TextView
             android:id="@+id/tvHelpFeedback"
-            android:layout_width="match_parent"
-            android:layout_height="100px"
-            android:layout_margin="0.5px"
-            android:background="@color/colorPrimary"
             android:drawableLeft="@drawable/ic_help_feedback"
-            android:drawablePadding="40px"
-            android:gravity="center_vertical"
-            android:paddingLeft="20px"
             android:text="@string/help_feedback"
-            android:textColor="@color/white"
-            android:textSize="15sp"/>
+            style="@style/MainMenuItem"/>
     </com.zhy.autolayout.AutoLinearLayout>
 </com.lqr.wechat.widget.AutoCardView>
