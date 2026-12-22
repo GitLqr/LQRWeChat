@@ -48,7 +48,8 @@
                 android:layout_height="20dp"
                 android:layout_gravity="center"
                 android:layout_margin="5dp"
-                android:src="@drawable/img_error"/>
+                android:src="@drawable/img_error"
+                android:contentDescription="@string/cd_send_failed"/>
         </LinearLayout>
 
         <ProgressBar

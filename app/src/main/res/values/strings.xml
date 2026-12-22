@@ -276,4 +276,10 @@
     <string name="scan_barcode_tip">将条码放入框内，即可自动扫描</string>
     <string name="scan_qrcode_tip">将二维码/条码放入框内，即可自动扫描</string>
     <string name="camera_permission_failed">获取相机权限失败</string>
+    <string name="cd_navigate_back">返回</string>
+    <string name="cd_search">搜索</string>
+    <string name="cd_chat_voice">语音</string>
+    <string name="cd_chat_emoji">表情</string>
+    <string name="cd_chat_more">更多功能</string>
+    <string name="cd_send_failed">发送失败</string>
 </resources>
