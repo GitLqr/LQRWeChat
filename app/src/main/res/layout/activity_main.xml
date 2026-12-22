@@ -24,7 +24,6 @@
         android:id="@+id/llButtom"
         android:layout_width="match_parent"
         android:layout_height="120px"
-        android:layout_alignParentBottom="true"
         android:background="@color/white">
 
         <com.zhy.autolayout.AutoLinearLayout
@@ -55,7 +54,6 @@
                         android:layout_height="@dimen/main_bottom_iv_vertical_size"
                         android:layout_centerInParent="true"
                         android:background="@drawable/message_normal"
-                        android:button="@null"
                         android:gravity="center"
                         android:textColor="@color/gray0"
                         android:textSize="12sp"/>
@@ -66,7 +64,6 @@
                         android:layout_height="@dimen/main_bottom_iv_vertical_size"
                         android:layout_centerInParent="true"
                         android:background="@drawable/message_press"
-                        android:button="@null"
                         android:gravity="center"
                         android:textColor="@color/green1"
                         android:textSize="12sp"/>
@@ -138,7 +135,6 @@
                         android:layout_width="@dimen/main_bottom_iv_horizontal_size"
                         android:layout_height="@dimen/main_bottom_iv_vertical_size"
                         android:background="@drawable/contacts_normal"
-                        android:button="@null"
                         android:gravity="center"
                         android:textColor="@color/gray0"
                         android:textSize="24sp"/>
@@ -148,7 +144,6 @@
                         android:layout_width="@dimen/main_bottom_iv_horizontal_size"
                         android:layout_height="@dimen/main_bottom_iv_vertical_size"
                         android:background="@drawable/contacts_press"
-                        android:button="@null"
                         android:gravity="center"
                         android:textColor="@color/green1"
                         android:textSize="24sp"/>
@@ -177,7 +172,6 @@
                     android:layout_height="20px"
                     android:layout_alignRight="@id/rlContacts"
                     android:layout_marginRight="-10px"
-                    android:layout_marginTop="-0px"
                     android:background="@drawable/bg_unread"
                     android:gravity="center"
                     android:textColor="@color/white"
@@ -236,7 +230,6 @@
                         android:layout_width="@dimen/main_bottom_iv_horizontal_size"
                         android:layout_height="@dimen/main_bottom_iv_vertical_size"
                         android:background="@drawable/discovery_normal"
-                        android:button="@null"
                         android:gravity="center"
                         android:textColor="@color/gray0"
                         android:textSize="24sp"/>
@@ -246,7 +239,6 @@
                         android:layout_width="@dimen/main_bottom_iv_horizontal_size"
                         android:layout_height="@dimen/main_bottom_iv_vertical_size"
                         android:background="@drawable/discovery_press"
-                        android:button="@null"
                         android:gravity="center"
                         android:textColor="@color/green1"
                         android:textSize="24sp"/>
@@ -319,7 +311,6 @@
                         android:layout_width="@dimen/main_bottom_iv_horizontal_size"
                         android:layout_height="@dimen/main_bottom_iv_vertical_size"
                         android:background="@drawable/me_normal"
-                        android:button="@null"
                         android:gravity="center"
                         android:textColor="@color/gray0"
                         android:textSize="24sp"/>
@@ -329,7 +320,6 @@
                         android:layout_width="@dimen/main_bottom_iv_horizontal_size"
                         android:layout_height="@dimen/main_bottom_iv_vertical_size"
                         android:background="@drawable/me_press"
-                        android:button="@null"
                         android:gravity="center"
                         android:textColor="@color/green1"
                         android:textSize="24sp"/>
@@ -341,7 +331,6 @@
                     android:layout_height="20px"
                     android:layout_alignRight="@id/rlMe"
                     android:layout_marginRight="-10px"
-                    android:layout_marginTop="-0px"
                     android:background="@drawable/bg_unread"
                     android:gravity="center"
                     android:textColor="@color/white"

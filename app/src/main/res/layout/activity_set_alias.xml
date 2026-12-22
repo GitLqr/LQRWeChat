@@ -31,7 +31,6 @@
             android:drawableBottom="@drawable/selector_edit_focus"
             android:drawablePadding="20px"
             android:gravity="bottom"
-            android:hint=""
             android:textColorHint="@color/gray3"
             android:textSize="14sp"
             android:visibility="visible"/>

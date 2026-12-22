@@ -82,7 +82,6 @@
                     android:layout_weight="1"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:text=""
                     android:textColor="@color/black"
                     android:textSize="35sp"/>
 
@@ -92,7 +91,6 @@
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:text=""
                     android:textColor="@color/gray3"
                     android:textSize="25sp"/>
             </com.zhy.autolayout.AutoLinearLayout>
@@ -121,7 +119,6 @@
                     android:layout_marginTop="10px"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:text=""
                     android:textColor="@color/gray1"
                     android:textSize="28sp"/>
             </com.zhy.autolayout.AutoLinearLayout>

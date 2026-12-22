@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@android:color/transparent"
-    android:orientation="vertical">
+>
 
     <RelativeLayout
         android:layout_width="186dp"
@@ -11,7 +11,7 @@
         android:layout_gravity="center"
         android:background="@drawable/bg_voice_popup"
         android:gravity="center"
-        android:orientation="vertical">
+>
 
         <ImageView
             android:id="@+id/rc_audio_state_image"

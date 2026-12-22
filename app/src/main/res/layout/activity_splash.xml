@@ -6,11 +6,6 @@
     android:background="@drawable/splash"
     >
 
-    <include
-        layout="@layout/include_toolbar"
-        android:visibility="gone"
-        />
-
     <com.zhy.autolayout.AutoRelativeLayout
         android:id="@+id/rlButton"
         android:layout_width="match_parent"

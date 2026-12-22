@@ -101,7 +101,6 @@
                         android:layout_marginLeft="50px"
                         android:layout_marginRight="50px"
                         android:layout_marginTop="10px"
-                        android:text=""
                         android:textColor="@color/gray2"
                         android:textSize="14sp"
                         android:visibility="gone"/>

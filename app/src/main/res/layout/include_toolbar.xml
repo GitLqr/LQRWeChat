@@ -84,7 +84,6 @@
                 <View
                     android:layout_width="40px"
                     android:layout_height="match_parent"
-                    android:layout_toRightOf="@id/ivToolbarNavigation"
                     android:background="@drawable/shape_vertical_line"
                     android:visibility="visible"/>
 

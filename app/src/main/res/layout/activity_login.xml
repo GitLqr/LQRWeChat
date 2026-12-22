@@ -66,7 +66,6 @@
                 android:background="@null"
                 android:hint="@string/phone_hint"
                 android:inputType="phone"
-                android:text=""
                 android:textColorHint="@color/gray3"
                 android:textSize="28sp"/>
 
@@ -99,7 +98,6 @@
                 android:background="@null"
                 android:hint="@string/password_hint"
                 android:inputType="textPassword"
-                android:text=""
                 android:textColorHint="@color/gray3"
                 android:textSize="28sp"/>
 
