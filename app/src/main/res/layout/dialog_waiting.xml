@@ -16,7 +16,7 @@
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
             android:textColor="@color/white"
-            android:textSize="32px"/>
+            android:textSize="32sp"/>
 
         <ProgressBar
             android:layout_width="wrap_content"

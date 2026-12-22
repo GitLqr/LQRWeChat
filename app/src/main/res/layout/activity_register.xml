@@ -40,7 +40,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/nickname"
                         android:textColor="@color/black0"
-                        android:textSize="28px"/>
+                        android:textSize="28sp"/>
 
                     <EditText
                         android:id="@+id/etNick"
@@ -49,7 +49,7 @@
                         android:background="@null"
                         android:hint="@string/nickname_hint"
                         android:textColorHint="@color/gray3"
-                        android:textSize="28px"/>
+                        android:textSize="28sp"/>
 
                 </com.zhy.autolayout.AutoLinearLayout>
 
@@ -83,7 +83,7 @@
                 android:layout_weight="1"
                 android:text="@string/area"
                 android:textColor="@color/black0"
-                android:textSize="28px"/>
+                android:textSize="28sp"/>
 
             <TextView
                 android:id="@+id/tvArea"
@@ -92,7 +92,7 @@
                 android:layout_marginRight="20px"
                 android:text="@string/china"
                 android:textColor="@color/green1"
-                android:textSize="28px"/>
+                android:textSize="28sp"/>
 
         </com.zhy.autolayout.AutoLinearLayout>
 
@@ -114,7 +114,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/area_code_china"
                 android:textColor="@color/black0"
-                android:textSize="28px"/>
+                android:textSize="28sp"/>
 
             <EditText
                 android:id="@+id/etPhone"
@@ -125,7 +125,7 @@
                 android:inputType="phone"
                 android:text=""
                 android:textColorHint="@color/gray3"
-                android:textSize="28px"/>
+                android:textSize="28sp"/>
 
         </com.zhy.autolayout.AutoLinearLayout>
 
@@ -151,7 +151,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/password"
                     android:textColor="@color/black0"
-                    android:textSize="28px"/>
+                    android:textSize="28sp"/>
 
                 <EditText
                     android:id="@+id/etPwd"
@@ -163,7 +163,7 @@
                     android:inputType="textPassword"
                     android:text=""
                     android:textColorHint="@color/gray3"
-                    android:textSize="28px"/>
+                    android:textSize="28sp"/>
 
             </com.zhy.autolayout.AutoLinearLayout>
 
@@ -195,7 +195,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/verification_code"
                 android:textColor="@color/black0"
-                android:textSize="28px"/>
+                android:textSize="28sp"/>
 
             <EditText
                 android:id="@+id/etVerifyCode"
@@ -206,7 +206,7 @@
                 android:hint="@string/verify_code_hint"
                 android:text=""
                 android:textColorHint="@color/gray3"
-                android:textSize="28px"/>
+                android:textSize="28sp"/>
 
             <Button
                 android:id="@+id/btnSendCode"
@@ -215,7 +215,7 @@
                 android:background="@drawable/selector_register_send_code"
                 android:text="@string/send_code_btn_normal_tip"
                 android:textColor="@color/white"
-                android:textSize="28px"/>
+                android:textSize="28sp"/>
 
         </com.zhy.autolayout.AutoLinearLayout>
 
@@ -234,7 +234,7 @@
             android:enabled="false"
             android:text="@string/register"
             android:textColor="@color/selector_login_btn"
-            android:textSize="30px"/>
+            android:textSize="30sp"/>
     </com.zhy.autolayout.AutoLinearLayout>
 
 

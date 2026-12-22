@@ -41,7 +41,7 @@
                 android:singleLine="true"
                 tools:text="沧晓"
                 android:textColor="@color/gray0"
-                android:textSize="30px"/>
+                android:textSize="30sp"/>
 
             <TextView
                 android:id="@+id/tvAccount"
@@ -51,7 +51,7 @@
                 android:singleLine="true"
                 android:text="@string/my_chat_account"
                 android:textColor="@color/gray2"
-                android:textSize="26px"/>
+                android:textSize="26sp"/>
 
         </com.zhy.autolayout.AutoLinearLayout>
 

@@ -84,7 +84,7 @@
                     android:paddingBottom="3px"
                     tools:text="1"
                     android:textColor="@color/white"
-                    android:textSize="24px"
+                    android:textSize="24sp"
                     android:visibility="gone"/>
             </com.zhy.autolayout.AutoRelativeLayout>
 
@@ -99,7 +99,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/message"
                     android:textColor="@color/gray0"
-                    android:textSize="24px"/>
+                    android:textSize="24sp"/>
 
                 <TextView
                     android:id="@+id/tvMessageTextPress"
@@ -107,7 +107,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/message"
                     android:textColor="@color/green1"
-                    android:textSize="24px"/>
+                    android:textSize="24sp"/>
             </com.zhy.autolayout.AutoRelativeLayout>
         </com.zhy.autolayout.AutoLinearLayout>
 
@@ -141,7 +141,7 @@
                         android:button="@null"
                         android:gravity="center"
                         android:textColor="@color/gray0"
-                        android:textSize="24px"/>
+                        android:textSize="24sp"/>
 
                     <TextView
                         android:id="@+id/tvContactsPress"
@@ -151,7 +151,7 @@
                         android:button="@null"
                         android:gravity="center"
                         android:textColor="@color/green1"
-                        android:textSize="24px"/>
+                        android:textSize="24sp"/>
 
 
                 </com.zhy.autolayout.AutoRelativeLayout>
@@ -168,7 +168,7 @@
                     android:paddingBottom="3px"
                     tools:text="1"
                     android:textColor="@color/white"
-                    android:textSize="24px"
+                    android:textSize="24sp"
                     android:visibility="gone"/>
 
                 <TextView
@@ -181,7 +181,7 @@
                     android:background="@drawable/bg_unread"
                     android:gravity="center"
                     android:textColor="@color/white"
-                    android:textSize="24px"
+                    android:textSize="24sp"
                     android:visibility="gone"/>
 
             </com.zhy.autolayout.AutoRelativeLayout>
@@ -197,7 +197,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/contacts"
                     android:textColor="@color/gray0"
-                    android:textSize="24px"/>
+                    android:textSize="24sp"/>
 
                 <TextView
                     android:id="@+id/tvContactsTextPress"
@@ -205,7 +205,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/contacts"
                     android:textColor="@color/green1"
-                    android:textSize="24px"/>
+                    android:textSize="24sp"/>
             </com.zhy.autolayout.AutoRelativeLayout>
         </com.zhy.autolayout.AutoLinearLayout>
 
@@ -239,7 +239,7 @@
                         android:button="@null"
                         android:gravity="center"
                         android:textColor="@color/gray0"
-                        android:textSize="24px"/>
+                        android:textSize="24sp"/>
 
                     <TextView
                         android:id="@+id/tvDiscoveryPress"
@@ -249,7 +249,7 @@
                         android:button="@null"
                         android:gravity="center"
                         android:textColor="@color/green1"
-                        android:textSize="24px"/>
+                        android:textSize="24sp"/>
                 </com.zhy.autolayout.AutoRelativeLayout>
 
                 <TextView
@@ -264,7 +264,7 @@
                     android:paddingBottom="3px"
                     tools:text="1"
                     android:textColor="@color/white"
-                    android:textSize="24px"
+                    android:textSize="24sp"
                     android:visibility="gone"/>
 
             </com.zhy.autolayout.AutoRelativeLayout>
@@ -280,7 +280,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/discovery"
                     android:textColor="@color/gray0"
-                    android:textSize="24px"/>
+                    android:textSize="24sp"/>
 
                 <TextView
                     android:id="@+id/tvDiscoveryTextPress"
@@ -288,7 +288,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/discovery"
                     android:textColor="@color/green1"
-                    android:textSize="24px"/>
+                    android:textSize="24sp"/>
             </com.zhy.autolayout.AutoRelativeLayout>
         </com.zhy.autolayout.AutoLinearLayout>
 
@@ -322,7 +322,7 @@
                         android:button="@null"
                         android:gravity="center"
                         android:textColor="@color/gray0"
-                        android:textSize="24px"/>
+                        android:textSize="24sp"/>
 
                     <TextView
                         android:id="@+id/tvMePress"
@@ -332,7 +332,7 @@
                         android:button="@null"
                         android:gravity="center"
                         android:textColor="@color/green1"
-                        android:textSize="24px"/>
+                        android:textSize="24sp"/>
                 </com.zhy.autolayout.AutoRelativeLayout>
 
                 <TextView
@@ -345,7 +345,7 @@
                     android:background="@drawable/bg_unread"
                     android:gravity="center"
                     android:textColor="@color/white"
-                    android:textSize="24px"
+                    android:textSize="24sp"
                     android:visibility="gone"/>
             </com.zhy.autolayout.AutoRelativeLayout>
 
@@ -360,7 +360,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/me"
                     android:textColor="@color/gray0"
-                    android:textSize="24px"/>
+                    android:textSize="24sp"/>
 
                 <TextView
                     android:id="@+id/tvMeTextPress"
@@ -368,7 +368,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/me"
                     android:textColor="@color/green1"
-                    android:textSize="24px"/>
+                    android:textSize="24sp"/>
             </com.zhy.autolayout.AutoRelativeLayout>
         </com.zhy.autolayout.AutoLinearLayout>
     </com.zhy.autolayout.AutoLinearLayout>

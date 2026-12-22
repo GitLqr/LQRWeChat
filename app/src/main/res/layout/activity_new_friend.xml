@@ -25,7 +25,7 @@
             android:layout_marginTop="190px"
             android:text="@string/no_recommend_friend"
             android:textColor="@color/gray3"
-            android:textSize="42px"/>
+            android:textSize="42sp"/>
 
         <TextView
             android:layout_width="wrap_content"
@@ -33,7 +33,7 @@
             android:layout_marginTop="28px"
             android:text="@string/no_recommend_friend_tip"
             android:textColor="@color/gray3"
-            android:textSize="30px"/>
+            android:textSize="30sp"/>
 
         <com.lqr.optionitemview.OptionItemView
             style="@style/ClickableOptionItem"

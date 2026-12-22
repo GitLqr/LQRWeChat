@@ -58,7 +58,7 @@
                 android:gravity="center"
                 tools:text="99"
                 android:textColor="@color/white"
-                android:textSize="22px"
+                android:textSize="22sp"
                 android:visibility="gone"/>
 
         </com.zhy.autolayout.AutoRelativeLayout>
@@ -84,7 +84,7 @@
                     android:maxLines="1"
                     android:text=""
                     android:textColor="@color/black"
-                    android:textSize="35px"/>
+                    android:textSize="35sp"/>
 
                 <TextView
                     android:id="@+id/tvTime"
@@ -94,7 +94,7 @@
                     android:maxLines="1"
                     android:text=""
                     android:textColor="@color/gray3"
-                    android:textSize="25px"/>
+                    android:textSize="25sp"/>
             </com.zhy.autolayout.AutoLinearLayout>
             <!--消息-->
             <com.zhy.autolayout.AutoLinearLayout
@@ -111,7 +111,7 @@
                     android:maxLines="1"
                     android:text="@string/draft"
                     android:textColor="@color/red7"
-                    android:textSize="28px"
+                    android:textSize="28sp"
                     android:visibility="gone"/>
 
                 <TextView
@@ -123,7 +123,7 @@
                     android:maxLines="1"
                     android:text=""
                     android:textColor="@color/gray1"
-                    android:textSize="28px"/>
+                    android:textSize="28sp"/>
             </com.zhy.autolayout.AutoLinearLayout>
         </com.zhy.autolayout.AutoLinearLayout>
 

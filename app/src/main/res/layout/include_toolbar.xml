@@ -48,7 +48,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/app_name"
                     android:textColor="@color/white"
-                    android:textSize="34px"
+                    android:textSize="34sp"
                     android:visibility="visible"/>
 
                 <TextView
@@ -56,7 +56,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/white"
-                    android:textSize="25px"
+                    android:textSize="25sp"
                     android:visibility="gone"/>
             </com.zhy.autolayout.AutoLinearLayout>
 
@@ -95,7 +95,7 @@
                     android:layout_marginRight="20px"
                     android:text="@string/add_friend"
                     android:textColor="@color/white"
-                    android:textSize="30px"/>
+                    android:textSize="30sp"/>
             </com.zhy.autolayout.AutoLinearLayout>
 
             <!--搜索-->

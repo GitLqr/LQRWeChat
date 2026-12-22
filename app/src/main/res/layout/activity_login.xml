@@ -28,7 +28,7 @@
                 android:layout_weight="1"
                 android:text="@string/area"
                 android:textColor="@color/black0"
-                android:textSize="28px"/>
+                android:textSize="28sp"/>
 
             <TextView
                 android:layout_width="wrap_content"
@@ -36,7 +36,7 @@
                 android:layout_marginRight="20px"
                 android:text="@string/china"
                 android:textColor="@color/green1"
-                android:textSize="28px"/>
+                android:textSize="28sp"/>
 
         </com.zhy.autolayout.AutoLinearLayout>
 
@@ -57,7 +57,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/area_code_china"
                 android:textColor="@color/black0"
-                android:textSize="28px"/>
+                android:textSize="28sp"/>
 
             <EditText
                 android:id="@+id/etPhone"
@@ -68,7 +68,7 @@
                 android:inputType="phone"
                 android:text=""
                 android:textColorHint="@color/gray3"
-                android:textSize="28px"/>
+                android:textSize="28sp"/>
 
         </com.zhy.autolayout.AutoLinearLayout>
 
@@ -90,7 +90,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/password"
                 android:textColor="@color/black0"
-                android:textSize="28px"/>
+                android:textSize="28sp"/>
 
             <EditText
                 android:id="@+id/etPwd"
@@ -101,7 +101,7 @@
                 android:inputType="textPassword"
                 android:text=""
                 android:textColorHint="@color/gray3"
-                android:textSize="28px"/>
+                android:textSize="28sp"/>
 
         </com.zhy.autolayout.AutoLinearLayout>
 
@@ -120,7 +120,7 @@
             android:enabled="true"
             android:text="@string/login"
             android:textColor="@color/selector_login_btn"
-            android:textSize="30px"/>
+            android:textSize="30sp"/>
 
         <TextView
             android:layout_width="match_parent"
@@ -128,7 +128,7 @@
             android:gravity="center"
             android:text="@string/login_with_sms"
             android:textColor="@color/blue0"
-            android:textSize="28px"/>
+            android:textSize="28sp"/>
     </com.zhy.autolayout.AutoLinearLayout>
 
     <com.zhy.autolayout.AutoRelativeLayout
@@ -153,7 +153,7 @@
                 android:padding="10px"
                 android:text="@string/login_problem"
                 android:textColor="@color/blue0"
-                android:textSize="28px"/>
+                android:textSize="28sp"/>
 
             <View
                 android:layout_width="40px"
@@ -169,7 +169,7 @@
                 android:padding="10px"
                 android:text="@string/login_other_way"
                 android:textColor="@color/blue0"
-                android:textSize="28px"/>
+                android:textSize="28sp"/>
         </com.zhy.autolayout.AutoLinearLayout>
     </com.zhy.autolayout.AutoRelativeLayout>
 

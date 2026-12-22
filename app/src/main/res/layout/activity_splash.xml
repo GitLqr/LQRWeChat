@@ -27,7 +27,7 @@
             android:background="@drawable/bg_btn_green_r3"
             android:text="@string/login"
             android:textColor="@color/white"
-            android:textSize="32px"/>
+            android:textSize="32sp"/>
 
         <Button
             android:id="@+id/btnRegister"
@@ -39,6 +39,6 @@
             android:layout_marginRight="40px"
             android:background="@drawable/shape_corner_rect_solid_white"
             android:text="@string/register"
-            android:textSize="32px"/>
+            android:textSize="32sp"/>
     </com.zhy.autolayout.AutoRelativeLayout>
 </com.zhy.autolayout.AutoFrameLayout>

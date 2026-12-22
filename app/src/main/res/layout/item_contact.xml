@@ -18,7 +18,7 @@
         android:paddingLeft="@dimen/item_margin_left_and_right"
         tools:text="A"
         android:textColor="#989898"
-        android:textSize="25px"
+        android:textSize="25sp"
         android:visibility="gone"/>
 
     <com.zhy.autolayout.AutoLinearLayout
@@ -56,7 +56,7 @@
             android:singleLine="true"
             tools:text="沧晓"
             android:textColor="@color/gray0"
-            android:textSize="32px"/>
+            android:textSize="32sp"/>
 
         <CheckBox
             android:id="@+id/cb"

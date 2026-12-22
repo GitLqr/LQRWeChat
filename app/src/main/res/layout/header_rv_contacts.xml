@@ -40,7 +40,7 @@
                 android:background="@drawable/bg_unread"
                 android:gravity="center"
                 android:textColor="@color/white"
-                android:textSize="24px"
+                android:textSize="24sp"
                 android:visibility="gone"/>
 
 
@@ -53,7 +53,7 @@
             android:layout_marginLeft="@dimen/item_margin_left_and_right"
             android:text="@string/new_friend"
             android:textColor="@color/black0"
-            android:textSize="35px"/>
+            android:textSize="35sp"/>
 
     </com.zhy.autolayout.AutoLinearLayout>
 
@@ -97,7 +97,7 @@
                 android:background="@drawable/bg_unread"
                 android:gravity="center"
                 android:textColor="@color/white"
-                android:textSize="24px"
+                android:textSize="24sp"
                 android:visibility="gone"/>
 
 
@@ -110,7 +110,7 @@
             android:layout_marginLeft="@dimen/item_margin_left_and_right"
             android:text="@string/group_cheat"
             android:textColor="@color/black0"
-            android:textSize="35px"/>
+            android:textSize="35sp"/>
 
     </com.zhy.autolayout.AutoLinearLayout>
 
@@ -153,7 +153,7 @@
                 android:background="@drawable/bg_unread"
                 android:gravity="center"
                 android:textColor="@color/white"
-                android:textSize="24px"
+                android:textSize="24sp"
                 android:visibility="gone"/>
 
 
@@ -166,7 +166,7 @@
             android:layout_marginLeft="@dimen/item_margin_left_and_right"
             android:text="@string/tag"
             android:textColor="@color/black0"
-            android:textSize="35px"/>
+            android:textSize="35sp"/>
 
     </com.zhy.autolayout.AutoLinearLayout>
 
@@ -208,7 +208,7 @@
                 android:background="@drawable/bg_unread"
                 android:gravity="center"
                 android:textColor="@color/white"
-                android:textSize="24px"
+                android:textSize="24sp"
                 android:visibility="gone"/>
 
 
@@ -221,7 +221,7 @@
             android:layout_marginLeft="@dimen/item_margin_left_and_right"
             android:text="@string/public_number"
             android:textColor="@color/black0"
-            android:textSize="35px"/>
+            android:textSize="35sp"/>
 
     </com.zhy.autolayout.AutoLinearLayout>
 
