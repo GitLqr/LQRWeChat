@@ -65,7 +65,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="20px"
-                    android:singleLine="true"
+                    android:maxLines="1"
                     android:text="@string/search"
                     android:textColor="@color/gray0"
                     android:textSize="14sp"
@@ -76,7 +76,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="20px"
-                    android:singleLine="true"
+                    android:maxLines="1"
                     android:textColor="@color/green1"
                     android:textSize="12sp"/>
             </com.zhy.autolayout.AutoLinearLayout>

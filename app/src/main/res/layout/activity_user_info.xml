@@ -51,7 +51,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginRight="20px"
                         android:gravity="center"
-                        android:singleLine="true"
+                        android:maxLines="1"
                         tools:text="沧晓"
                         android:textColor="@color/gray0"
                         android:textSize="15sp"/>
@@ -69,7 +69,7 @@
                     android:id="@+id/tvAccount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:singleLine="true"
+                    android:maxLines="1"
                     android:text="@string/my_chat_account"
                     android:textColor="@color/gray2"
                     android:textSize="12sp"/>
@@ -79,7 +79,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6px"
-                    android:singleLine="true"
+                    android:maxLines="1"
                     android:text="@string/nickname_colon"
                     android:textColor="@color/gray2"
                     android:textSize="12sp"/>

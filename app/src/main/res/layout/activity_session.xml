@@ -43,6 +43,7 @@
 
             <ImageView
                 android:id="@+id/ivAudio"
+                android:contentDescription="@string/cd_chat_voice"
                 android:layout_width="70px"
                 android:layout_height="70px"
                 android:layout_margin="10px"
@@ -56,6 +57,8 @@
 
                 <EditText
                     android:id="@+id/etContent"
+                    android:inputType="text"
+                    android:imeOptions="actionSend"
                     android:layout_width="match_parent"
                     android:layout_height="80px"
                     android:background="@null"
@@ -76,6 +79,7 @@
 
             <ImageView
                 android:id="@+id/ivEmo"
+                android:contentDescription="@string/cd_chat_emoji"
                 android:layout_width="70px"
                 android:layout_height="70px"
                 android:layout_margin="10px"
@@ -83,6 +87,7 @@
 
             <ImageView
                 android:id="@+id/ivMore"
+                android:contentDescription="@string/cd_chat_more"
                 android:layout_width="70px"
                 android:layout_height="70px"
                 android:layout_marginLeft="10px"

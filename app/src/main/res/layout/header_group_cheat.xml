@@ -18,7 +18,7 @@
         android:gravity="center_vertical"
         android:paddingLeft="30px"
         android:paddingRight="30px"
-        android:singleLine="true"
+        android:maxLines="1"
         android:text="@string/select_one_group"
         android:textColor="@color/gray0"
         android:textSize="16sp"/>
@@ -37,7 +37,7 @@
         android:gravity="center_vertical"
         android:paddingLeft="30px"
         android:paddingRight="30px"
-        android:singleLine="true"
+        android:maxLines="1"
         android:text="@string/create_group_face_to_face"
         android:textColor="@color/gray0"
         android:textSize="16sp"/>

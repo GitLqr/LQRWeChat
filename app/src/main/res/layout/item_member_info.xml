@@ -25,7 +25,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp"
             android:gravity="center"
-            android:singleLine="true"
+            android:maxLines="1"
             tools:text="1231"
             android:textColor="@color/gray1"
             android:textSize="12sp"/>

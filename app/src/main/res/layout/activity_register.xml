@@ -44,6 +44,8 @@
 
                     <EditText
                         android:id="@+id/etNick"
+                        android:inputType="text"
+                        android:imeOptions="actionDone"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@null"
@@ -118,6 +120,7 @@
 
             <EditText
                 android:id="@+id/etPhone"
+                android:imeOptions="actionNext"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@null"
@@ -154,6 +157,7 @@
 
                 <EditText
                     android:id="@+id/etPwd"
+                    android:imeOptions="actionNext"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginRight="56px"
@@ -197,6 +201,8 @@
 
             <EditText
                 android:id="@+id/etVerifyCode"
+                android:inputType="number"
+                android:imeOptions="actionDone"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"

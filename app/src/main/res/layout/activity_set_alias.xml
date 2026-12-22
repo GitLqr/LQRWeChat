@@ -23,6 +23,8 @@
 
         <EditText
             android:id="@+id/etAlias"
+            android:inputType="text"
+            android:imeOptions="actionDone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="30px"
@@ -63,6 +65,8 @@
 
         <EditText
             android:id="@+id/etTag"
+            android:inputType="text"
+            android:imeOptions="actionDone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="30px"
@@ -105,6 +109,8 @@
 
         <EditText
             android:id="@+id/etPhone"
+            android:inputType="phone"
+            android:imeOptions="actionNext"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="30px"
@@ -157,6 +163,8 @@
 
         <EditText
             android:id="@+id/etDesc"
+            android:inputType="text"
+            android:imeOptions="actionNone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentTop="true"
@@ -191,6 +199,8 @@
 
         <EditText
             android:id="@+id/etPicture"
+            android:inputType="text"
+            android:imeOptions="actionNone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="30px"

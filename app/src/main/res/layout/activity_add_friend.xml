@@ -102,7 +102,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="20px"
-                    android:singleLine="true"
+                    android:maxLines="1"
                     android:text="@string/radar_add_friend"
                     android:textColor="@color/gray0"
                     android:textSize="14sp"/>
@@ -112,7 +112,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="10dp"
                     android:layout_marginTop="5dp"
-                    android:singleLine="true"
+                    android:maxLines="1"
                     android:text="@string/add_near_friend"
                     android:textColor="@color/gray2"
                     android:textSize="12sp"/>
@@ -148,7 +148,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="20px"
-                    android:singleLine="true"
+                    android:maxLines="1"
                     android:text="@string/create_group_face_to_face"
                     android:textColor="@color/gray0"
                     android:textSize="14sp"/>
@@ -158,7 +158,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="10dp"
                     android:layout_marginTop="5dp"
-                    android:singleLine="true"
+                    android:maxLines="1"
                     android:text="@string/create_group_with_near_friend"
                     android:textColor="@color/gray2"
                     android:textSize="12sp"/>
@@ -193,7 +193,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="20px"
-                    android:singleLine="true"
+                    android:maxLines="1"
                     android:text="@string/scan"
                     android:textColor="@color/gray0"
                     android:textSize="14sp"/>
@@ -203,7 +203,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="20px"
                     android:layout_marginTop="10px"
-                    android:singleLine="true"
+                    android:maxLines="1"
                     android:text="@string/scan_qr_code_business_card"
                     android:textColor="@color/gray2"
                     android:textSize="12sp"/>
@@ -238,7 +238,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="20px"
-                    android:singleLine="true"
+                    android:maxLines="1"
                     android:text="@string/phone_contacts"
                     android:textColor="@color/gray0"
                     android:textSize="14sp"/>
@@ -248,7 +248,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="20px"
                     android:layout_marginTop="10px"
-                    android:singleLine="true"
+                    android:maxLines="1"
                     android:text="@string/add_friend_from_contact"
                     android:textColor="@color/gray2"
                     android:textSize="12sp"/>
@@ -283,7 +283,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="20px"
-                    android:singleLine="true"
+                    android:maxLines="1"
                     android:text="@string/public_number"
                     android:textColor="@color/gray0"
                     android:textSize="14sp"/>
@@ -293,7 +293,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="20px"
                     android:layout_marginTop="10px"
-                    android:singleLine="true"
+                    android:maxLines="1"
                     android:text="@string/get_more_info_and_service"
                     android:textColor="@color/gray2"
                     android:textSize="12sp"/>

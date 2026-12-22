@@ -29,7 +29,7 @@
                 android:layout_marginBottom="6px"
                 android:layout_marginLeft="30px"
                 android:layout_weight="1"
-                android:singleLine="true"
+                android:maxLines="1"
                 android:text="@string/header_pic"
                 android:textColor="@color/black0"
                 android:textSize="15sp"/>

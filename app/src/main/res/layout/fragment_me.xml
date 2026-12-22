@@ -38,7 +38,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6px"
-                android:singleLine="true"
+                android:maxLines="1"
                 tools:text="沧晓"
                 android:textColor="@color/gray0"
                 android:textSize="30sp"/>
@@ -48,7 +48,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6px"
-                android:singleLine="true"
+                android:maxLines="1"
                 android:text="@string/my_chat_account"
                 android:textColor="@color/gray2"
                 android:textSize="26sp"/>

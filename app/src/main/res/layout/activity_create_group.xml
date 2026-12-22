@@ -48,6 +48,8 @@
 
                 <EditText
                     android:id="@+id/etKey"
+                    android:inputType="text"
+                    android:imeOptions="actionNext"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"

@@ -7,6 +7,7 @@ import android.net.Uri;
 import android.text.TextUtils;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -243,6 +244,13 @@ public class SessionActivity extends BaseActivity<ISessionAtView, SessionAtPrese
             }
         });
         mBtnSend.setOnClickListener(v -> mPresenter.sendTextMsg());
+        mEtContent.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId != EditorInfo.IME_ACTION_SEND) {
+                return false;
+            }
+            mPresenter.sendTextMsg();
+            return true;
+        });
         mBtnAudio.setOnTouchListener((v, event) -> {
             switch (event.getAction()) {
                 case MotionEvent.ACTION_DOWN:

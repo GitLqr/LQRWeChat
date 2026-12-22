@@ -63,6 +63,9 @@
 
             <EditText
                 android:id="@+id/etSearchContent"
+                android:inputType="text"
+                android:imeOptions="actionSearch"
+                android:maxLines="1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="30px"
