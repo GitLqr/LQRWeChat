@@ -16,7 +16,7 @@ buildscript {
 }
 
 ext {
-    supportLibVersion = '25.3.1'
+    supportLibVersion = '28.0.0'
     retrofitVersion = '2.2.0'
     okhttpVersion = '3.6.0'
 }
