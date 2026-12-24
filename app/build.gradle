@@ -61,7 +61,7 @@ dependencies {
     compile 'cn.bingoogolapple:bga-refreshlayout:1.1.7'
     compile 'me.drakeet.materialdialog:library:1.3.1'
     compile 'com.kyleduo.switchbutton:library:1.4.4'
-    compile 'com.alibaba:fastjson:1.2.29'
+    compile 'com.alibaba:fastjson:1.2.83'
     compile 'de.hdodenhof:circleimageview:2.1.0'
     compile 'com.lovedise:permissiongen:0.0.6'
     compile 'io.reactivex:rxandroid:1.2.1'
