@@ -3,7 +3,6 @@ apply plugin: 'me.tatarka.retrolambda'
 
 android {
     compileSdkVersion 28
-    buildToolsVersion "25.0.2"
     defaultConfig {
         applicationId "com.lqr.wechat"
         minSdkVersion 16
@@ -15,6 +14,12 @@ android {
         // 只打包主流 ARM 设备的 so；x86_64 缺融云的 so，打进包里会在 x86_64 设备上加载失败
         ndk {
             abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+        // ButterKnife 7 keeps its processor on the compile classpath; allow it until ButterKnife can move to 10
+        javaCompileOptions {
+            annotationProcessorOptions {
+                includeCompileClasspath = true
+            }
         }
     }
     buildTypes {
@@ -28,6 +33,10 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
 
+    dexOptions {
+        javaMaxHeapSize "4g"
+    }
+
     sourceSets {
         main {
             jniLibs.srcDirs = ['libs']
@@ -37,69 +46,73 @@ android {
 }
 
 dependencies {
-    androidTestCompile('com.android.support.test.espresso:espresso-core:2.2.2', {
+    androidTestImplementation('com.android.support.test.espresso:espresso-core:2.2.2', {
         exclude group: 'com.android.support', module: 'support-annotations'
     })
-    compile "com.android.support:appcompat-v7:$supportLibVersion"
-    compile "com.android.support:design:$supportLibVersion"
-    compile "com.android.support:cardview-v7:$supportLibVersion"
-    testCompile 'junit:junit:4.12'
-    compile project(':lqr-adapter')
-    compile project(':lqr-recyclerview')
-    compile project(':lqr-imagepicker')
-    compile project(':lqr-ninegridimageview')
-    compile project(':lqr-optionitemview')
-    compile project(':lqr-emoji')
-    compile project(':lqr-audio')
-    compile 'cjt.library.wheel:camera:0.1.9'
-    compile 'com.zhy:autolayout:1.4.5'
-    compile 'com.jaeger.statusbaruitl:library:1.3.5'
-    compile 'org.litepal.android:core:1.5.0'
-    compile 'com.google.zxing:core:3.2.1'
-    compile 'cn.bingoogolapple:bga-qrcodecore:1.1.7@aar'
-    compile 'cn.bingoogolapple:bga-zxing:1.1.7@aar'
-    compile 'cn.bingoogolapple:bga-refreshlayout:1.1.7'
-    compile 'me.drakeet.materialdialog:library:1.3.1'
-    compile 'com.kyleduo.switchbutton:library:1.4.4'
-    compile 'com.alibaba:fastjson:1.2.83'
-    compile 'de.hdodenhof:circleimageview:2.1.0'
-    compile 'com.lovedise:permissiongen:0.0.6'
-    compile 'io.reactivex:rxandroid:1.2.1'
-    compile "com.squareup.retrofit2:retrofit:$retrofitVersion"
-    compile "com.squareup.retrofit2:converter-gson:$retrofitVersion"
-    compile "com.squareup.retrofit2:adapter-rxjava:$retrofitVersion"
-    compile "com.squareup.okhttp3:logging-interceptor:$okhttpVersion"
-    compile "com.squareup.okhttp3:okhttp:$okhttpVersion"
-    compile 'com.qiniu:qiniu-android-sdk:7.3.3'
-    compile 'com.jakewharton:butterknife:7.0.1'
-    compile 'com.github.bumptech.glide:glide:3.7.0'
-    compile 'com.bm.photoview:library:1.4.1'
-    compile 'com.android.support:multidex:1.0.1'
-    compile(name: 'redpacket-alipay-1.1.2', ext: 'aar')
-    compile files('libs/Rong_IMLib.jar')
-    compile files('libs/pinyin4j-2.5.0.jar')
-    compile files('libs/joda-time-2.5.jar')
-    compile files('libs/TencentLocationSDK_v4.9.7.12_r247861_161205_1104.jar')
-    compile files('libs/TencentMapSDK_Raster_v_1.2.7_51ae0e7.jar')
-    compile files('libs/TencentSearch1.1.3.jar')
-    compile files('libs/alipaySdk-20161129.jar')
-    compile files('libs/ShareSDK-Alipay-2.8.2.jar')
-    compile files('libs/ShareSDK-Alipay-Core-2.8.2.jar')
-    compile files('libs/ShareSDK-Alipay-Moments-2.8.2.jar')
-    compile files('libs/ShareSDK-Core-2.8.2.jar')
-    compile files('libs/ShareSDK-Email-2.8.2.jar')
-    compile files('libs/ShareSDK-Facebook-2.8.2.jar')
-    compile files('libs/ShareSDK-QQ-2.8.2.jar')
-    compile files('libs/ShareSDK-QZone-2.8.2.jar')
-    compile files('libs/ShareSDK-ShortMessage-2.8.2.jar')
-    compile files('libs/ShareSDK-SinaWeibo-2.8.2.jar')
-    compile files('libs/ShareSDK-TencentWeibo-2.8.2.jar')
-    compile files('libs/ShareSDK-Twitter-2.8.2.jar')
-    compile files('libs/ShareSDK-Wechat-2.8.2.jar')
-    compile files('libs/ShareSDK-Wechat-Core-2.8.2.jar')
-    compile files('libs/ShareSDK-Wechat-Favorite-2.8.2.jar')
-    compile files('libs/ShareSDK-Wechat-Moments-2.8.2.jar')
-    compile files('libs/MobTools-2017.0322.0931.jar')
-    compile files('libs/MobCommons-2017.0322.0931.jar')
-    compile files('libs/volley-1.0.19.jar')
+    implementation "com.android.support:appcompat-v7:$supportLibVersion"
+    implementation "com.android.support:design:$supportLibVersion"
+    implementation "com.android.support:cardview-v7:$supportLibVersion"
+    testImplementation 'junit:junit:4.12'
+    implementation project(':lqr-adapter')
+    implementation project(':lqr-recyclerview')
+    implementation project(':lqr-imagepicker')
+    implementation project(':lqr-ninegridimageview')
+    implementation project(':lqr-optionitemview')
+    implementation project(':lqr-emoji')
+    implementation project(':lqr-audio')
+    implementation project(':cameraview')
+    implementation project(':autolayout')
+    implementation project(':statusbarutil')
+    implementation project(':litepal')
+    implementation 'com.google.zxing:core:3.2.1'
+    implementation 'cn.bingoogolapple:bga-qrcodecore:1.1.7@aar'
+    implementation 'cn.bingoogolapple:bga-zxing:1.1.7@aar'
+    implementation('cn.bingoogolapple:bga-refreshlayout:1.1.7') {
+        // The published POM pulls the obsolete databinding 1.2.1 artifacts;
+        // the library only uses the support APIs (appcompat is already on the classpath).
+        exclude group: 'com.android.databinding'
+    }
+    implementation 'me.drakeet.materialdialog:library:1.3.1'
+    implementation project(':switchbutton')
+    implementation 'com.alibaba:fastjson:1.2.83'
+    implementation 'de.hdodenhof:circleimageview:2.1.0'
+    implementation project(':permissiongen')
+    implementation 'io.reactivex:rxandroid:1.2.1'
+    implementation "com.squareup.retrofit2:retrofit:$retrofitVersion"
+    implementation "com.squareup.retrofit2:converter-gson:$retrofitVersion"
+    implementation "com.squareup.retrofit2:adapter-rxjava:$retrofitVersion"
+    implementation "com.squareup.okhttp3:logging-interceptor:$okhttpVersion"
+    implementation "com.squareup.okhttp3:okhttp:$okhttpVersion"
+    implementation 'com.qiniu:qiniu-android-sdk:7.3.3'
+    implementation 'com.jakewharton:butterknife:7.0.1'
+    implementation 'com.github.bumptech.glide:glide:3.7.0'
+    implementation project(':photoview')
+    implementation 'androidx.multidex:multidex:2.0.1'
+    implementation(name: 'redpacket-alipay-1.1.2', ext: 'aar')
+    implementation files('libs/Rong_IMLib.jar')
+    implementation files('libs/pinyin4j-2.5.0.jar')
+    implementation files('libs/joda-time-2.5.jar')
+    implementation files('libs/TencentLocationSDK_v4.9.7.12_r247861_161205_1104.jar')
+    implementation files('libs/TencentMapSDK_Raster_v_1.2.7_51ae0e7.jar')
+    implementation files('libs/TencentSearch1.1.3.jar')
+    implementation files('libs/alipaySdk-20161129.jar')
+    implementation files('libs/ShareSDK-Alipay-2.8.2.jar')
+    implementation files('libs/ShareSDK-Alipay-Core-2.8.2.jar')
+    implementation files('libs/ShareSDK-Alipay-Moments-2.8.2.jar')
+    implementation files('libs/ShareSDK-Core-2.8.2.jar')
+    implementation files('libs/ShareSDK-Email-2.8.2.jar')
+    implementation files('libs/ShareSDK-Facebook-2.8.2.jar')
+    implementation files('libs/ShareSDK-QQ-2.8.2.jar')
+    implementation files('libs/ShareSDK-QZone-2.8.2.jar')
+    implementation files('libs/ShareSDK-ShortMessage-2.8.2.jar')
+    implementation files('libs/ShareSDK-SinaWeibo-2.8.2.jar')
+    implementation files('libs/ShareSDK-TencentWeibo-2.8.2.jar')
+    implementation files('libs/ShareSDK-Twitter-2.8.2.jar')
+    implementation files('libs/ShareSDK-Wechat-2.8.2.jar')
+    implementation files('libs/ShareSDK-Wechat-Core-2.8.2.jar')
+    implementation files('libs/ShareSDK-Wechat-Favorite-2.8.2.jar')
+    implementation files('libs/ShareSDK-Wechat-Moments-2.8.2.jar')
+    implementation files('libs/MobTools-2017.0322.0931.jar')
+    implementation files('libs/MobCommons-2017.0322.0931.jar')
+    implementation files('libs/volley-1.0.19.jar')
 }

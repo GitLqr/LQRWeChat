@@ -24,7 +24,6 @@ import com.zhy.autolayout.AutoLinearLayout;
 
 import butterknife.Bind;
 import butterknife.ButterKnife;
-import butterknife.Optional;
 import kr.co.namee.permissiongen.PermissionGen;
 import me.drakeet.materialdialog.MaterialDialog;
 
@@ -34,27 +33,13 @@ public abstract class BaseActivity<V, T extends BasePresenter<V>> extends AppCom
     private CustomDialog mDialogWaiting;
     private MaterialDialog mMaterialDialog;
 
-    //以下是所有Activity中可能会出现的控件
-    @Optional
-    @Bind(R.id.appBar)
+    //Not every layout includes the toolbar, and ButterKnife 7 has no @Optional, so look these up manually
     protected AppBarLayout mAppBar;
-    @Optional
-    @Bind(R.id.flToolbar)
     protected FrameLayout mToolbar;
-    @Optional
-    @Bind(R.id.ivToolbarNavigation)
     protected ImageView mToolbarNavigation;
-    @Optional
-    @Bind(R.id.vToolbarDivision)
     protected View mToolbarDivision;
-    @Optional
-    @Bind(R.id.llToolbarTitle)
     protected AutoLinearLayout mLlToolbarTitle;
-    @Optional
-    @Bind(R.id.tvToolbarTitle)
     protected TextView mToolbarTitle;
-    @Optional
-    @Bind(R.id.tvToolbarSubTitle)
     protected TextView mToolbarSubTitle;
 
     @Override
@@ -76,6 +61,13 @@ public abstract class BaseActivity<V, T extends BasePresenter<V>> extends AppCom
         //子类不再需要设置布局ID，也不再需要使用ButterKnife.bind()
         setContentView(provideContentViewId());
         ButterKnife.bind(this);
+        mAppBar = (AppBarLayout) findViewById(R.id.appBar);
+        mToolbar = (FrameLayout) findViewById(R.id.flToolbar);
+        mToolbarNavigation = (ImageView) findViewById(R.id.ivToolbarNavigation);
+        mToolbarDivision = findViewById(R.id.vToolbarDivision);
+        mLlToolbarTitle = (AutoLinearLayout) findViewById(R.id.llToolbarTitle);
+        mToolbarTitle = (TextView) findViewById(R.id.tvToolbarTitle);
+        mToolbarSubTitle = (TextView) findViewById(R.id.tvToolbarSubTitle);
 
         setupAppBarAndToolbar();
 

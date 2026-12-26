@@ -47,7 +47,9 @@
                     app:left_text="@string/group_name"
                     app:left_text_margin_left="@dimen/option_item_margin_left"
                     app:right_text="@string/untitled"
-                    app:right_text_style="@style/TextOptionItemRightText"/>
+                    app:right_text_color="@color/gray2"
+                    app:right_text_margin_right="@dimen/option_item_margin_right"
+                    app:right_text_size="14sp"/>
 
                 <View
                     style="@style/Line"
@@ -233,7 +235,9 @@
                     app:left_text="@string/my_nickname_in_this_group"
                     app:left_text_margin_left="@dimen/option_item_margin_left"
                     app:right_text="沧晓"
-                    app:right_text_style="@style/TextOptionItemRightText"/>
+                    app:right_text_color="@color/gray2"
+                    app:right_text_margin_right="@dimen/option_item_margin_right"
+                    app:right_text_size="14sp"/>
 
 
                 <View

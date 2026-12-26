@@ -22,6 +22,9 @@ import java.util.List;
 
 import butterknife.Bind;
 import io.rong.imlib.model.UserInfo;
+import rx.Observable;
+import rx.android.schedulers.AndroidSchedulers;
+import rx.schedulers.Schedulers;
 
 import static com.lqr.wechat.R.id.ivCard;
 

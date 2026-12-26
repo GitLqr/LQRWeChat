@@ -56,7 +56,9 @@
             app:left_text="@string/nickname"
             app:left_text_margin_left="30px"
             app:right_text="GitLqr"
-            app:right_text_style="@style/TextOptionItemRightText"/>
+            app:right_text_color="@color/gray2"
+            app:right_text_margin_right="40px"
+            app:right_text_size="14sp"/>
 
         <View
             style="@style/Line"
@@ -70,7 +72,9 @@
             app:left_text="@string/wechat_account"
             app:left_text_margin_left="30px"
             app:right_text="sky_lqr"
-            app:right_text_style="@style/TextOptionItemRightText"/>
+            app:right_text_color="@color/gray2"
+            app:right_text_margin_right="40px"
+            app:right_text_size="14sp"/>
 
         <View
             style="@style/Line"
@@ -110,7 +114,9 @@
             app:left_text="@string/gender"
             app:left_text_margin_left="30px"
             app:right_text=""
-            app:right_text_style="@style/TextOptionItemRightText"/>
+            app:right_text_color="@color/gray2"
+            app:right_text_margin_right="40px"
+            app:right_text_size="14sp"/>
 
         <View
             style="@style/Line"
@@ -135,7 +141,9 @@
             app:left_text="@string/signature"
             app:left_text_margin_left="30px"
             app:right_text="@string/not_fill"
-            app:right_text_style="@style/TextOptionItemRightText"/>
+            app:right_text_color="@color/gray2"
+            app:right_text_margin_right="40px"
+            app:right_text_size="14sp"/>
 
     </com.zhy.autolayout.AutoLinearLayout>
 
