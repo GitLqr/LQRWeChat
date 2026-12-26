@@ -146,7 +146,7 @@ No test account is provided. Please register with your own phone number and log 
 
 ## 4. Build Instructions
 
-The current toolchain is AGP 2.3 + Gradle 3.3, which requires JDK 8 to build. Some dependencies (AutoLayout, LitePal 1.5, etc.) went offline together with jcenter, so the project cannot be built directly at the moment; migration is in progress.
+The current toolchain is AGP 3.6.4 + Gradle 5.6.4, which builds with JDK 11. Dependencies that went offline together with jcenter (AutoLayout, LitePal, StatusBarUtil, etc.) are vendored under `libraries/` as Gradle modules so the project builds without them.
 
 The lqr libraries live under `libraries/` as git submodules, so clone with submodules:
 
