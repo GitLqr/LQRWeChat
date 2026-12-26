@@ -3,13 +3,13 @@ package com.lqr.wechat.db.model;
 import android.support.annotation.NonNull;
 import android.text.TextUtils;
 
-import org.litepal.crud.DataSupport;
+import org.litepal.crud.LitePalSupport;
 
 /**
  * @创建者 GitLqr
  * @描述 朋友表(用户信息表)
  */
-public class Friend extends DataSupport implements Comparable<Friend> {
+public class Friend extends LitePalSupport implements Comparable<Friend> {
 
     private String userId;
     private String name;

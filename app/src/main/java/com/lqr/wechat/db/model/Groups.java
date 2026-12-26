@@ -1,6 +1,6 @@
 package com.lqr.wechat.db.model;
 
-import org.litepal.crud.DataSupport;
+import org.litepal.crud.LitePalSupport;
 
 import java.io.Serializable;
 
@@ -9,7 +9,7 @@ import java.io.Serializable;
  * @描述 群组
  */
 
-public class Groups extends DataSupport implements Serializable {
+public class Groups extends LitePalSupport implements Serializable {
 
     private String groupId;
     private String name;

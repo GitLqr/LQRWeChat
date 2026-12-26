@@ -14,3 +14,18 @@ lqrLibraries.each { name, repo ->
     include ":$name"
     project(":$name").projectDir = new File(rootDir, "libraries/$repo/library")
 }
+
+// 以下库的 jcenter 坐标已失效，改为 vendored 源码（保留原 group/artifactId 的包名与 API）
+def vendoredLibraries = [
+        'autolayout'   : 'AndroidAutoLayout',
+        'statusbarutil': 'StatusBarUtil',
+        'permissiongen': 'PermissionGen',
+        'photoview'    : 'PhotoView',
+        'switchbutton' : 'SwitchButton',
+        'cameraview'   : 'CameraView',
+        'litepal'      : 'LitePal',
+]
+vendoredLibraries.each { name, repo ->
+    include ":$name"
+    project(":$name").projectDir = new File(rootDir, "libraries/$repo/library")
+}

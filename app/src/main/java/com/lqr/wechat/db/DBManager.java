@@ -22,7 +22,7 @@ import com.lqr.wechat.util.PinyinUtils;
 import com.lqr.wechat.util.RongGenerate;
 import com.lqr.wechat.util.UIUtils;
 
-import org.litepal.crud.DataSupport;
+import org.litepal.LitePal;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -285,9 +285,9 @@ public class DBManager {
 //        deleteFriends();
 //        deleteGroups();
 //        deleteGroupMembers();
-        DataSupport.deleteAll(Friend.class);
-        DataSupport.deleteAll(GroupMember.class);
-        DataSupport.deleteAll(Groups.class);
+        LitePal.deleteAll(Friend.class);
+        LitePal.deleteAll(GroupMember.class);
+        LitePal.deleteAll(Groups.class);
         //TODO:删除黑名单数据
         //The in-memory state outlives the account, so the next account would still see this one's data
         mUserInfoCache.clear();
@@ -333,12 +333,12 @@ public class DBManager {
     }
 
     public synchronized void deleteFriend(Friend friend) {
-        DataSupport.deleteAll(Friend.class, "userid = ?", friend.getUserId());
+        LitePal.deleteAll(Friend.class, "userid = ?", friend.getUserId());
     }
 
     public synchronized Friend getFriendById(String userid) {
         if (!TextUtils.isEmpty(userid)) {
-            List<Friend> friends = DataSupport.where("userid = ?", userid).find(Friend.class);
+            List<Friend> friends = LitePal.where("userid = ?", userid).find(Friend.class);
             if (friends != null && friends.size() > 0)
                 return friends.get(0);
         }
@@ -346,8 +346,8 @@ public class DBManager {
     }
 
     public synchronized List<Friend> getFriends() {
-//        return DataSupport.findAll(Friend.class);
-        return DataSupport.where("userid != ?", UserCache.getId()).find(Friend.class);
+//        return LitePal.findAll(Friend.class);
+        return LitePal.where("userid != ?", UserCache.getId()).find(Friend.class);
     }
 
     public synchronized void saveFriends(List<UserRelationshipResponse.ResultEntity> list) {
@@ -370,7 +370,7 @@ public class DBManager {
             }
         }
         if (friends != null && friends.size() > 0)
-            DataSupport.saveAll(friends);
+            LitePal.saveAll(friends);
     }
 
     public synchronized void deleteFriends() {
@@ -381,7 +381,7 @@ public class DBManager {
     }
 
     public synchronized void deleteFriendById(String friendId) {
-        DataSupport.deleteAll(Friend.class, "userid = ?", friendId);
+        LitePal.deleteAll(Friend.class, "userid = ?", friendId);
     }
 
     /*==================Friend end ==================*/
@@ -399,12 +399,12 @@ public class DBManager {
     }
 
     public synchronized void deleteGroup(Groups groups) {
-        DataSupport.deleteAll(Groups.class, "groupid = ?", groups.getGroupId());
+        LitePal.deleteAll(Groups.class, "groupid = ?", groups.getGroupId());
     }
 
     public synchronized Groups getGroupsById(String groupId) {
         if (!TextUtils.isEmpty(groupId)) {
-            List<Groups> groupses = DataSupport.where("groupid = ?", groupId).find(Groups.class);
+            List<Groups> groupses = LitePal.where("groupid = ?", groupId).find(Groups.class);
             if (groupses != null && groupses.size() > 0) {
                 return groupses.get(0);
             }
@@ -413,7 +413,7 @@ public class DBManager {
     }
 
     public synchronized List<Groups> getGroups() {
-        return DataSupport.findAll(Groups.class);
+        return LitePal.findAll(Groups.class);
     }
 
     public synchronized void saveGroups(List<GetGroupResponse.ResultEntity> list) {
@@ -429,15 +429,15 @@ public class DBManager {
             }
         }
         if (groupsList.size() > 0)
-            DataSupport.saveAll(groupsList);
+            LitePal.saveAll(groupsList);
     }
 
     public synchronized void deleteGroups() {
-        DataSupport.deleteAll(Groups.class);
+        LitePal.deleteAll(Groups.class);
     }
 
     public synchronized void deleteGroupsById(String groupId) {
-        DataSupport.deleteAll(Groups.class, "groupid = ?", groupId);
+        LitePal.deleteAll(Groups.class, "groupid = ?", groupId);
     }
 
     /*================== Groups end ==================*/
@@ -458,17 +458,17 @@ public class DBManager {
             return;
         ContentValues values = new ContentValues();
         values.put("portraituri", portraitUri);
-        DataSupport.updateAll(GroupMember.class, values, "userid = ?", userId);
+        LitePal.updateAll(GroupMember.class, values, "userid = ?", userId);
     }
 
     public synchronized List<GroupMember> getGroupMembers(String groupId) {
-        return DataSupport.where("groupid = ?", groupId).find(GroupMember.class);
+        return LitePal.where("groupid = ?", groupId).find(GroupMember.class);
     }
 
     public synchronized List<GroupMember> getGroupMembersWithUserId(String userId) {
         if (TextUtils.isEmpty(userId))
             return null;
-        return DataSupport.where("userid = ?", userId).find(GroupMember.class);
+        return LitePal.where("userid = ?", userId).find(GroupMember.class);
     }
 
     public synchronized void saveGroupMembers(List<GetGroupMemberResponse.ResultEntity> list, String groupId) {
@@ -499,13 +499,13 @@ public class DBManager {
     }
 
     public synchronized void deleteGroupMembers() {
-        DataSupport.deleteAll(GroupMember.class);
+        LitePal.deleteAll(GroupMember.class);
     }
 
     public synchronized void deleteGroupMembers(String groupId, List<String> kickedUserIds) {
         if (kickedUserIds != null && kickedUserIds.size() > 0) {
             for (String userId : kickedUserIds) {
-                DataSupport.deleteAll(GroupMember.class, "groupid = ? and userid = ?", groupId, userId);
+                LitePal.deleteAll(GroupMember.class, "groupid = ? and userid = ?", groupId, userId);
             }
             BroadcastManager.getInstance(UIUtils.getContext()).sendBroadcast(AppConst.UPDATE_GROUP_MEMBER, groupId);
             BroadcastManager.getInstance(UIUtils.getContext()).sendBroadcast(AppConst.UPDATE_CONVERSATIONS);
@@ -513,7 +513,7 @@ public class DBManager {
     }
 
     public synchronized void deleteGroupMembersByGroupId(String groupId) {
-        DataSupport.deleteAll(GroupMember.class, "groupid = ?", groupId);
+        LitePal.deleteAll(GroupMember.class, "groupid = ?", groupId);
     }
 
     private synchronized List<GroupMember> setCreatedToTop(List<GetGroupMemberResponse.ResultEntity> groupMember, String groupId) {
