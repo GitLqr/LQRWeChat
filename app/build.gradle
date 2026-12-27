@@ -35,13 +35,6 @@ android {
     dexOptions {
         javaMaxHeapSize "4g"
     }
-
-    sourceSets {
-        main {
-            jniLibs.srcDirs = ['libs']
-        }
-    }
-    repositories { flatDir { dirs 'libs' } }
 }
 
 dependencies {
@@ -87,7 +80,7 @@ dependencies {
     implementation 'com.github.bumptech.glide:glide:3.7.0'
     implementation project(':photoview')
     implementation 'androidx.multidex:multidex:2.0.1'
-    implementation(name: 'redpacket-alipay-1.1.2', ext: 'aar')
+    implementation files('libs/redpacket-alipay-1.1.2.aar')
     implementation files('libs/Rong_IMLib.jar')
     implementation files('libs/pinyin4j-2.5.0.jar')
     implementation files('libs/joda-time-2.5.jar')
