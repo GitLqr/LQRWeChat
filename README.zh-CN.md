@@ -146,7 +146,7 @@
 
 ## 4、构建说明：
 
-当前工具链是 AGP 3.6.4 + Gradle 5.6.4，使用 JDK 11 构建。随 jcenter 下线的依赖（AutoLayout、LitePal、StatusBarUtil 等）已以 Gradle 模块的形式放在 `libraries/` 下，不需要再从仓库下载。
+当前工具链是 AGP 4.2.2 + Gradle 6.7.1，使用 JDK 11 构建。随 jcenter 下线的依赖（AutoLayout、LitePal、StatusBarUtil 等）已以 Gradle 模块的形式放在 `libraries/` 下，不需要再从仓库下载。
 
 lqr 系列库以 git submodule 放在 `libraries/` 下，克隆时需要带上子模块：
 
