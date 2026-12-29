@@ -9,7 +9,7 @@
 
     <include layout="@layout/include_toolbar"/>
 
-    <android.support.v4.view.ViewPager
+    <androidx.viewpager.widget.ViewPager
         android:id="@+id/vpContent"
         android:layout_width="match_parent"
         android:layout_height="0dp"
