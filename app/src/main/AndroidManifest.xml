@@ -61,12 +61,12 @@
         <!--地图-->
         <meta-data
             android:name="TencentMapSDK"
-            android:value="TYQBZ-MRBKU-K7FVL-4JBW5-DOG5O-SZB4A"/>
+            android:value="${tencentMapSdkKey}"/>
 
         <!-- imlib config begin -->
         <meta-data
             android:name="RONG_CLOUD_APP_KEY"
-            android:value="n19jmcy59f1q9"/>
+            android:value="${rongCloudAppKey}"/>
 
         <service
             android:name="io.rong.imlib.ipc.RongService"

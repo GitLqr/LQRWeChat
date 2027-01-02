@@ -156,13 +156,14 @@ git clone --recursive https://github.com/GitLqr/LQRWeChat.git
 git submodule update --init
 ```
 
-Before running, replace the following with your own configuration:
+Before running, add the following to `local.properties` (it is gitignored; the values are injected into the manifest at build time):
 
-1. RongCloud AppKey: `RONG_CLOUD_APP_KEY` in `AndroidManifest.xml`
-1. Tencent Maps key: `TencentMapSDK` in `AndroidManifest.xml`
-1. ShareSDK platform keys: `app/src/main/assets/ShareSDK.xml`
-1. Server address: `BASE_URL` in `MyApi.java`. The original `api.sealtalk.im` is no longer available, so you need to deploy [sealtalk-server](https://github.com/rongcloud/sealtalk-server) yourself
-1. Red packet signing service: `initRedPacket()` in `MyApp.java`
+| Property | Purpose | Default when absent |
+|---|---|---|
+| `RONG_CLOUD_APP_KEY` | RongCloud AppKey | empty |
+| `TENCENT_MAP_SDK_KEY` | Tencent Maps key | empty |
+
+Also replace the ShareSDK platform keys in `app/src/main/assets/ShareSDK.xml` with your own.
 
 # 5. Support the Author
 

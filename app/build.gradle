@@ -1,5 +1,13 @@
 apply plugin: 'com.android.application'
 
+// Keys and URLs come from local.properties so they are not committed; see README for the variable names
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+def prop = { String name, String fallback -> localProps.getProperty(name) ?: fallback }
+
 android {
     compileSdkVersion 28
     defaultConfig {
@@ -20,6 +28,10 @@ android {
                 includeCompileClasspath = true
             }
         }
+        manifestPlaceholders = [
+                tencentMapSdkKey: prop('TENCENT_MAP_SDK_KEY', ''),
+                rongCloudAppKey : prop('RONG_CLOUD_APP_KEY', ''),
+        ]
     }
     buildTypes {
         release {

@@ -156,13 +156,14 @@ git clone --recursive https://github.com/GitLqr/LQRWeChat.git
 git submodule update --init
 ```
 
-运行前需要替换成自己的配置：
+运行前在 `local.properties` 里添加以下配置（该文件已被 gitignore，构建时注入到 manifest）：
 
-1. 融云 AppKey：`AndroidManifest.xml` 中的 `RONG_CLOUD_APP_KEY`
-1. 腾讯地图 Key：`AndroidManifest.xml` 中的 `TencentMapSDK`
-1. ShareSDK 各平台 Key：`app/src/main/assets/ShareSDK.xml`
-1. 服务端地址：`MyApi.java` 中的 `BASE_URL`。原来的 `api.sealtalk.im` 已停用，需要自行部署 [sealtalk-server](https://github.com/rongcloud/sealtalk-server)
-1. 红包签名服务：`MyApp.java` 中的 `initRedPacket()`
+| 属性 | 用途 | 未配置时的默认值 |
+|---|---|---|
+| `RONG_CLOUD_APP_KEY` | 融云 AppKey | 空 |
+| `TENCENT_MAP_SDK_KEY` | 腾讯地图 Key | 空 |
+
+另外需要把 `app/src/main/assets/ShareSDK.xml` 里的 ShareSDK 各平台 Key 换成自己的。
 
 # 五、打赏支持
 
