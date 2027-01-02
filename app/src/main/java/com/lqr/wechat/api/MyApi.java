@@ -1,6 +1,7 @@
 package com.lqr.wechat.api;
 
 
+import com.lqr.wechat.BuildConfig;
 import com.lqr.wechat.model.response.BaseResponse;
 import com.lqr.wechat.model.response.CheckPhoneResponse;
 import com.lqr.wechat.model.response.CreateGroupResponse;
@@ -42,7 +43,7 @@ import rx.Observable;
 
 public interface MyApi {
 
-    public static final String BASE_URL = "http://api.sealtalk.im/";
+    public static final String BASE_URL = BuildConfig.BASE_URL;
 
     //检查手机是否被注册
     @POST("user/check_phone_available")

@@ -156,12 +156,15 @@ git clone --recursive https://github.com/GitLqr/LQRWeChat.git
 git submodule update --init
 ```
 
-Before running, add the following to `local.properties` (it is gitignored; the values are injected into the manifest at build time):
+Before running, add the following to `local.properties` (it is gitignored; the values are injected into the manifest and `BuildConfig` at build time):
 
 | Property | Purpose | Default when absent |
 |---|---|---|
 | `RONG_CLOUD_APP_KEY` | RongCloud AppKey | empty |
 | `TENCENT_MAP_SDK_KEY` | Tencent Maps key | empty |
+| `BASE_URL` | API server address | `http://api.sealtalk.im/` (no longer available, deploy [sealtalk-server](https://github.com/rongcloud/sealtalk-server) yourself) |
+| `RED_PACKET_SIGN_URL` | Red packet signing service address | `https://rpv2.yunzhanghu.com/` |
+| `RED_PACKET_SIGN_TOKEN` | Demo token sent to the signing service | `tempValue` |
 
 Also replace the ShareSDK platform keys in `app/src/main/assets/ShareSDK.xml` with your own.
 

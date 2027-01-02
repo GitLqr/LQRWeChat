@@ -390,11 +390,11 @@ public class MyApp extends BaseApp implements RongIMClient.OnReceiveMessageListe
             public void initTokenData(final RPValueCallback<TokenData> callback) {
                 //异步向App Server获取签名参数
                 //这里使用随机生成的UUID代替App中的userId,生产环境需要传入App的userId
-                String token = "tempValue";
+                String token = BuildConfig.RED_PACKET_SIGN_TOKEN;
                 Retrofit retrofit = new Retrofit.Builder()
                         .addConverterFactory(GsonConverterFactory.create())
                         //Demo用URL,生产环境需要替换成APP Server提供的签名URL
-                        .baseUrl("https://rpv2.yunzhanghu.com/")
+                        .baseUrl(BuildConfig.RED_PACKET_SIGN_URL)
                         .build();
                 SignService signService = retrofit.create(SignService.class);
                 Call<SignModel> call = signService.getSignInfo(UserCache.getId(), token);

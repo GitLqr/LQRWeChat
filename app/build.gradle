@@ -32,6 +32,10 @@ android {
                 tencentMapSdkKey: prop('TENCENT_MAP_SDK_KEY', ''),
                 rongCloudAppKey : prop('RONG_CLOUD_APP_KEY', ''),
         ]
+        // Empty fallbacks keep local debug builds working; set the real values in local.properties
+        buildConfigField "String", "BASE_URL", "\"${prop('BASE_URL', 'http://api.sealtalk.im/')}\""
+        buildConfigField "String", "RED_PACKET_SIGN_URL", "\"${prop('RED_PACKET_SIGN_URL', 'https://rpv2.yunzhanghu.com/')}\""
+        buildConfigField "String", "RED_PACKET_SIGN_TOKEN", "\"${prop('RED_PACKET_SIGN_TOKEN', 'tempValue')}\""
     }
     buildTypes {
         release {
