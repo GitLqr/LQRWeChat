@@ -35,6 +35,12 @@ android {
     dexOptions {
         javaMaxHeapSize "4g"
     }
+
+    lintOptions {
+        // Existing issues are recorded in the baseline; only new ones fail the build
+        abortOnError true
+        baseline file("lint-baseline.xml")
+    }
 }
 
 dependencies {
